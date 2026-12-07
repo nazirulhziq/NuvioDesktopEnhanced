@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: desktop-quality-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -66,6 +66,8 @@ jobs:
           nuget install Microsoft.Web.WebView2 -Version $env:WEBVIEW2_VERSION -OutputDirectory $nugetRoot -DirectDownload -NonInteractive
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $webView2Root = Join-Path $nugetRoot "Microsoft.Web.WebView2.$env:WEBVIEW2_VERSION"
+          $loader = Join-Path $webView2Root 'build/native/x64/WebView2Loader.dll.lib'
+          if (!(Test-Path -LiteralPath $loader)) { throw "WebView2 loader was not found at $loader" }
           "WEBVIEW2_ROOT=$webView2Root" >> $env:GITHUB_ENV
 
       - name: Fetch macOS player runtime
@@ -85,6 +87,7 @@ jobs:
             '-Pkotlin.compiler.execution.strategy=in-process'
           )
           if ($IsWindows) {
+            $options += "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT"
             & .\gradlew.bat @options
           } elseif ($IsLinux) {
             & xvfb-run -a ./gradlew @options
