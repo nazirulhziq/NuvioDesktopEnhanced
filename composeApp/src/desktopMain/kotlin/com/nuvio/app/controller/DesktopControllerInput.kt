@@ -332,7 +332,7 @@ internal object DesktopControllerInput {
         fun SDL_GameControllerClose(controller: Pointer)
         fun SDL_GameControllerGetAttached(controller: Pointer): Int
         fun SDL_GameControllerUpdate()
-        fun SDL_GameControllerGetButton(controller: Pointer, button: Int): Int
+        fun SDL_GameControllerGetButton(controller: Pointer, button: Int): Byte
         fun SDL_GameControllerGetAxis(controller: Pointer, axis: Int): Short
         fun SDL_GameControllerName(controller: Pointer): String?
     }
@@ -448,7 +448,7 @@ internal object DesktopControllerInput {
                         val directions = HashSet<ControllerDirection>()
                         val buttons = HashSet<XboxButton>()
 
-                        fun pressed(button: Int) = sdl.SDL_GameControllerGetButton(pad, button) != 0
+                        fun pressed(button: Int) = sdl.SDL_GameControllerGetButton(pad, button).toInt() != 0
                         fun axis(value: Int) = sdl.SDL_GameControllerGetAxis(pad, value) / 32768f
 
                         directions += directionsFromAxes(
