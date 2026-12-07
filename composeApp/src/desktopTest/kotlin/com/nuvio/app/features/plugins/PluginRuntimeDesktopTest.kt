@@ -46,6 +46,7 @@ class PluginRuntimeDesktopTest {
                         code = """
                             module.exports.getStreams = async function(tmdbId, mediaType) {
                                 await Promise.resolve();
+                                await __plugin_sleep(1);
                                 return [{
                                     title: "Concurrent stream " + tmdbId + " " + mediaType,
                                     url: "https://example.test/" + tmdbId + ".mp4",
