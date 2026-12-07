@@ -22,12 +22,11 @@ import com.sun.jna.Structure
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.time.TimeSource
 
 internal object DesktopControllerInput {
     private val log = Logger.withTag("ControllerInput")
 
-    private const val POLL_INTERVAL_MS = 8L
-    private const val RESCAN_INTERVAL_MS = 1_000L
     private const val REPEAT_FIRST_DELAY_MS = 320L
     private const val REPEAT_INTERVAL_MS = 105L
 
@@ -138,7 +137,7 @@ internal object DesktopControllerInput {
 
     /** Right-stick scrolling, shared by all pads (the strongest deflection wins). */
     private class AnalogScrollState {
-        private var lastSentAt = 0L
+        private var lastSentAt = -120L
 
         fun update(analogDx: Float, analogDy: Float, now: Long) {
             if (abs(analogDx) > 0.01f || abs(analogDy) > 0.01f) {
@@ -174,9 +173,9 @@ internal object DesktopControllerInput {
         return result
     }
 
-    private fun sleepQuietly() {
+    private fun sleepQuietly(delayMs: Long) {
         try {
-            Thread.sleep(POLL_INTERVAL_MS)
+            Thread.sleep(delayMs)
         } catch (_: InterruptedException) {
             Thread.currentThread().interrupt()
         }
@@ -250,16 +249,17 @@ internal object DesktopControllerInput {
         val analog = AnalogScrollState()
         var connectedIndex = -1
         var rescanAt = 0L
+        val start = TimeSource.Monotonic.markNow()
 
         while (running && !Thread.currentThread().isInterrupted) {
-            val now = System.currentTimeMillis()
+            val now = start.elapsedNow().inWholeMilliseconds
 
             if (connectedIndex == -1) {
                 if (now < rescanAt) {
-                    sleepQuietly()
+                    sleepQuietly(controllerPollDelayMillis(false, rescanAt - now))
                     continue
                 }
-                rescanAt = now + RESCAN_INTERVAL_MS
+                rescanAt = now + CONTROLLER_RESCAN_INTERVAL_MS
                 connectedIndex = (0 until USER_INDEXES).firstOrNull {
                     runCatching { xinput.XInputGetState(it, state) }.getOrDefault(1) == 0
                 } ?: -1
@@ -276,7 +276,7 @@ internal object DesktopControllerInput {
                     input.reset()
                     connectedIndex = -1
                 }
-                sleepQuietly()
+                sleepQuietly(controllerPollDelayMillis(connectedIndex != -1, rescanAt - now))
                 continue
             }
 
@@ -315,7 +315,7 @@ internal object DesktopControllerInput {
 
             input.update(directions, buttons, now)
             analog.update(ax, -ay, now)
-            Thread.sleep(POLL_INTERVAL_MS.coerceAtLeast(1L))
+            sleepQuietly(CONTROLLER_POLL_INTERVAL_MS)
         }
     }
 
@@ -394,11 +394,12 @@ internal object DesktopControllerInput {
         val controllers = LinkedHashMap<Int, Pointer>()
         val padStates = HashMap<Int, PadState>()
         val analog = AnalogScrollState()
-        var lastScan = 0L
+        var rescanAt = 0L
+        val start = TimeSource.Monotonic.markNow()
 
         try {
             while (running && !Thread.currentThread().isInterrupted) {
-                val now = System.currentTimeMillis()
+                val now = start.elapsedNow().inWholeMilliseconds
 
                 // Pump the SDL queue so hotplug (a second pad connecting after launch) is detected
                 // without waiting for input on an already-open controller.
@@ -416,8 +417,8 @@ internal object DesktopControllerInput {
                     }
                 }
 
-                if (now - lastScan >= RESCAN_INTERVAL_MS) {
-                    lastScan = now
+                if (now >= rescanAt) {
+                    rescanAt = now + CONTROLLER_RESCAN_INTERVAL_MS
                     sdl.SDL_GameControllerUpdate()
                     val count = sdl.SDL_NumJoysticks()
                     for (index in 0 until max(0, count)) {
@@ -449,8 +450,6 @@ internal object DesktopControllerInput {
 
                         fun pressed(button: Int) = sdl.SDL_GameControllerGetButton(pad, button) != 0
                         fun axis(value: Int) = sdl.SDL_GameControllerGetAxis(pad, value) / 32768f
-                        fun trigger(value: Int) =
-                            (sdl.SDL_GameControllerGetAxis(pad, value).toInt() + 32768) / 65535f
 
                         directions += directionsFromAxes(
                             axis(SDL_CONTROLLER_AXIS_LEFTX),
@@ -472,8 +471,12 @@ internal object DesktopControllerInput {
                         if (pressed(SDL_CONTROLLER_BUTTON_BACK)) buttons += XboxButton.View
                         if (pressed(SDL_CONTROLLER_BUTTON_LEFTSTICK)) buttons += XboxButton.LS
                         if (pressed(SDL_CONTROLLER_BUTTON_RIGHTSTICK)) buttons += XboxButton.RS
-                        if (trigger(SDL_CONTROLLER_AXIS_TRIGGERLEFT) >= 0.55f) buttons += XboxButton.LT
-                        if (trigger(SDL_CONTROLLER_AXIS_TRIGGERRIGHT) >= 0.55f) buttons += XboxButton.RT
+                        if (isSdlTriggerPressed(sdl.SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_TRIGGERLEFT))) {
+                            buttons += XboxButton.LT
+                        }
+                        if (isSdlTriggerPressed(sdl.SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_TRIGGERRIGHT))) {
+                            buttons += XboxButton.RT
+                        }
 
                         padState.update(directions, buttons, now)
 
@@ -490,7 +493,8 @@ internal object DesktopControllerInput {
                     )
                 }
 
-                Thread.sleep(POLL_INTERVAL_MS.coerceAtLeast(1L))
+                val elapsed = start.elapsedNow().inWholeMilliseconds
+                sleepQuietly(controllerPollDelayMillis(controllers.isNotEmpty(), rescanAt - elapsed))
             }
         } finally {
             controllers.values.forEach { runCatching { sdl.SDL_GameControllerClose(it) } }
