@@ -70,7 +70,11 @@ internal fun AppBasicAlertDialog(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    BasicAlertDialog(onDismissRequest = onDismissRequest, properties = properties, modifier = modifier) {
+    BasicAlertDialog(
+        onDismissRequest = onDismissRequest,
+        properties = properties,
+        modifier = modifier.platformTouchScroll(),
+    ) {
         AppOverlayInput { SettingsOverlaySurfaceLayer(content) }
     }
 }

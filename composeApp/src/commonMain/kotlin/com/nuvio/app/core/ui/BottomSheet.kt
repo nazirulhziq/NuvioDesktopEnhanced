@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import com.nuvio.app.isWindows
 
 private val SheetShape = RoundedCornerShape(NuvioTokens.Space.s28)
 
@@ -86,7 +87,13 @@ fun NuvioModalBottomSheet(
                                 if (showDragHandle) {
                                     NuvioBottomSheetDragHandle(Modifier.align(Alignment.CenterHorizontally))
                                 }
-                                content()
+                                if (isWindows) {
+                                    // Touch drags in the body scroll its content. The handle stays
+                                    // outside the fallback so it can still move the sheet.
+                                    Column(Modifier.platformTouchScroll(), content = content)
+                                } else {
+                                    content()
+                                }
                             }
                         }
                     }
