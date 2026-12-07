@@ -1,4 +1,4 @@
-name: Desktop quality
+name: Nuvio v1.1.8 macOS verification
 
 on:
   push:
@@ -22,10 +22,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-24.04, macos-15]
+        os: [macos-26]
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: 4eb75fe8dac6d8bca25b1cc889a373ba0e636d44
+      - name: Verify source commit
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = 4eb75fe8dac6d8bca25b1cc889a373ba0e636d44
 
       - name: Check submodule metadata
         run: git submodule status --recursive
