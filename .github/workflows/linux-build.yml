@@ -51,11 +51,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -sL -o /tmp/appimagetool "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
-          chmod +x /tmp/appimagetool
-          # No FUSE on the runner: unpack and use its AppRun.
-          cd /tmp && /tmp/appimagetool --appimage-extract >/dev/null
-          echo "APPIMAGETOOL=/tmp/squashfs-root/AppRun" >> "$GITHUB_ENV"
+          tool="$RUNNER_TEMP/appimagetool"
+          curl --fail --silent --show-error --location --retry 3 -o "$tool" \
+            "https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage"
+          printf '%s  %s\n' ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0 "$tool" | sha256sum --check -
+          chmod +x "$tool"
+          echo "APPIMAGETOOL=$tool" >> "$GITHUB_ENV"
 
       - name: Build Linux packages
         shell: bash
@@ -66,12 +67,15 @@ jobs:
           ./gradlew :composeApp:packageReleaseDeb \
             -Pcompose.desktop.packaging.checkJdkVendor=false \
             --no-configuration-cache --no-daemon --stacktrace
-          # AppImage is best-effort: the packaging script expects an icon name
-          # derived from the product name, which currently contains a space.
           ./gradlew :composeApp:packageReleaseAppImage \
             -Pcompose.desktop.packaging.checkJdkVendor=false \
             -Pnuvio.appimagetool.path="${APPIMAGETOOL}" \
-            --no-configuration-cache --no-daemon --stacktrace || true
+            --no-configuration-cache --no-daemon --stacktrace
+          shopt -s nullglob
+          deb_packages=(composeApp/build/compose/binaries/main-release/deb/*.deb)
+          appimages=(composeApp/build/compose/release-appimages/*.AppImage)
+          [[ "${#deb_packages[@]}" -eq 1 && -s "${deb_packages[0]}" ]]
+          [[ "${#appimages[@]}" -eq 1 && -s "${appimages[0]}" ]]
 
       - name: List outputs
         if: always()
@@ -85,6 +89,6 @@ jobs:
           name: nuvio-linux-packages
           path: |
             composeApp/build/compose/binaries/main-release/deb/*.deb
-            composeApp/build/compose/binaries/main-release/appimage/*.AppImage
-          if-no-files-found: warn
+            composeApp/build/compose/release-appimages/*.AppImage
+          if-no-files-found: error
           retention-days: 14

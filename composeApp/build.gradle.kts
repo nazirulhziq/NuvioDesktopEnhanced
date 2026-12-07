@@ -1259,7 +1259,7 @@ kotlin {
                 implementation(libs.ktor.server.websockets)
                 implementation(libs.zxing.core)
                 implementation("com.squareup.okhttp3:okhttp:4.12.0")
-                implementation(libs.quickjs.kt)
+                implementation(libs.quickjs.desktop)
                 implementation(libs.ksoup)
                 implementation(libs.sentry.jvm)
                 implementation(libs.jna)

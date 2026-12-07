@@ -48,7 +48,10 @@ fun Menu(
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
-        modifier = modifier.widthIn(min = MenuMinWidth).nuvioDesktopDragScroll(scrollState, Orientation.Vertical),
+        modifier = modifier
+            .widthIn(min = MenuMinWidth)
+            .nuvioDesktopDragScroll(scrollState, Orientation.Vertical)
+            .platformTouchScroll(),
         scrollState = scrollState,
         offset = offset,
         shape = MenuShape,

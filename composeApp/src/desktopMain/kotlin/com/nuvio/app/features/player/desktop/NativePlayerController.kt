@@ -548,7 +548,7 @@ internal class NativePlayerController(
                         pending.headerLines.toTypedArray(),
                         pending.playWhenReady,
                         pending.initialPositionMs,
-                        NativePlayerBridge.controlsPageUrl,
+                        if (nativeCreate == null) NativePlayerBridge.controlsPageUrl else "",
                         pending.decoderPriority,
                         pending.nvidiaRtxSuperResolutionEnabled,
                         eventSink,
