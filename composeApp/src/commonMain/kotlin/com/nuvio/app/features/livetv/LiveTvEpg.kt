@@ -350,8 +350,12 @@ internal fun decodeXmlEntities(value: String): String {
     while (index < value.length) {
         val char = value[index]
         if (char == '&') {
-            val semicolon = value.indexOf(';', index + 1)
-            if (semicolon > index && semicolon - index <= 10) {
+            // Only short entities are supported. Avoid rescanning the remaining text for every
+            // literal ampersand in an imperfect guide.
+            val last = minOf(value.lastIndex, index + 10)
+            var semicolon = index + 1
+            while (semicolon <= last && value[semicolon] != ';') semicolon++
+            if (semicolon <= last) {
                 val entity = value.substring(index + 1, semicolon)
                 val decoded = when {
                     entity == "amp" -> "&"
