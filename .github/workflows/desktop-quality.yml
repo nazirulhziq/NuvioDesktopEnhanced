@@ -22,10 +22,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-24.04]
+        os: [windows-2022, ubuntu-24.04, macos-15]
 
     steps:
       - uses: actions/checkout@v6
+
+      - name: Check submodule metadata
+        run: git submodule status --recursive
 
       - uses: actions/setup-java@v5
         with:
@@ -40,10 +43,12 @@ jobs:
           if (!(Test-Path -LiteralPath local.properties)) {
             New-Item -ItemType File -Path local.properties | Out-Null
           }
-          $sdk = Join-Path $env:ANDROID_HOME 'cmdline-tools/latest/bin/sdkmanager'
-          if ($IsWindows) { $sdk += '.bat' }
-          & $sdk 'platforms;android-37.1'
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path (Join-Path $env:ANDROID_HOME 'platforms/android-37.1/android.jar'))) {
+            $sdk = Join-Path $env:ANDROID_HOME 'cmdline-tools/latest/bin/sdkmanager'
+            if ($IsWindows) { $sdk += '.bat' }
+            & $sdk 'platforms;android-37.1'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Install Linux desktop build dependencies
         if: runner.os == 'Linux'
@@ -63,6 +68,10 @@ jobs:
           $webView2Root = Join-Path $nugetRoot "Microsoft.Web.WebView2.$env:WEBVIEW2_VERSION"
           "WEBVIEW2_ROOT=$webView2Root" >> $env:GITHUB_ENV
 
+      - name: Fetch macOS player runtime
+        if: runner.os == 'macOS'
+        run: git lfs pull --include="composeApp/src/desktopMain/native/macos/runtime/arm64/**" --exclude=""
+
       - name: Run desktop tests
         shell: pwsh
         run: |
@@ -77,8 +86,10 @@ jobs:
           )
           if ($IsWindows) {
             & .\gradlew.bat @options
-          } else {
+          } elseif ($IsLinux) {
             & xvfb-run -a ./gradlew @options
+          } else {
+            & ./gradlew @options
           }
           exit $LASTEXITCODE
 
