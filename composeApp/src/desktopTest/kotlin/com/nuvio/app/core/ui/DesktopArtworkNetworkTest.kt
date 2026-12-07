@@ -57,7 +57,7 @@ class DesktopArtworkNetworkTest {
             .configurePlatformImageLoader()
             .build()
         try {
-            assertEquals(256L * 1024 * 1024, loader.memoryCache!!.maxSize)
+            assertEquals(128L * 1024 * 1024, loader.memoryCache!!.maxSize)
             val fallback = loader.execute(ImageRequest.Builder(PlatformContext.INSTANCE)
                 .data("$root/missing?signature=a%2Fb")
                 .memoryCacheKeyExtra(CustomPosterFallbackInterceptor.FALLBACK_URL_KEY, "$root/source.png?signature=c%2Fd")
