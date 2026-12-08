@@ -1,0 +1,34 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/livetv/xmltv",
+  "unit": "XmltvEntityDecoder.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "xmltv-entities",
+  "exports": [
+    {
+      "name": "decodeXmlEntityUnits",
+      "file": "XmltvEntityDecoder.kt",
+      "line": 4,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "List<Integer>"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<Integer>",
+      "prototype": "com.nuvio.app.features.livetv.xmltv.XmltvEntityDecoderKt.decodeXmlEntityUnits(List<Int> value)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}
