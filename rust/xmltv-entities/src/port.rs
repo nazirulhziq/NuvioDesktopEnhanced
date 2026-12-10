@@ -21,7 +21,7 @@ pub fn decode_xml_entity_units(value: Vec<i64>) -> Result<Vec<i64>, String> {
     Ok(decode(&code_units).into_iter().map(i64::from).collect())
 }
 
-fn decode(mut remaining: &[u16]) -> Vec<u16> {
+pub fn decode(mut remaining: &[u16]) -> Vec<u16> {
     let mut output = Vec::with_capacity(remaining.len());
     while let Some(ampersand) = remaining.iter().position(|&unit| unit == AMP) {
         output.extend_from_slice(&remaining[..ampersand]);
@@ -87,7 +87,7 @@ fn numeric_code_point(units: &[u16], radix: u32) -> Option<u32> {
     ((value == 0 || !negative) && value <= 0x10FFFF).then_some(value)
 }
 
-fn digit(unit: u16, radix: u32) -> Option<u32> {
+pub fn digit(unit: u16, radix: u32) -> Option<u32> {
     let value = match unit {
         0x30..=0x39 => unit - 0x30,
         0x41..=0x46 => unit - 0x41 + 10,

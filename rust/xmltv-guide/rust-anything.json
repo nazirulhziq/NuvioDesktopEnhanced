@@ -1,0 +1,48 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/livetv/guide",
+  "unit": "XmltvGuideScanner.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "xmltv-guide",
+  "exports": [
+    {
+      "name": "xmltvRowsForParity",
+      "file": "XmltvGuideScanner.kt",
+      "line": 186,
+      "params": [
+        {
+          "name": "xml",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "start",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "end",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<String>",
+      "prototype": "com.nuvio.app.features.livetv.XmltvGuideScannerKt.xmltvRowsForParity(String xml, Long start, Long end)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}
