@@ -22,7 +22,7 @@ internal object WindowsAppShortcutIconUpdater {
         runCatching {
             val resource = "icons/app-icon-${icon.key}-transparent.ico"
             val localAppData = knownFolder("LocalApplicationData") ?: return@runCatching
-            val iconDirectory = localAppData.resolve("NuvioCodeineXO/icons")
+            val iconDirectory = localAppData.resolve("NuvioRustTest/icons")
             Files.createDirectories(iconDirectory)
             val iconFile = iconDirectory.resolve("app-icon-${icon.key}-transparent.ico")
             Thread.currentThread().contextClassLoader.getResourceAsStream(resource)?.use { input ->
@@ -50,21 +50,21 @@ internal object WindowsAppShortcutIconUpdater {
         val commonPrograms = knownFolder("CommonPrograms")
 
         desktop?.let {
-            yield(it.resolve("NuvioCodeineXO.lnk"))
+            yield(it.resolve("NuvioRustTest.lnk"))
         }
         programs?.let {
-            yield(it.resolve("NuvioCodeineXO.lnk"))
-            yield(it.resolve("NuvioCodeineXO/NuvioCodeineXO.lnk"))
+            yield(it.resolve("NuvioRustTest.lnk"))
+            yield(it.resolve("NuvioRustTest/NuvioRustTest.lnk"))
         }
         applicationData?.let {
-            yield(it.resolve("Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/NuvioCodeineXO.lnk"))
+            yield(it.resolve("Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/NuvioRustTest.lnk"))
         }
         commonDesktop?.let {
-            yield(it.resolve("NuvioCodeineXO.lnk"))
+            yield(it.resolve("NuvioRustTest.lnk"))
         }
         commonPrograms?.let {
-            yield(it.resolve("NuvioCodeineXO/NuvioCodeineXO.lnk"))
-            yield(it.resolve("NuvioCodeineXO.lnk"))
+            yield(it.resolve("NuvioRustTest/NuvioRustTest.lnk"))
+            yield(it.resolve("NuvioRustTest.lnk"))
         }
     }
 

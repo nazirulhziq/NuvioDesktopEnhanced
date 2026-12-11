@@ -43,7 +43,7 @@ else:
     except Exception as e:
         try:
             import os
-            log_path = os.path.expandvars(r"%APPDATA%\NuvioCodeineXO\svp.log")
+            log_path = os.path.expandvars(r"%APPDATA%\NuvioRustTest\svp.log")
             with open(log_path, "a", encoding="utf-8") as f:
                 f.write(f"CINEMA INTERPOLATION ERROR: {e}\n")
         except Exception:

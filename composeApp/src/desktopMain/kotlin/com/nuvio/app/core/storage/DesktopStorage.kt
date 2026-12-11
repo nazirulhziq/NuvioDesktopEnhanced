@@ -60,7 +60,7 @@ internal object DesktopStorage {
         }
     }
 
-    private const val APP_DIR_NAME = "NuvioCodeineXO"
+    private const val APP_DIR_NAME = "NuvioRustTest"
 
     private fun resolveAppDataDir(): Path {
         val osName = System.getProperty("os.name").orEmpty().lowercase(Locale.ROOT)

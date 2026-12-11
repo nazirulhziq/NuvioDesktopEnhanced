@@ -1,4 +1,4 @@
-name: Build Windows MSI
+name: Build Windows Rust portable test
 
 # Standalone MSI build that does not need any repository secrets.
 # Use this when the full desktop-release pipeline is blocked on
@@ -10,14 +10,14 @@ on:
       ref:
         description: Branch or tag to build from
         required: false
-        default: Dev
+        default: rust/windows-portable-test
 
 permissions:
   contents: read
 
 jobs:
   windows-msi:
-    name: Windows x64 MSI
+    name: Windows x64 portable
     runs-on: windows-2022
     env:
       WEBVIEW2_VERSION: 1.0.4078.44
@@ -76,21 +76,27 @@ jobs:
           }
           "WEBVIEW2_ROOT=$webView2Root" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
-      - name: Build MSI
+      - name: Build Windows portable app
         shell: pwsh
         run: |
-          & .\gradlew.bat `
-            :composeApp:packageReleaseMsi `
-            "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT" `
-            "-Pcompose.desktop.packaging.checkJdkVendor=false" `
-            --no-configuration-cache `
-            --no-daemon `
-            --stacktrace
+          & .\gradlew.bat :composeApp:createDistributable "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT" "-Pcompose.desktop.packaging.checkJdkVendor=false" --no-configuration-cache --no-daemon --stacktrace
+          if ($LASTEXITCODE) { throw 'Gradle failed' }
+          $dist = 'composeApp/build/compose/binaries/main/app/NuvioRustTest'
+          if (!(Test-Path "$dist/NuvioRustTest.exe")) { throw 'Missing portable launcher' }
+          rustup update stable --no-self-update
+          foreach ($crate in 'm3u-playlist','xmltv-entities','xmltv-guide') {
+            cargo +stable build --locked --release --manifest-path "rust/$crate/Cargo.toml" --target-dir target
+            if ($LASTEXITCODE) { throw "Failed to compile $crate" }
+            $dll = $crate.Replace('-','_') + '.dll'
+            Copy-Item "target/release/$dll" "$dist/app/"
+          }
+          Set-Content -Path "$dist/Kotlin comparison.cmd" -Encoding ascii -Value '@start "" "%~dp0NuvioRustTest.exe" --kotlin'
+          Set-Content -Path "$dist/View performance.cmd" -Encoding ascii -Value '@start "" notepad.exe "%LOCALAPPDATA%\NuvioRustTest\performance.log"'
 
-      - name: Upload MSI
+      - name: Upload portable test build
         uses: actions/upload-artifact@v4
         with:
-          name: nuvio-windows-msi
-          path: composeApp/build/compose/release-msis/*.msi
+          name: NuvioRustTest
+          path: composeApp/build/compose/binaries/main/app/NuvioRustTest/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

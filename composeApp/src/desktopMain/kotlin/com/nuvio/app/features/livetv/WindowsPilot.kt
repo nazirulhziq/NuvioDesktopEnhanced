@@ -1,0 +1,54 @@
+package com.nuvio.app.features.livetv
+
+import com.nuvio.app.features.livetv.xmltv.DesktopXmltvDecoder
+import java.io.File
+import java.time.Instant
+
+internal object WindowsPilot {
+    val started = System.nanoTime()
+    var engine = "Rust"
+        private set
+    private val log by lazy {
+        File(System.getenv("LOCALAPPDATA"), "NuvioRustTest/performance.log")
+    }
+
+    fun configure(args: Array<String>) {
+        if ("--kotlin" in args) engine = "Kotlin"
+        for (key in listOf("m3u", "xmltv", "xmltv.guide")) {
+            System.setProperty("nuvio.$key.rust", if (engine == "Rust") "on" else "off")
+        }
+    }
+
+    fun load(name: String) {
+        val exe = System.getProperty("jpackage.app-path")
+        if (exe == null) System.loadLibrary(name)
+        else System.load(File(File(exe).parentFile, "app/$name.dll").absolutePath)
+    }
+
+    @Synchronized
+    fun record(event: String, backend: String, before: Long) {
+        val micros = (System.nanoTime() - before) / 1000
+        runCatching {
+            val runtime = Runtime.getRuntime()
+            val heap = (runtime.totalMemory() - runtime.freeMemory()) / 1048576
+            val cpu = ProcessHandle.current().info().totalCpuDuration().orElse(null)?.toMillis()
+            log.parentFile.mkdirs()
+            if (log.length() > 2097152) log.outputStream().close()
+            log.appendText("${Instant.now()} $event $backend elapsed_us=$micros cpu_total_ms=$cpu heap_MiB=$heap\n")
+        }
+    }
+
+    fun verify() {
+        val playlist = "#EXTM3U\n#EXTINF:-1 tvg-id=\"one\",Demo\nhttps://example.org/test.m3u8\n"
+        val xml = """<tv><channel id="one"><display-name>Demo</display-name></channel><programme channel="one" start="20260101000000 +0000" stop="20260101010000 +0000"><title>A &amp; B</title></programme></tv>"""
+        val start = 1767225600000L
+        val end = start + 7200000
+        val channels = DesktopM3uParser.parse(playlist, null)
+        check(channels.size == 1 && channels == parseM3uPlaylistKotlin(playlist, null))
+        val guide = DesktopXmltvGuideParser.parse(xml, start, end)
+        check(guide.programsByEpgKey.isNotEmpty() && guide == parseXmltvGuideKotlin(xml, start, end))
+        check(DesktopXmltvDecoder.decode("A &amp; B") == "A & B")
+        record("self-check-passed", engine, started)
+    }
+}
+

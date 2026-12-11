@@ -537,11 +537,11 @@ std::wstring localAppDataDirectory(const wchar_t *name) {
     }
     std::wstring directory(localAppData);
     CoTaskMemFree(localAppData);
-    directory += L"\\NuvioCodeineXO\\";
+    directory += L"\\NuvioRustTest\\";
     directory += name;
     int createResult = SHCreateDirectoryExW(nullptr, directory.c_str(), nullptr);
     if (createResult != ERROR_SUCCESS && createResult != ERROR_ALREADY_EXISTS && createResult != ERROR_FILE_EXISTS) {
-        throw std::runtime_error("Failed to create NuvioCodeineXO local data directory");
+        throw std::runtime_error("Failed to create NuvioRustTest local data directory");
     }
     return directory;
 }
@@ -638,7 +638,7 @@ struct MpvApi {
             candidates.push_back(moduleDir + L"\\libmpv-2.dll");
         }
         candidates.push_back(L"libmpv-2.dll");
-        candidates.push_back(L"C:\\Program Files (x86)\\NuvioCodeineXO\\app\\native\\libmpv-2.dll");
+        candidates.push_back(L"C:\\Program Files (x86)\\NuvioRustTest\\app\\native\\libmpv-2.dll");
         candidates.push_back(L"C:\\msys64\\ucrt64\\bin\\libmpv-2.dll");
 
         for (const std::wstring &candidate : candidates) {
@@ -814,7 +814,7 @@ static bool ensureVapourSynthLoaded() {
 static void logSvpEvent(const char *msg) {
     wchar_t appPath[MAX_PATH] = {0};
     if (SUCCEEDED(SHGetFolderPathW(NULL, CSIDL_APPDATA, NULL, 0, appPath))) {
-        std::wstring logFile = std::wstring(appPath) + L"\\NuvioCodeineXO\\svp.log";
+        std::wstring logFile = std::wstring(appPath) + L"\\NuvioRustTest\\svp.log";
         FILE *f = _wfopen(logFile.c_str(), L"a, ccs=UTF-8");
         if (f) {
             fwprintf(f, L"%S\n", msg);
@@ -2509,7 +2509,7 @@ private:
         OutputDebugStringA(("Nuvio player controls: " + diagnostic + "\n").c_str());
         wchar_t appPath[MAX_PATH] = {};
         if (SUCCEEDED(SHGetFolderPathW(nullptr, CSIDL_APPDATA, nullptr, 0, appPath))) {
-            const std::wstring path = std::wstring(appPath) + L"\\NuvioCodeineXO\\player-controls.log";
+            const std::wstring path = std::wstring(appPath) + L"\\NuvioRustTest\\player-controls.log";
             FILE *file = _wfopen(path.c_str(), L"a, ccs=UTF-8");
             if (file) {
                 SYSTEMTIME time = {};

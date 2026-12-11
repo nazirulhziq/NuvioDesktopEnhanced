@@ -5,11 +5,12 @@ import java.util.logging.Logger
 
 internal object DesktopXmltvDecoder {
     private val logger = Logger.getLogger(DesktopXmltvDecoder::class.java.name)
+    private val reported = AtomicBoolean()
     private val nativeProblemReported = AtomicBoolean()
     private val mode = System.getProperty("nuvio.xmltv.rust")
     private val nativeAvailable by lazy {
         try {
-            System.loadLibrary("xmltv_entities")
+            com.nuvio.app.features.livetv.WindowsPilot.load("xmltv_entities")
             true
         } catch (_: UnsatisfiedLinkError) {
             logger.warning("Rust XMLTV decoder library unavailable. Using the Kotlin decoder.")
@@ -23,6 +24,7 @@ internal object DesktopXmltvDecoder {
     fun decode(value: String): String {
         if (mode != "on" && mode != "shadow") return decodeXmlEntities(value)
         if ('&' !in value) return value
+        val before = if (reported.get()) 0L else System.nanoTime()
         val native = if (nativeAvailable) {
             try {
                 decodeNative(value.toCharArray())?.concatToString()
@@ -35,7 +37,10 @@ internal object DesktopXmltvDecoder {
         } else {
             null
         }
-        if (native != null && mode == "on") return native
+        if (native != null && mode == "on") {
+            if (reported.compareAndSet(false, true)) com.nuvio.app.features.livetv.WindowsPilot.record("entities", "Rust", before)
+            return native
+        }
         val original = decodeXmlEntities(value)
         if (native != null && native != original && nativeProblemReported.compareAndSet(false, true)) {
             logger.warning("Rust XMLTV decoder returned different text in shadow mode.")

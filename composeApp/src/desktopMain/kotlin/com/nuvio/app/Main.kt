@@ -69,6 +69,12 @@ private const val MacosDarkAquaAppearance = "NSAppearanceNameDarkAqua"
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun main(args: Array<String>) {
+    val testPilot = com.nuvio.app.features.livetv.WindowsPilot
+    testPilot.configure(args)
+    if ("--check-parsers" in args) {
+        testPilot.verify()
+        return
+    }
     if (!DesktopSingleInstanceController.startOrForward(args)) {
         return
     }
@@ -168,7 +174,7 @@ fun main(args: Array<String>) {
 
         SwingWindow(
             onCloseRequest = closeApplication,
-            title = if (smokePlayerUrl == null) "Nuvio Desktop Enhanced" else "Nuvio Desktop Enhanced Player Smoke",
+            title = if (smokePlayerUrl == null) "Nuvio Test - ${testPilot.engine}" else "Nuvio Desktop Enhanced Player Smoke",
             state = windowState,
             icon = painterResource(appIconState.selected.transparentPreviewResource),
             init = ::configureMacosWindowBeforePeer,
@@ -238,6 +244,7 @@ fun main(args: Array<String>) {
             }
             DisposableEffect(window, windowState) {
                 DesktopSingleInstanceController.attachWindow(window, windowState)
+                testPilot.record("window-attached", testPilot.engine, testPilot.started)
                 val unregisterFullscreenToggle = registerDesktopAppFullscreenToggle(
                     handler = { targetWindow ->
                         if (targetWindow == null || targetWindow === window) {

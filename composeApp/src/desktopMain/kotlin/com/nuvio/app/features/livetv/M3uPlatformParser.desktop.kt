@@ -18,7 +18,7 @@ internal object DesktopM3uParser {
     private val loggedNativeError = AtomicBoolean()
     private val nativeAvailable by lazy {
         try {
-            System.loadLibrary("m3u_playlist")
+            com.nuvio.app.features.livetv.WindowsPilot.load("m3u_playlist")
             true
         } catch (_: UnsatisfiedLinkError) {
             warnOnce("Rust M3U parser library is unavailable. Using Kotlin.")
@@ -30,13 +30,15 @@ internal object DesktopM3uParser {
     }
 
     fun parse(payload: String, playlist: LiveTvPlaylist?): List<LiveTvChannel> {
-        if (mode != "on" && mode != "shadow") return parseM3uPlaylistKotlin(payload, playlist)
+        val before = System.nanoTime()
+        if (mode != "on" && mode != "shadow") return parseM3uPlaylistKotlin(payload, playlist).also { WindowsPilot.record("M3U", "Kotlin", before) }
         val parsed = parseWithRust(payload, playlist)
-        if (mode == "on" && parsed != null) return parsed
+        if (mode == "on" && parsed != null) return parsed.also { WindowsPilot.record("M3U", "Rust", before) }
         val original = parseM3uPlaylistKotlin(payload, playlist)
         if (parsed != null && parsed != original && loggedMismatch.compareAndSet(false, true)) {
             logger.warning("Rust M3U parser returned different channels in shadow mode.")
         }
+        WindowsPilot.record("M3U", if (parsed == null) "fallback" else "shadow", before)
         return original
     }
 

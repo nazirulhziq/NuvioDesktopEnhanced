@@ -18,7 +18,7 @@ internal object DesktopXmltvGuideParser {
     private val loggedUnavailable = AtomicBoolean()
     private val nativeAvailable by lazy {
         try {
-            System.loadLibrary("xmltv_guide")
+            com.nuvio.app.features.livetv.WindowsPilot.load("xmltv_guide")
             true
         } catch (_: UnsatisfiedLinkError) {
             warnOnce()
@@ -30,13 +30,15 @@ internal object DesktopXmltvGuideParser {
     }
 
     fun parse(xml: String, start: Long, end: Long): LiveTvEpgGuide {
-        if (mode != "on" && mode != "shadow") return parseXmltvGuideKotlin(xml, start, end)
+        val before = System.nanoTime()
+        if (mode != "on" && mode != "shadow") return parseXmltvGuideKotlin(xml, start, end).also { WindowsPilot.record("XMLTV", "Kotlin", before) }
         val native = parseWithRust(xml, start, end)
-        if (mode == "on" && native != null) return native
+        if (mode == "on" && native != null) return native.also { WindowsPilot.record("XMLTV", "Rust", before) }
         val original = parseXmltvGuideKotlin(xml, start, end)
         if (native != null && native != original && loggedMismatch.compareAndSet(false, true)) {
             logger.warning("Rust XMLTV guide parser returned a different schedule in shadow mode.")
         }
+        WindowsPilot.record("XMLTV", if (native == null) "fallback" else "shadow", before)
         return original
     }
 
