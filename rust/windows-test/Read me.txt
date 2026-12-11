@@ -1,0 +1,24 @@
+Nuvio for Windows - Rust pilot
+
+Start Rust.cmd opens the test app and samples its CPU and memory every five seconds.
+Start Kotlin.cmd runs the same app using Kotlin for the three parsers.
+Close the test app completely before switching modes. Both modes share the test profile.
+NuvioRustTest.exe opens Rust mode without the extra resource monitor.
+
+Use a guest or test account for local comparisons. A signed-in account can still sync
+changes to other devices. Your stable Windows app has a separate local profile.
+Try the same M3U playlist and XMLTV guide in both modes. Force a refresh so the app
+actually parses the data. Compare channel counts, guide times, titles and playback.
+Repeat after the first load to separate startup costs from steady-state performance.
+
+Open logs.cmd opens %LOCALAPPDATA%\NuvioRustTest.
+performance.log records parser and window event duration in microseconds (1000 = 1 ms),
+cumulative process CPU time and Java heap usage. A fallback entry means Kotlin took over.
+The Rust guide reads entities internally. A separate entities entry is only expected
+when the standalone decoder runs. A cached guide may have no new parser entry.
+resources.csv records average CPU share of the whole PC and the app's working set
+in MiB including native memory. The monitor does not count separate child processes.
+Only share these two files if needed. Other files may contain private account data.
+
+The portable app has no automatic updater. No installation is required.
+Settings are in %APPDATA%\NuvioRustTest and cache and logs in %LOCALAPPDATA%\NuvioRustTest.

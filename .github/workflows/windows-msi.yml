@@ -90,8 +90,8 @@ jobs:
             $dll = $crate.Replace('-','_') + '.dll'
             Copy-Item "target/release/$dll" "$dist/app/"
           }
-          Set-Content -Path "$dist/Kotlin comparison.cmd" -Encoding ascii -Value '@start "" "%~dp0NuvioRustTest.exe" --kotlin'
-          Set-Content -Path "$dist/View performance.cmd" -Encoding ascii -Value '@start "" notepad.exe "%LOCALAPPDATA%\NuvioRustTest\performance.log"'
+          Copy-Item "rust/windows-test/*" $dist
+
 
       - name: Upload portable test build
         uses: actions/upload-artifact@v4
