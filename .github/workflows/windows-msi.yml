@@ -114,7 +114,7 @@ jobs:
       - name: Test Live TV sources and watch statistics
         shell: pwsh
         run: |
-          & .\gradlew.bat :composeApp:desktopTest --tests "*LiveTvAddonSourcesTest" --tests "*ProfileWatchStatsTest" --tests "*CoarseActivityScoresTest" --tests "*CueMatcherTest" "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT" --no-configuration-cache --no-daemon
+          & .\gradlew.bat :composeApp:desktopTest --tests "*LiveTvAddonSourcesTest" --tests "*ProfileWatchStatsTest" --tests "*CoarseActivityScoresTest" --tests "*CueMatcherTest" --tests "*ActivityTimelineRankingTest" "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT" --no-configuration-cache --no-daemon
           if ($LASTEXITCODE) { throw 'Desktop tests failed' }
 
       - name: Build Windows portable app
@@ -125,7 +125,7 @@ jobs:
           $dist = 'composeApp/build/compose/binaries/main/app/NuvioRustTest'
           if (!(Test-Path "$dist/NuvioRustTest.exe")) { throw 'Missing portable launcher' }
           rustup update stable --no-self-update
-          foreach ($crate in 'm3u-playlist','xmltv-entities','xmltv-guide','srt-cues','webvtt-cues','ass-cues','ttml-cues','autosync-coarse','autosync-cue-match','autosync-timeline') {
+          foreach ($crate in 'm3u-playlist','xmltv-entities','xmltv-guide','srt-cues','webvtt-cues','ass-cues','ttml-cues','autosync-coarse','autosync-cue-match','autosync-timeline','autosync-ranking') {
             cargo +stable build --locked --release --manifest-path "rust/$crate/Cargo.toml" --target-dir target
             if ($LASTEXITCODE) { throw "Failed to compile $crate" }
             $dll = $crate.Replace('-','_') + '.dll'
@@ -138,7 +138,7 @@ jobs:
         shell: pwsh
         run: |
           $dist = (Resolve-Path 'composeApp/build/compose/binaries/main/app/NuvioRustTest').Path
-          $nativeLibraries = @("app/srt_cues.dll", "app/webvtt_cues.dll", "app/ass_cues.dll", "app/ttml_cues.dll", "app/autosync_coarse.dll", "app/autosync_cue_match.dll", "app/autosync_timeline.dll") | ForEach-Object { Join-Path $dist $_ }
+          $nativeLibraries = @("app/srt_cues.dll", "app/webvtt_cues.dll", "app/ass_cues.dll", "app/ttml_cues.dll", "app/autosync_coarse.dll", "app/autosync_cue_match.dll", "app/autosync_timeline.dll", "app/autosync_ranking.dll") | ForEach-Object { Join-Path $dist $_ }
           foreach ($engine in 'Rust','Kotlin','fallback') {
             $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP "nuvio-parser-check-$engine"
             $options = @('--check-parsers')
@@ -155,7 +155,7 @@ jobs:
               $results
               $mode = if ($engine -eq 'Kotlin') { 'Kotlin' } else { 'Rust' }
               if ($engine -ne 'Kotlin') {
-                foreach ($format in 'SRT', 'WebVTT', 'ASS', 'TTML', 'CoarseAlignment', 'CueMatching', 'ActivityTimeline') {
+                foreach ($format in 'SRT', 'WebVTT', 'ASS', 'TTML', 'CoarseAlignment', 'CueMatching', 'ActivityTimeline', 'CoarseRanking') {
                   if (!($results -match " $format $engine ")) { throw "Missing $format $engine result" }
                 }
               }

@@ -50,8 +50,6 @@ internal object AutoSyncTimelineRetimer {
     // Dense dialogue saturates 500 ms coarse bins, so neighbouring offsets can score within a
     // hair of each other and the coarse argmax lands on a plateau edge. Fine refinement then
     // spans the whole contiguous plateau (capped) instead of only the argmax's own radius.
-    private const val ACTIVITY_COARSE_PLATEAU_SCORE_EPSILON = 0.01
-    private const val ACTIVITY_COARSE_PLATEAU_MAX_EXTENT_MS = 3_000L
     // Coverage scoring stays flat across such a plateau even at 100 ms bins. Fine offsets within
     // this score of the fine best are separated by how closely target cue starts land on
     // reference cue starts, which is sharp to a single bin.
@@ -59,7 +57,6 @@ internal object AutoSyncTimelineRetimer {
     private const val ACTIVITY_ONSET_MATCH_TOLERANCE_MS = 250L
     private const val ACTIVITY_MIN_SCORE = 0.55
     private const val ACTIVITY_MIN_MARGIN = 0.02
-    private const val ACTIVITY_DISTINCT_TRANSFORM_MS = 3_000.0
     private const val ACTIVITY_MIN_SCALE = 0.94
     private const val ACTIVITY_MAX_SCALE = 1.06
     private const val ACTIVITY_SCALE_DEDUP = 0.00035
@@ -73,7 +70,6 @@ internal object AutoSyncTimelineRetimer {
     private const val DELAY_ONLY_MIN_SEGMENT_SCORE = 0.68
     private const val DELAY_ONLY_SEGMENT_SEARCH_RADIUS_MS = 1_000L
     private const val DELAY_ONLY_MAX_SEGMENT_OFFSET_DELTA_MS = 500L
-    private const val DELAY_ONLY_DISTINCT_OFFSET_MS = 3_000L
     private const val DELAY_ONLY_FAST_PATH_MIN_SCORE = 0.90
     private const val DELAY_ONLY_FAST_PATH_MIN_MARGIN = 0.04
     private const val DELAY_ONLY_FAST_PATH_REQUIRED_SEGMENTS = 3
@@ -653,21 +649,8 @@ internal object AutoSyncTimelineRetimer {
         cancellationCheck: (() -> Unit)? = null,
     ): DelayOnlySearchEvidence? {
         val offsetRange = coarseOffsetRange(referenceActivity.coarse, targetActivity.coarse)
-        val scores = DoubleArray(offsetRange.last - offsetRange.first + 1) { Double.NaN }
-        val candidates = ArrayList<ActivityCandidate>(scores.size)
-
-        forEachCoarseActivityScore(
-            referenceActivity.coarse.scoring, targetActivity.coarse.scoring, offsetRange, cancellationCheck,
-        ) { offsetBins, score ->
-            scores[offsetBins - offsetRange.first] = score
-            candidates += ActivityCandidate(
-                scale = 1.0,
-                interceptMs = offsetBins * ACTIVITY_COARSE_BIN_MS,
-                score = score,
-            )
-        }
-
-        val seed = buildDelayOnlySearchSeed(candidates) ?: return null
+        val sweep = collectCoarseSweep(referenceActivity.coarse, targetActivity.coarse, 1.0, offsetRange, cancellationCheck)
+        val seed = buildDelayOnlySearchSeed(sweep) ?: return null
         val refined = refineDelayOnlySearchSeed(
             referenceActivity = referenceActivity,
             targetActivity = targetActivity,
@@ -675,7 +658,7 @@ internal object AutoSyncTimelineRetimer {
             cancellationCheck = cancellationCheck,
         )
         return DelayOnlySearchEvidence(
-            coarseScores = scores,
+            coarseScores = sweep.scores,
             firstOffsetBins = offsetRange.first,
             seed = refined,
         )
@@ -972,59 +955,27 @@ internal object AutoSyncTimelineRetimer {
         if (reference.size < MIN_CUES || target.size < MIN_CUES) return null
 
         val referenceCoarse = referenceActivity.coarse
-        val coarseCandidates = mutableListOf<ActivityCandidate>()
-        val unitScaleCandidates = mutableListOf<ActivityCandidate>()
+        val sweeps = ArrayList<CoarseScoreSweep>()
+        var unitSweep: CoarseScoreSweep? = null
 
         for (scale in activityScaleCandidates(reference, target)) {
             cancellationCheck?.invoke()
-
-            if (scale == 1.0 && precomputedUnitEvidence != null) {
+            val sweep = if (scale == 1.0 && precomputedUnitEvidence != null) {
                 val evidence = precomputedUnitEvidence
-                for (evidenceIndex in evidence.coarseScores.indices) {
-                    if (evidenceIndex % 64 == 0) cancellationCheck?.invoke()
-                    val score = evidence.coarseScores[evidenceIndex]
-                    if (score.isNaN()) continue
-                    val offsetBins = evidence.firstOffsetBins + evidenceIndex
-                    val candidate = ActivityCandidate(
-                        scale = 1.0,
-                        interceptMs = offsetBins * ACTIVITY_COARSE_BIN_MS,
-                        score = score,
-                    )
-                    coarseCandidates += candidate
-                    unitScaleCandidates += candidate
-                }
-                continue
-            }
-
-            val targetCoarse = if (scale == 1.0) {
-                targetActivity.coarse
+                for (ignored in evidence.coarseScores.indices step 64) cancellationCheck?.invoke()
+                CoarseScoreSweep(1.0, evidence.firstOffsetBins, evidence.coarseScores)
             } else {
-                buildActivityTimeline(target, scale, ACTIVITY_COARSE_BIN_MS) ?: continue
+                val activity = if (scale == 1.0) targetActivity.coarse
+                    else buildActivityTimeline(target, scale, ACTIVITY_COARSE_BIN_MS) ?: continue
+                collectCoarseSweep(referenceCoarse, activity, scale, coarseOffsetRange(referenceCoarse, activity), cancellationCheck)
             }
-            val offsetRange = coarseOffsetRange(referenceCoarse, targetCoarse)
-            forEachCoarseActivityScore(
-                referenceCoarse.scoring, targetCoarse.scoring, offsetRange, cancellationCheck,
-            ) { offsetBins, score ->
-                val candidate = ActivityCandidate(
-                    scale = scale,
-                    interceptMs = offsetBins * ACTIVITY_COARSE_BIN_MS,
-                    score = score,
-                )
-                coarseCandidates += candidate
-                if (scale == 1.0) unitScaleCandidates += candidate
-            }
+            sweeps += sweep
+            if (scale == 1.0) unitSweep = sweep
         }
 
-        val coarseBest = coarseCandidates.maxByOrNull { it.score } ?: return null
         val targetEndMs = target.maxOf { it.endTimeMs }.toDouble()
-        val secondDistinct = coarseCandidates.asSequence()
-            .filter { candidate ->
-                candidate !== coarseBest &&
-                    isDistinctActivityTransform(coarseBest, candidate, targetEndMs)
-            }
-            .maxByOrNull { it.score }
-        val margin = coarseBest.score - (secondDistinct?.score ?: 0.0)
-
+        val selected = selectCoarseTransform(sweeps, targetEndMs) ?: return null
+        val coarseBest = ActivityCandidate(selected.scale, selected.offset, selected.score)
         val referenceFine = referenceActivity.fine
         val targetFine = if (coarseBest.scale == 1.0) {
             targetActivity.fine
@@ -1033,15 +984,14 @@ internal object AutoSyncTimelineRetimer {
                 ?: return null
         }
 
-        val plateau = coarsePlateauMs(coarseCandidates, coarseBest)
         val fineBest = fineActivityBest(
             referenceFine = referenceFine,
             targetFine = targetFine,
             referenceStarts = referenceActivity.starts,
             targetStarts = targetActivity.starts,
             scale = coarseBest.scale,
-            plateauStartMs = plateau.first,
-            plateauEndMs = plateau.last,
+            plateauStartMs = selected.plateauStart,
+            plateauEndMs = selected.plateauEnd,
             cancellationCheck = cancellationCheck,
         )
 
@@ -1050,7 +1000,7 @@ internal object AutoSyncTimelineRetimer {
             // Preserve the original branch exactly: a fine unit-scale seed was carried forward
             // only when unit scale itself won the global coarse search.
             if (coarseBest.scale == 1.0) seed else seed.copy(fine = null)
-        } ?: buildDelayOnlySearchSeed(unitScaleCandidates)?.let { seed ->
+        } ?: unitSweep?.let(::buildDelayOnlySearchSeed)?.let { seed ->
             if (coarseBest.scale == 1.0) seed.copy(fine = fineBest) else seed
         }
 
@@ -1058,46 +1008,9 @@ internal object AutoSyncTimelineRetimer {
             scale = best.scale,
             interceptMs = best.interceptMs.toDouble(),
             score = best.score,
-            margin = margin,
+            margin = selected.margin,
             delayOnlySeed = unitSeed,
         )
-    }
-
-    /**
-     * Contiguous coarse offsets around [best] (same scale) scoring within
-     * [ACTIVITY_COARSE_PLATEAU_SCORE_EPSILON] of it, capped at
-     * [ACTIVITY_COARSE_PLATEAU_MAX_EXTENT_MS] on each side. [candidates] of one scale are in
-     * ascending offset order, as every coarse sweep produces them.
-     */
-    private fun coarsePlateauMs(
-        candidates: List<ActivityCandidate>,
-        best: ActivityCandidate,
-    ): LongRange {
-        val bestIndex = candidates.indexOfFirst { it === best }
-        if (bestIndex < 0) return best.interceptMs..best.interceptMs
-        val floor = best.score - ACTIVITY_COARSE_PLATEAU_SCORE_EPSILON
-
-        fun extent(step: Int): Long {
-            var edge = best.interceptMs
-            var index = bestIndex + step
-            while (index in candidates.indices) {
-                val candidate = candidates[index]
-                if (
-                    candidate.scale != best.scale ||
-                    candidate.interceptMs != edge + step * ACTIVITY_COARSE_BIN_MS ||
-                    candidate.score < floor ||
-                    abs(candidate.interceptMs - best.interceptMs) >
-                    ACTIVITY_COARSE_PLATEAU_MAX_EXTENT_MS
-                ) {
-                    break
-                }
-                edge = candidate.interceptMs
-                index += step
-            }
-            return edge
-        }
-
-        return extent(-1)..extent(1)
     }
 
     /**
@@ -1192,26 +1105,30 @@ internal object AutoSyncTimelineRetimer {
         return agreement
     }
 
-    private fun buildDelayOnlySearchSeed(
-        candidates: List<ActivityCandidate>,
-    ): DelayOnlySearchSeed? {
-        val coarse = candidates.maxByOrNull { it.score } ?: return null
-        val secondDistinct = candidates.asSequence()
-            .filter { candidate ->
-                abs(candidate.interceptMs - coarse.interceptMs) >=
-                    DELAY_ONLY_DISTINCT_OFFSET_MS
-            }
-            .maxByOrNull { it.score }
-        val plateau = coarsePlateauMs(candidates, coarse)
-        return DelayOnlySearchSeed(
-            coarse = coarse,
-            margin = coarse.score - (secondDistinct?.score ?: 0.0),
-            fine = null,
-            plateauStartMs = plateau.first,
-            plateauEndMs = plateau.last,
-        )
+    private fun collectCoarseSweep(
+        reference: ActivityTimeline,
+        target: ActivityTimeline,
+        scale: Double,
+        offsets: IntRange,
+        cancellationCheck: (() -> Unit)?,
+    ): CoarseScoreSweep {
+        val scores = DoubleArray(offsets.last - offsets.first + 1) { Double.NaN }
+        forEachCoarseActivityScore(reference.scoring, target.scoring, offsets, cancellationCheck) { offset, score ->
+            scores[offset - offsets.first] = score
+        }
+        return CoarseScoreSweep(scale, offsets.first, scores)
     }
 
+    private fun buildDelayOnlySearchSeed(sweep: CoarseScoreSweep): DelayOnlySearchSeed? =
+        selectCoarseTransform(listOf(sweep), targetEndMs = 0.0)?.let { selected ->
+            DelayOnlySearchSeed(
+                coarse = ActivityCandidate(selected.scale, selected.offset, selected.score),
+                margin = selected.margin,
+                fine = null,
+                plateauStartMs = selected.plateauStart,
+                plateauEndMs = selected.plateauEnd,
+            )
+        }
     private fun buildActivityTimeline(cues: List<SubtitleSyncCue>, scale: Double, binMs: Long): ActivityTimeline? =
         buildActivityTimelineForPlatform(cues, scale, binMs)
             ?: buildActivityTimelineKotlin(cues.size, scale, binMs, { cues[it].startTimeMs }, { cues[it].endTimeMs })
@@ -1267,19 +1184,6 @@ internal object AutoSyncTimelineRetimer {
 
         return min(-baseBins, reference.firstActive - target.firstActive - baseBins)..
             max(baseBins, reference.lastActive - target.lastActive + baseBins)
-    }
-
-    private fun isDistinctActivityTransform(
-        first: ActivityCandidate,
-        second: ActivityCandidate,
-        targetEndMs: Double,
-    ): Boolean {
-        val startDifference = abs(first.interceptMs - second.interceptMs).toDouble()
-        val endDifference = abs(
-            targetEndMs * first.scale + first.interceptMs -
-                (targetEndMs * second.scale + second.interceptMs),
-        )
-        return max(startDifference, endDifference) >= ACTIVITY_DISTINCT_TRANSFORM_MS
     }
 
     private fun coverageSegmentsPassed(

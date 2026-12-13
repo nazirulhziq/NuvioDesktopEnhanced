@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/ranking",
+  "unit": "CoarseTransformRanking.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-ranking",
+  "exports": [
+    {
+      "name": "coarseTransformForParity",
+      "file": "CoarseTransformRanking.kt",
+      "line": 65,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "endText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<String>",
+      "prototype": "com.nuvio.app.features.autosync.CoarseTransformRankingKt.coarseTransformForParity(String input, String endText)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}
