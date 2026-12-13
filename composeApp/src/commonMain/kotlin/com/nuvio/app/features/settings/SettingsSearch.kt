@@ -560,13 +560,13 @@ internal fun settingsSearchEntries(
         page = SettingsPage.WatchStats,
         key = "watch-stats",
         title = stringResource(Res.string.compose_settings_page_watch_stats),
-        description = "Titles watched, progress and total watch time",
+        description = "Watched titles, series genres and recent history",
     )
     addPage(
         page = SettingsPage.LiveTv,
         key = "live-tv",
         title = stringResource(Res.string.compose_settings_page_live_tv),
-        description = stringResource(Res.string.live_tv_empty_title),
+        description = stringResource(Res.string.live_tv_addon_settings_description),
     )
     addPage(
         page = SettingsPage.MediaServers,

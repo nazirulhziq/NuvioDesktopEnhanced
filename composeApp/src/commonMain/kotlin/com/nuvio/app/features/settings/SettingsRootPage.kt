@@ -73,6 +73,13 @@ internal fun LazyListScope.settingsRootContent(
                     }
                     SettingsCategory.Watch -> {
                         SettingsPageRow(
+                            page = SettingsPage.LiveTv,
+                            description = Res.string.live_tv_addon_settings_description,
+                            isTablet = isTablet,
+                            onPageClick = onPageClick,
+                        )
+                        SettingsGroupDivider(isTablet = isTablet)
+                        SettingsPageRow(
                             page = SettingsPage.ContentDiscovery,
                             description = Res.string.compose_settings_root_content_discovery_description,
                             isTablet = isTablet,

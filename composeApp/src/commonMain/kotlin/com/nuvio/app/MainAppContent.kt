@@ -472,6 +472,7 @@ internal fun MainAppContent(
     val metaScreenSettingsTitle = stringResource(Res.string.compose_settings_page_meta_screen)
     val continueWatchingSettingsTitle = stringResource(Res.string.compose_settings_page_continue_watching)
     val debridSettingsTitle = stringResource(Res.string.compose_settings_page_debrid)
+    val liveTvSettingsTitle = stringResource(Res.string.compose_settings_page_live_tv)
     val downloadsTitle = stringResource(Res.string.compose_settings_root_downloads_title)
     val addonsSettingsTitle = stringResource(Res.string.compose_settings_page_addons)
     val pluginsSettingsTitle = stringResource(Res.string.compose_settings_page_plugins)
@@ -1846,6 +1847,15 @@ internal fun MainAppContent(
                         },
                         actions = { isTabletLayout ->
                             AppTabActions(
+                                onLiveTvSettingsClick = {
+                                    val pageName = com.nuvio.app.features.settings.SettingsPage.LiveTv.name
+                                    if (useNativeNavigation && !isTabletLayout) {
+                                        navController.navigate(SettingsPageRoute(pageName, liveTvSettingsTitle))
+                                    } else {
+                                        requestedSettingsPageName = pageName
+                                        activateTab(AppScreenTab.Settings)
+                                    }
+                                },
                                 onLiveTvCatalogClick = { catalog ->
                                     val launch = CatalogLaunch(catalog.title, catalog.addonName, catalog.target, liveTvProfileId = activePlaybackProfileId)
                                     navController.navigate(CatalogRoute(CatalogLaunchStore.put(launch), catalog.title, catalog.addonName))

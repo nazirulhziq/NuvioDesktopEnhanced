@@ -146,6 +146,7 @@ fun LiveTvScreen(
     scrollToTopRequests: Flow<Unit> = emptyFlow(),
     onChannelClick: (LiveTvChannel) -> Unit,
     onAddonCatalogClick: (LiveTvAddonCatalog) -> Unit,
+    onManageAddonSources: () -> Unit = {},
     onVodClick: (LiveTvVodPlayback) -> Unit = {},
 ) {
     val uiState by remember {
@@ -577,7 +578,7 @@ fun LiveTvScreen(
             }
 
             if (section == LiveTvSection.Addons) {
-                item { LiveTvAddonSection(onAddonCatalogClick) }
+                item { LiveTvAddonSection(onAddonCatalogClick, onManageAddonSources) }
             } else if (uiState.hasPlaylist && section == LiveTvSection.Guide && uiState.channels.isNotEmpty()) {
                 when {
                     guideChannels.isNotEmpty() -> liveTvGuideRows(

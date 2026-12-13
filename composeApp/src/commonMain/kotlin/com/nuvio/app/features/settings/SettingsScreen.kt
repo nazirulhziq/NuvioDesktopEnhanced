@@ -653,7 +653,7 @@ private fun MobileSettingsScreen(
                     }
                     SettingsPage.LicensesAttributions -> onLicensesAttributionsClick()
                     SettingsPage.ContinueWatching -> onContinueWatchingClick()
-                    SettingsPage.LiveTv -> onAddonsClick()
+                    SettingsPage.LiveTv -> onPageChange(SettingsPage.LiveTv)
                     SettingsPage.Addons -> onAddonsClick()
                     SettingsPage.Plugins -> {
                         if (AppFeaturePolicy.pluginsEnabled) {

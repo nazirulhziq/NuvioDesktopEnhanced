@@ -47,7 +47,7 @@ private fun selectedSources(profile: String?): Set<String> {
 }
 
 @Composable
-internal fun LiveTvAddonSection(onOpen: (LiveTvAddonCatalog) -> Unit) {
+internal fun LiveTvAddonSection(onOpen: (LiveTvAddonCatalog) -> Unit, onManageSources: () -> Unit) {
     val selected = selectedSources(liveTvProfileScope())
     val installed by AddonRepository.uiState.collectAsStateWithLifecycle()
     val sources = remember(installed.addons, selected) {
@@ -56,6 +56,9 @@ internal fun LiveTvAddonSection(onOpen: (LiveTvAddonCatalog) -> Unit) {
     val visible = remember(sources) { sources.flatMap(::liveTvAddonCatalogs) }
     val loading = sources.any { it.isRefreshing }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+        OutlinedButton(onClick = onManageSources) {
+            Text(stringResource(Res.string.live_tv_manage_sources))
+        }
         if (visible.isEmpty() && !loading) {
             Text(stringResource(Res.string.live_tv_addon_select))
         }

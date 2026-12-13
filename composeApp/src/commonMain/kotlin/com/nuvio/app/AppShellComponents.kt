@@ -210,6 +210,7 @@ internal data class AppTabRequests(
 
 internal data class AppTabActions(
     val onLiveTvCatalogClick: (com.nuvio.app.features.livetv.LiveTvAddonCatalog) -> Unit,
+    val onLiveTvSettingsClick: () -> Unit = {},
     val onLiveTvChannelClick: ((com.nuvio.app.features.livetv.LiveTvChannel) -> Unit)? = null,
     val onLiveTvVodClick: ((com.nuvio.app.features.livetv.LiveTvVodPlayback) -> Unit)? = null,
     val onCatalogClick: ((HomeCatalogSection) -> Unit)? = null,
@@ -354,6 +355,7 @@ internal fun AppTabHost(
                     modifier = Modifier.fillMaxSize(),
                     scrollToTopRequests = requests.liveTvScrollToTopRequests,
                     onAddonCatalogClick = actions.onLiveTvCatalogClick,
+                    onManageAddonSources = actions.onLiveTvSettingsClick,
                     onChannelClick = { channel -> actions.onLiveTvChannelClick?.invoke(channel) },
                     onVodClick = { vod -> actions.onLiveTvVodClick?.invoke(vod) },
                 )

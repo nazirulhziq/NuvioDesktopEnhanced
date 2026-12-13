@@ -114,7 +114,7 @@ jobs:
       - name: Test Live TV sources and watch statistics
         shell: pwsh
         run: |
-          & .\gradlew.bat :composeApp:desktopTest --tests "*LiveTvAddonSourcesTest" --tests "*ProfileWatchStatsTest" --tests "*CoarseActivityScoresTest" --tests "*CueMatcherTest" --tests "*ActivityTimelineRankingTest" "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT" --no-configuration-cache --no-daemon
+          & .\gradlew.bat :composeApp:desktopTest --tests "*LiveTvAddonSourcesTest" --tests "*ProfileWatchStatsTest" --tests "*CoarseActivityScoresTest" --tests "*CueMatcherTest" --tests "*ActivityTimelineRankingTest" --tests "*LiveTvAndWatchDashboardTest" "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT" --no-configuration-cache --no-daemon
           if ($LASTEXITCODE) { throw 'Desktop tests failed' }
 
       - name: Build Windows portable app

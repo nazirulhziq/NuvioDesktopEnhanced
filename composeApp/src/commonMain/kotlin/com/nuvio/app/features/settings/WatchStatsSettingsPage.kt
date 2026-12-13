@@ -4,11 +4,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.TextStyle
+import com.nuvio.app.core.ui.nuvio
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.core.auth.AuthRepository
 import com.nuvio.app.core.auth.AuthState
@@ -19,14 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import nuvio.composeapp.generated.resources.*
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-
-private enum class StatsTab(val label: StringResource) {
-    Overview(Res.string.stats_overview),
-    Series(Res.string.stats_series),
-    History(Res.string.stats_history),
-}
 
 internal fun LazyListScope.watchStatsContent(isTablet: Boolean) {
     item {
@@ -35,7 +30,7 @@ internal fun LazyListScope.watchStatsContent(isTablet: Boolean) {
         val user = auth as? AuthState.Authenticated
         val profile = profiles.activeProfile?.takeIf { user != null && user.userId.isNotBlank() && it.userId == user.userId }
         if (profile == null) {
-            Text(stringResource(when (auth) {
+            StatsText(stringResource(when (auth) {
                 AuthState.Loading -> Res.string.account_checking_login
                 AuthState.Unauthenticated -> Res.string.stats_signed_out
                 else -> Res.string.stats_no_profile
@@ -48,7 +43,6 @@ internal fun LazyListScope.watchStatsContent(isTablet: Boolean) {
 private fun ProfileDashboard(profile: NuvioProfile, isTablet: Boolean) {
     val avatars by AvatarRepository.avatars.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { AvatarRepository.fetchAvatars() }
-    var tab by rememberSaveable { mutableStateOf(StatsTab.Overview.ordinal) }
     var refresh by remember { mutableIntStateOf(0) }
     var stats by remember(refresh) { mutableStateOf<ProfileWatchStats?>(null) }
     var failed by remember(refresh) { mutableStateOf(false) }
@@ -71,32 +65,76 @@ private fun ProfileDashboard(profile: NuvioProfile, isTablet: Boolean) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             ActiveProfileMiniAvatar(profile, avatars, selected = false, size = 88)
-            Text(profile.name, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-        }
-        TabRow(selectedTabIndex = tab) {
-            StatsTab.entries.forEachIndexed { index, destination ->
-                Tab(selected = tab == index, onClick = { tab = index }, text = {
-                    Text(stringResource(destination.label), maxLines = 1)
-                })
-            }
+            StatsText(profile.name, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         }
         val snapshot = stats
         when {
-            failed -> Text(stringResource(Res.string.stats_unavailable))
-            snapshot == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            snapshot.items.isEmpty() -> Text(stringResource(Res.string.stats_empty))
-            StatsTab.entries[tab] == StatsTab.History -> RecentHistory(snapshot, isTablet)
-            StatsTab.entries[tab] == StatsTab.Series -> SeriesActivity(snapshot, isTablet)
-            else -> ActivityOverview(snapshot)
+            failed -> StatsText(stringResource(Res.string.stats_unavailable))
+            snapshot == null -> LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.nuvio.colors.accent,
+            )
+            snapshot.items.isEmpty() -> StatsText(stringResource(Res.string.stats_empty))
+            else -> WatchStatsDashboardBody(snapshot, isTablet)
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            TextButton(enabled = failed || snapshot != null, onClick = { refresh++ }) {
+            TextButton(
+                enabled = failed || snapshot != null,
+                onClick = { refresh++ },
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.nuvio.colors.textPrimary,
+                    disabledContentColor = MaterialTheme.nuvio.colors.textSecondary,
+                ),
+            ) {
                 Text(stringResource(Res.string.stats_refresh))
             }
         }
     }
 }
 
+@Composable
+internal fun WatchStatsDashboardBody(snapshot: ProfileWatchStats, isTablet: Boolean) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        SettingsSection(stringResource(Res.string.stats_overview), isTablet) {
+            ActivityOverview(snapshot)
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (maxWidth >= 780.dp) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        SeriesActivity(snapshot, isTablet)
+                    }
+                    Column(Modifier.weight(1f)) {
+                        RecentHistory(snapshot, isTablet)
+                    }
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    SeriesActivity(snapshot, isTablet)
+                    RecentHistory(snapshot, isTablet)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatsText(
+    text: String,
+    modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.bodyMedium,
+    secondary: Boolean = false,
+    textAlign: TextAlign? = null,
+) {
+    val colors = MaterialTheme.nuvio.colors
+    Text(
+        text = text,
+        modifier = modifier,
+        style = style,
+        textAlign = textAlign,
+        color = if (secondary) colors.textSecondary else colors.textPrimary,
+    )
+}
 @Composable
 private fun ActivityOverview(snapshot: ProfileWatchStats) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -110,16 +148,23 @@ private fun ActivityOverview(snapshot: ProfileWatchStats) {
         ).chunked(2).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { (label, count) ->
-                    Card(Modifier.weight(1f)) {
+                    val tokens = MaterialTheme.nuvio
+                    Surface(
+                        modifier = Modifier.weight(1f),
+                        color = tokens.colors.surface,
+                        contentColor = tokens.colors.textPrimary,
+                        shape = tokens.shapes.card,
+                        border = BorderStroke(tokens.borders.hairline, tokens.colors.borderSubtle),
+                    ) {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(count.toString(), style = MaterialTheme.typography.headlineMedium)
-                            Text(stringResource(label), style = MaterialTheme.typography.bodyMedium)
+                            StatsText(count.toString(), style = MaterialTheme.typography.headlineMedium)
+                            StatsText(stringResource(label), style = MaterialTheme.typography.bodyMedium, secondary = true)
                         }
                     }
                 }
             }
         }
-        Text(stringResource(Res.string.stats_scope), style = MaterialTheme.typography.bodySmall)
+        StatsText(stringResource(Res.string.stats_scope), style = MaterialTheme.typography.bodySmall, secondary = true)
     }
 }
 
@@ -127,7 +172,7 @@ private fun ActivityOverview(snapshot: ProfileWatchStats) {
 private fun SeriesActivity(snapshot: ProfileWatchStats, isTablet: Boolean) {
     val series = remember(snapshot) { snapshot.seriesActivity }
     if (series.isEmpty()) {
-        Text(stringResource(Res.string.stats_no_series))
+        StatsText(stringResource(Res.string.stats_no_series))
         return
     }
     SettingsSection(stringResource(Res.string.stats_top_series), isTablet) {
@@ -138,8 +183,8 @@ private fun SeriesActivity(snapshot: ProfileWatchStats, isTablet: Boolean) {
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(show.name.ifBlank { stringResource(Res.string.stats_untitled) }, Modifier.weight(1f))
-                    Text(stringResource(Res.string.stats_episode_count, show.episodes), style = MaterialTheme.typography.bodySmall)
+                    StatsText(show.name.ifBlank { stringResource(Res.string.stats_untitled) }, Modifier.weight(1f))
+                    StatsText(stringResource(Res.string.stats_episode_count, show.episodes), style = MaterialTheme.typography.bodySmall, secondary = true)
                 }
             }
         }
@@ -180,12 +225,17 @@ private fun SeriesActivity(snapshot: ProfileWatchStats, isTablet: Boolean) {
                 val ranked = genres
                 when {
                     ranked == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
-                    ranked.isEmpty() -> Text(stringResource(Res.string.stats_genres_empty))
+                    ranked.isEmpty() -> StatsText(stringResource(Res.string.stats_genres_empty))
                     else -> {
-                        Text(stringResource(Res.string.stats_genres_sample, matched, sample.size), style = MaterialTheme.typography.bodySmall)
+                        StatsText(stringResource(Res.string.stats_genres_sample, matched, sample.size), style = MaterialTheme.typography.bodySmall, secondary = true)
                         ranked.forEach { (label, count) ->
-                            Text("$label · $count", style = MaterialTheme.typography.bodyMedium)
-                            LinearProgressIndicator(progress = { count.toFloat() / matched }, modifier = Modifier.fillMaxWidth())
+                            StatsText("$label · $count", style = MaterialTheme.typography.bodyMedium)
+                            LinearProgressIndicator(
+                                progress = { count.toFloat() / matched },
+                                modifier = Modifier.fillMaxWidth(),
+                                color = MaterialTheme.nuvio.colors.accent,
+                                trackColor = MaterialTheme.nuvio.colors.surfaceElevated,
+                            )
                         }
                     }
                 }
@@ -196,16 +246,17 @@ private fun SeriesActivity(snapshot: ProfileWatchStats, isTablet: Boolean) {
 
 @Composable
 private fun RecentHistory(snapshot: ProfileWatchStats, isTablet: Boolean) {
-    SettingsSection(stringResource(Res.string.stats_recent_limit), isTablet) {
+    SettingsSection(stringResource(Res.string.stats_history), isTablet) {
         SettingsGroup(isTablet = isTablet) {
             snapshot.items.take(20).forEach { item ->
                 val name = item.name.ifBlank { stringResource(Res.string.stats_untitled) }
                 val episode = if (item.season != null && item.episode != null) " · S${item.season} E${item.episode}" else ""
                 Column(Modifier.fillMaxWidth().padding(12.dp)) {
-                    Text(name + episode, style = MaterialTheme.typography.titleSmall)
-                    Text(
+                    StatsText(name + episode, style = MaterialTheme.typography.titleSmall)
+                    StatsText(
                         stringResource(if (item.completed) Res.string.stats_completed else Res.string.stats_in_progress),
                         style = MaterialTheme.typography.bodySmall,
+                        secondary = true,
                     )
                 }
             }
