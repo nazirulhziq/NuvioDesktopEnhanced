@@ -129,11 +129,11 @@ namespace Nuvio.Installer
                 }
 
                 string promptText = 
-                    "Do you want to delete your personal application data (settings, watch history, profiles, and cache) for NuvioCodeineXO from LocalAppData and Roaming?\n\n" +
+                    "Do you want to delete your personal application data (settings, watch history, profiles, and cache) for Nuvio Desktop Enhanced from LocalAppData and Roaming?\n\n" +
                     "• Click 'Yes' to permanently delete your NuvioCodeineXO personal data and settings.\n" +
                     "• Click 'No' to preserve your settings in case you reinstall later.";
 
-                string promptTitle = "Uninstall NuvioCodeineXO - Personal Data";
+                string promptTitle = "Uninstall Nuvio Desktop Enhanced - Personal Data";
 
                 uint parentPid = GetParentProcessId();
                 IntPtr ownerHwnd = FindOwnerWindow(parentPid);

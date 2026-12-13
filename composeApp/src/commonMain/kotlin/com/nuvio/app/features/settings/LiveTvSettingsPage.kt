@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.nuvio.app.features.livetv.LiveTvAddonSourceSettings
 import com.nuvio.app.features.livetv.LiveTvEpgSource
 import com.nuvio.app.features.livetv.LiveTvPlaylist
 import com.nuvio.app.features.livetv.LiveTvPlaylistType
@@ -38,6 +39,7 @@ import com.nuvio.app.features.livetv.LiveTvXtreamSettings
 import com.nuvio.app.features.livetv.rememberLiveTvPlaylistFilePicker
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.action_remove
+import nuvio.composeapp.generated.resources.live_tv_addon_sources
 import nuvio.composeapp.generated.resources.live_tv_settings_add_local_playlist
 import nuvio.composeapp.generated.resources.live_tv_settings_add_url_playlist
 import nuvio.composeapp.generated.resources.live_tv_settings_cancel_edit
@@ -98,6 +100,13 @@ internal fun LazyListScope.liveTvSettingsContent(
     isTablet: Boolean,
     uiState: LiveTvUiState,
 ) {
+    item {
+        SettingsSection(stringResource(Res.string.live_tv_addon_sources), isTablet) {
+            SettingsGroup(isTablet = isTablet) {
+                LiveTvAddonSourceSettings()
+            }
+        }
+    }
     if (uiState.hasPlaylist) {
         item {
             SettingsSection(

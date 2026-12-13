@@ -924,7 +924,7 @@ private fun ReadyStepContent(
                     horizontalArrangement = Arrangement.Center,
                 ) {
                     Text(
-                        text = if (isReviewMode) "Finish Review" else "Launch CodeineXO",
+                        text = if (isReviewMode) "Finish Review" else "Launch Nuvio",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )

@@ -16,15 +16,15 @@
 
 [Setup]
 AppId={{5DDCEDDD-AF2C-4FF1-A980-2E08691BFCA7}
-AppName=NuvioCodeineXO
+AppName=Nuvio Desktop Enhanced
 AppVersion={#AppVersion}
-AppVerName=NuvioCodeineXO {#AppVersion}
+AppVerName=Nuvio Desktop Enhanced {#AppVersion}
 AppPublisher=Nuvio Media
 AppPublisherURL=https://nuvio.tv
 AppSupportURL=https://github.com/nuvio-app/NuvioCodeineXO
 AppUpdatesURL=https://github.com/nuvio-app/NuvioCodeineXO/releases
 DefaultDirName={autopf}\NuvioCodeineXO
-DefaultGroupName=NuvioCodeineXO
+DefaultGroupName=Nuvio Desktop Enhanced
 AllowNoIcons=yes
 OutputDir={#OutputDir}
 OutputBaseFilename={#OutputBaseFilename}
@@ -89,7 +89,7 @@ Root: HKA; Subkey: "Software\Nuvio Media\NuvioCodeineXO-Fork"; ValueType: string
 Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\Uninstall\{{5DDCEDDD-AF2C-4FF1-A980-2E08691BFCA7}_is1"; ValueType: string; ValueName: "UninstallString"; ValueData: """{uninstallexe}"" /SILENT"; Flags: preservestringtype
 
 [Run]
-Filename: "{app}\NuvioCodeineXO.exe"; Description: "{cm:LaunchProgram,NuvioCodeineXO}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\NuvioCodeineXO.exe"; Description: "{cm:LaunchProgram,Nuvio Desktop Enhanced}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 var
@@ -122,7 +122,7 @@ begin
     begin
       if RegQueryStringValue(HKLM, UninstallKey + '\' + Names[I], 'DisplayName', DisplayName) then
       begin
-        if (Pos('NuvioCodeineXO', DisplayName) > 0) and (Names[I][1] = '{') then
+        if ((Pos('NuvioCodeineXO', DisplayName) > 0) or (Pos('Nuvio Desktop Enhanced', DisplayName) > 0)) and (Names[I][1] = '{') then
         begin
           if RegQueryStringValue(HKLM, UninstallKey + '\' + Names[I], 'UninstallString', UninstallStr) then
           begin
@@ -218,7 +218,7 @@ begin
   PromptLabel.Left := ScaleX(10);
   PromptLabel.Top := ScaleY(15);
   PromptLabel.Width := ConfirmPage.ClientWidth - ScaleX(20);
-  PromptLabel.Caption := 'Are you sure you want to completely remove NuvioCodeineXO from your computer?';
+  PromptLabel.Caption := 'Are you sure you want to completely remove Nuvio Desktop Enhanced from your computer?';
   PromptLabel.WordWrap := True;
 
   DeleteDataCheckbox := TNewCheckBox.Create(ConfirmPage);
@@ -240,7 +240,7 @@ begin
 
   UninstallProgressForm.CancelButton.OnClick := @CancelBtnClick;
 
-  UninstallProgressForm.PageNameLabel.Caption := 'Uninstall NuvioCodeineXO';
+  UninstallProgressForm.PageNameLabel.Caption := 'Uninstall Nuvio Desktop Enhanced';
   UninstallProgressForm.PageDescriptionLabel.Caption := 'Please confirm uninstallation before proceeding.';
 
   UninstallProgressForm.InnerNotebook.ActivePage := ConfirmPage;
@@ -257,8 +257,8 @@ begin
 
   UninstallBtn.Visible := False;
   UninstallProgressForm.InnerNotebook.ActivePage := ProgressPage;
-  UninstallProgressForm.PageNameLabel.Caption := 'Uninstalling NuvioCodeineXO';
-  UninstallProgressForm.PageDescriptionLabel.Caption := 'Please wait while NuvioCodeineXO is removed from your computer.';
+  UninstallProgressForm.PageNameLabel.Caption := 'Uninstalling Nuvio Desktop Enhanced';
+  UninstallProgressForm.PageDescriptionLabel.Caption := 'Please wait while Nuvio Desktop Enhanced is removed from your computer.';
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

@@ -6,6 +6,8 @@ internal data class HistoryRecord(
     val updated: Long = 0, val started: Boolean = false, val completed: Boolean = false,
 )
 
+internal data class SeriesWatchActivity(val id: String, val name: String, val episodes: Int)
+
 internal data class ProfileWatchStats(val items: List<HistoryRecord>) {
     private val titleKeys = items.map { it.type to it.id }.toSet()
     val titles = titleKeys.size
@@ -14,6 +16,16 @@ internal data class ProfileWatchStats(val items: List<HistoryRecord>) {
     val episodes = items.count { it.season != null && it.episode != null }
     val completed = items.count { it.completed }
     val inProgress = items.size - completed
+
+    val seriesActivity: List<SeriesWatchActivity> by lazy {
+        items.filter { it.type == "series" }.groupBy { it.id }.map { (id, records) ->
+            SeriesWatchActivity(
+                id,
+                records.firstOrNull { it.name.isNotBlank() }?.name.orEmpty(),
+                records.count { it.season != null && it.episode != null },
+            )
+        }.sortedWith(compareByDescending<SeriesWatchActivity> { it.episodes }.thenBy { it.name }.thenBy { it.id })
+    }
 }
 
 internal fun readProfileHistory(

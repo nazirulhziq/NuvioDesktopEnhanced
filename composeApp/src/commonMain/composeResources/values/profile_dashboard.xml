@@ -23,4 +23,10 @@
     <string name="stats_untitled">Untitled</string>
     <string name="stats_refresh">Refresh history</string>
     <string name="stats_activity">Saved items</string>
+    <string name="stats_top_series">Most-watched series by episode activity</string>
+    <string name="stats_no_series">No saved series activity yet.</string>
+    <string name="stats_episode_count">%1$d episodes in history</string>
+    <string name="stats_series_genres">Series genres</string>
+    <string name="stats_genres_sample">Genre information found for %1$d of %2$d recent series.</string>
+    <string name="stats_genres_empty">Genre information is unavailable for your recent series.</string>
 </resources>
