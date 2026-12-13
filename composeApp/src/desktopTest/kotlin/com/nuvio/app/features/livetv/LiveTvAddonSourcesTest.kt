@@ -49,7 +49,7 @@ class LiveTvAddonSourcesTest {
         val search = channels.copy(id = "search", extra = listOf(AddonExtraProperty("search", true)))
         val url = "https://example.invalid/config/manifest.json"
         val addon = ManagedAddon(url, AddonManifest("id", "Test", "", "1", resources = emptyList(), types = listOf("tv"),
-            catalogs = listOf(channels, search, channels), transportUrl = url))
+            catalogs = listOf(channels, search, channels.copy(type = "movie"), channels.copy(type = "series"), channels), transportUrl = url))
         val targets = liveTvAddonCatalogs(addon).map { it.target }
         assertEquals(listOf("Sport", "News"), targets.map { it.genre })
         assertTrue(targets.all { it.manifestUrl == url && it.catalogId == "live" && it.contentType == "tv" && it.supportsPagination })

@@ -217,9 +217,9 @@ internal fun settingsSearchEntries(
         Triple("xo-buffer-preset", "Playback buffer preset", SettingsPage.PlaybackBuffer),
         Triple("xo-interface", "Player UI, clock, seekbar, remaining time", SettingsPage.PlaybackInterface),
         Triple("xo-filler", "Anime filler markers and skipping", SettingsPage.PlaybackSkipSegments),
-        Triple("xo-aura", "CodeineXO Aura, surface style, keyboard navigation", SettingsPage.Layout),
+        Triple("xo-aura", "Aura, surface style, keyboard navigation", SettingsPage.Layout),
     ).forEach { (key, title, destination) ->
-        addRow(page = destination, key = key, title = title, pageLabel = pageTitles.getValue(destination), section = "CodeineXO")
+        addRow(page = destination, key = key, title = title, pageLabel = pageTitles.getValue(destination), section = "Player")
     }
     if (switchProfileAvailable) {
         add(

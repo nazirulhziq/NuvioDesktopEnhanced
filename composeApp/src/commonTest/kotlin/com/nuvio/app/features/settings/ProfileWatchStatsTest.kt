@@ -42,6 +42,14 @@ class ProfileWatchStatsTest {
         assertEquals(stats, aggregateHistory(records.reversed()))
     }
 
+    @Test fun ranksSeriesByDistinctEpisodeActivity() {
+        val anotherShow = episode.copy(id = "other", name = "Another show")
+        val stats = aggregateHistory(listOf(movie, episode, episode.copy(started = true),
+            episode.copy(episode = 3), anotherShow))
+        assertEquals(listOf("shared", "other"), stats.seriesActivity.map { it.id })
+        assertEquals(listOf(2, 1), stats.seriesActivity.map { it.episodes })
+    }
+
     @Test fun switchingProfilesUsesOnlyRequestedStorage() {
         fun load(profile: Int) = readProfileHistory(profile,
             progress = { if (it == 1) listOf(movie) else emptyList() },

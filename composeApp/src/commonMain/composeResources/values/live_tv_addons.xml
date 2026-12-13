@@ -2,9 +2,9 @@
     <string name="live_tv_addon_catalogs">Add-on catalogs</string>
     <string name="live_tv_addon_sources">Live TV add-on sources</string>
     <string name="live_tv_addon_select">No add-on catalogs selected. Choose sources in Settings → Live TV.</string>
-    <string name="live_tv_addon_none">No browsable catalogs. Install or enable a catalog add-on in Settings.</string>
+    <string name="live_tv_addon_none">No eligible Live TV catalogs. Install or enable an add-on with a live channel catalog.</string>
     <string name="live_tv_addon_removed">Unavailable add-on</string>
     <string name="live_tv_addon_profile">Select a profile to manage its sources.</string>
     <string name="live_tv_addon_failed">Could not load add-on catalogs.</string>
-    <string name="live_tv_addon_settings_description">Enable only the add-ons you want in Live TV. This applies to the current profile.</string>
+    <string name="live_tv_addon_settings_description">Choose which installed live channel add-ons to show in Live TV. This applies to the current profile.</string>
 </resources>

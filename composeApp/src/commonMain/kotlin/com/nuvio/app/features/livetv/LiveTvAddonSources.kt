@@ -26,9 +26,11 @@ internal class LiveTvAddonAssignments(
 
 data class LiveTvAddonCatalog(val title: String, val addonName: String, val target: CatalogTarget.Addon)
 
+private val liveCatalogTypes = setOf("tv", "channel", "live", "livetv", "live_tv", "iptv")
+
 internal fun liveTvAddonCatalogs(addon: ManagedAddon): List<LiveTvAddonCatalog> {
     if (!addon.isActive) return emptyList()
-    return addon.manifest?.catalogs.orEmpty().flatMap { catalog ->
+    return addon.manifest?.catalogs.orEmpty().filter { it.type.trim().lowercase() in liveCatalogTypes }.flatMap { catalog ->
         val required = catalog.extra.filter { it.isRequired }
         val genres = when {
             required.isEmpty() -> listOf(null)

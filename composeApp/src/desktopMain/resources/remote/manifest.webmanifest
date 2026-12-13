@@ -1,7 +1,7 @@
 {
-  "name": "NuvioCodeineXO Remote",
-  "short_name": "NuvioCodeineXO Remote",
-  "description": "Control NuvioCodeineXO on your PC from your phone.",
+  "name": "Nuvio Remote",
+  "short_name": "Nuvio Remote",
+  "description": "Control Nuvio on your PC from your phone.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

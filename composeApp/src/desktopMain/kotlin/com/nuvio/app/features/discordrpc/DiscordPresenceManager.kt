@@ -163,7 +163,7 @@ internal fun buildEpisodeImdbUrl(
 }
 
 private val DownloadButton = DiscordActivityButton(
-    label = "Download NuvioCodeineXO",
+    label = "Download Nuvio",
     url = ForkDownloadUrl,
 )
 
@@ -189,7 +189,7 @@ internal fun createIdleActivity(activityType: DiscordActivityType = DiscordActiv
     return DiscordActivity(
         type = if (isWatching) ActivityTypeWatching else ActivityTypeGame,
         name = AppActivityName,
-        details = "Exploring NuvioCodeineXO",
+        details = "Exploring Nuvio",
         state = "In Menus",
         statusDisplayType = StatusDisplayTypeDetails,
         timestamps = DiscordActivityTimestamps(start = sessionStartSecs),
@@ -240,8 +240,8 @@ internal fun PresenceSnapshot.toDiscordActivity(
 ): DiscordActivity = when (this) {
     is PresenceSnapshot.Tab -> {
         val (tabDetails, tabState) = when (tab) {
-            com.nuvio.app.AppScreenTab.Settings -> "Tweaking NuvioCodeineXO" to "In Settings"
-            else -> "Exploring NuvioCodeineXO" to "Exploring Content"
+            com.nuvio.app.AppScreenTab.Settings -> "Tweaking Nuvio" to "In Settings"
+            else -> "Exploring Nuvio" to "Exploring Content"
         }
         val isWatching = activityType == DiscordActivityType.WATCHING
         DiscordActivity(
