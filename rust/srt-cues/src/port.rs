@@ -112,11 +112,11 @@ pub fn srt_rows_for_parity(text: String) -> Result<Vec<String>, String> {
         .collect())
 }
 
-// The JVM owns the input byte array. A null result tells Kotlin to use its original parser.
 #[expect(
     unsafe_code,
     reason = "The JVM resolves this exact native method symbol"
 )]
+// SAFETY: This is the unique JNI name and matches the JVM static native declaration.
 #[unsafe(no_mangle)]
 pub extern "system" fn Java_com_nuvio_app_features_player_DesktopSrtParser_parseNative<'local>(
     env: JNIEnv<'local>,
