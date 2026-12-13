@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/scoring",
+  "unit": "CoarseActivityScores.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-coarse",
+  "exports": [
+    {
+      "name": "coarseScoresForParity",
+      "file": "CoarseActivityScores.kt",
+      "line": 110,
+      "params": [
+        {
+          "name": "referenceBits",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "targetBits",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "first",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<String>",
+      "prototype": "com.nuvio.app.features.autosync.CoarseActivityScoresKt.coarseScoresForParity(String referenceBits, String targetBits, Int first, Int count)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

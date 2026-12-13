@@ -14,7 +14,7 @@ internal object WindowsPilot {
 
     fun configure(args: Array<String>) {
         if ("--kotlin" in args) engine = "Kotlin"
-        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt", "ass", "ttml")) {
+        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt", "ass", "ttml", "autosync.coarse")) {
             System.setProperty("nuvio.$key.rust", if (engine == "Rust") "on" else "off")
         }
     }
@@ -68,6 +68,7 @@ internal object WindowsPilot {
         check(expectedTtml.size == 1 && subtitleParser.parse(ttml, "sample.ttml") == expectedTtml)
         check(subtitleParser.parse(ttml, "sample.dfxp") == expectedTtml)
         check(subtitleParser.parseFromText(ttml, "sample.ttml").isEmpty())
+        com.nuvio.app.features.autosync.verifyCoarseActivityPilot()
         record("self-check-passed", engine, started)
     }
 }

@@ -785,13 +785,9 @@ internal object AutoSyncTimelineRetimer {
         val scores = DoubleArray(offsetRange.last - offsetRange.first + 1) { Double.NaN }
         val candidates = ArrayList<ActivityCandidate>(scores.size)
 
-        for (offsetBins in offsetRange) {
-            if ((offsetBins - offsetRange.first) % 64 == 0) cancellationCheck?.invoke()
-            val score = scoreActivityOffset(
-                referenceActivity.coarse,
-                targetActivity.coarse,
-                offsetBins,
-            ) ?: continue
+        forEachCoarseActivityScore(
+            referenceActivity.coarse.scoring, targetActivity.coarse.scoring, offsetRange, cancellationCheck,
+        ) { offsetBins, score ->
             scores[offsetBins - offsetRange.first] = score
             candidates += ActivityCandidate(
                 scale = 1.0,
@@ -1044,8 +1040,8 @@ internal object AutoSyncTimelineRetimer {
             target.prefix[segmentEnd + 1] - target.prefix[segmentStart]
         if (visibleTarget <= 0) return null
         val intersection = countShiftedActivityIntersection(
-            reference = reference,
-            target = target,
+            reference = reference.packed,
+            target = target.packed,
             offsetBins = offsetBins,
             sourceStart = segmentStart,
             sourceEnd = segmentEnd,
@@ -1075,8 +1071,8 @@ internal object AutoSyncTimelineRetimer {
             target.prefix[segmentEnd + 1] - target.prefix[segmentStart]
         if (visibleTarget <= 0) return null
         val intersection = countShiftedActivityIntersection(
-            reference = reference,
-            target = target,
+            reference = reference.packed,
+            target = target.packed,
             offsetBins = offsetBins,
             sourceStart = segmentStart,
             sourceEnd = segmentEnd,
@@ -1135,10 +1131,9 @@ internal object AutoSyncTimelineRetimer {
                 buildActivityTimeline(target, scale, ACTIVITY_COARSE_BIN_MS) ?: continue
             }
             val offsetRange = coarseOffsetRange(referenceCoarse, targetCoarse)
-            for (offsetBins in offsetRange) {
-                if ((offsetBins - offsetRange.first) % 64 == 0) cancellationCheck?.invoke()
-                val score = scoreActivityOffset(referenceCoarse, targetCoarse, offsetBins)
-                    ?: continue
+            forEachCoarseActivityScore(
+                referenceCoarse.scoring, targetCoarse.scoring, offsetRange, cancellationCheck,
+            ) { offsetBins, score ->
                 val candidate = ActivityCandidate(
                     scale = scale,
                     interceptMs = offsetBins * ACTIVITY_COARSE_BIN_MS,
@@ -1406,89 +1401,11 @@ internal object AutoSyncTimelineRetimer {
         )
     }
 
-    private fun countShiftedActivityIntersection(
-        reference: ActivityTimeline,
-        target: ActivityTimeline,
-        offsetBins: Int,
-        sourceStart: Int,
-        sourceEnd: Int,
-    ): Int {
-        if (sourceEnd < sourceStart) return 0
-
-        val firstWord = sourceStart ushr 6
-        val lastWord = sourceEnd ushr 6
-        var intersection = 0
-
-        for (wordIndex in firstWord..lastWord) {
-            val alignedReference = packedActivityWindow(
-                packed = reference.packed,
-                startBit = (wordIndex shl 6) + offsetBins,
-            )
-            val firstBit = if (wordIndex == firstWord) sourceStart and 63 else 0
-            val lastBit = if (wordIndex == lastWord) sourceEnd and 63 else 63
-            val mask = activityRangeMask(firstBit, lastBit)
-            intersection +=
-                (target.packed[wordIndex] and alignedReference and mask).countOneBits()
-        }
-
-        return intersection
-    }
-
-    private fun packedActivityWindow(
-        packed: LongArray,
-        startBit: Int,
-    ): Long {
-        val wordIndex = startBit shr 6
-        val bitOffset = startBit and 63
-        val low = if (wordIndex in packed.indices) packed[wordIndex] else 0L
-        if (bitOffset == 0) return low
-
-        val highIndex = wordIndex + 1
-        val high = if (highIndex in packed.indices) packed[highIndex] else 0L
-        return (low ushr bitOffset) or (high shl (64 - bitOffset))
-    }
-
-    private fun activityRangeMask(
-        firstBit: Int,
-        lastBit: Int,
-    ): Long {
-        val lower = -1L shl firstBit
-        val upper = if (lastBit == 63) -1L else (1L shl (lastBit + 1)) - 1L
-        return lower and upper
-    }
-
     private fun scoreActivityOffset(
         reference: ActivityTimeline,
         target: ActivityTimeline,
         offsetBins: Int,
-    ): Double? {
-        val sourceStart = max(0, -offsetBins)
-        val sourceEnd = min(target.bins.lastIndex, reference.bins.lastIndex - offsetBins)
-        if (sourceEnd < sourceStart) return null
-        val visibleTarget = target.prefix[sourceEnd + 1] - target.prefix[sourceStart]
-        if (visibleTarget <= 0) return null
-
-        val intersection = countShiftedActivityIntersection(
-            reference = reference,
-            target = target,
-            offsetBins = offsetBins,
-            sourceStart = sourceStart,
-            sourceEnd = sourceEnd,
-        )
-
-        val referenceWindowStart = max(0, target.firstActive + offsetBins)
-        val referenceWindowEnd = min(reference.bins.lastIndex, target.lastActive + offsetBins)
-        if (referenceWindowEnd < referenceWindowStart) return null
-        val referenceInWindow =
-            reference.prefix[referenceWindowEnd + 1] - reference.prefix[referenceWindowStart]
-        if (referenceInWindow <= 0) return null
-
-        val precision = intersection.toDouble() / visibleTarget.toDouble()
-        val recall = intersection.toDouble() / referenceInWindow.toDouble()
-        val visibility = visibleTarget.toDouble() / target.activeIndexes.size.toDouble()
-        return (precision * 0.72 + recall * 0.28) *
-            (0.85 + 0.15 * visibility.coerceIn(0.0, 1.0))
-    }
+    ): Double? = scoreActivityOffsetKotlin(reference.scoring, target.scoring, offsetBins)
 
     private fun activityScaleCandidates(
         reference: List<SubtitleSyncCue>,
@@ -1636,7 +1553,9 @@ internal object AutoSyncTimelineRetimer {
         val prefix: IntArray,
         val firstActive: Int,
         val lastActive: Int,
-    )
+    ) {
+        internal val scoring = ActivityScoreTimeline(packed, prefix, firstActive, lastActive)
+    }
 
     internal class PreparedActivity(
         val coarse: ActivityTimeline,
