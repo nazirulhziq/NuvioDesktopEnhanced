@@ -14,7 +14,7 @@ internal object WindowsPilot {
 
     fun configure(args: Array<String>) {
         if ("--kotlin" in args) engine = "Kotlin"
-        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt", "ass")) {
+        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt", "ass", "ttml")) {
             System.setProperty("nuvio.$key.rust", if (engine == "Rust") "on" else "off")
         }
     }
@@ -63,6 +63,11 @@ internal object WindowsPilot {
         check(expectedAss.size == 1 && subtitleParser.parse(ass, "sample.ass") == expectedAss)
         check(subtitleParser.parse(ass, "sample.ssa") == expectedAss)
         check(subtitleParser.parseFromText(ass, "sample.ass").isEmpty())
+        val ttml = """<tt><body><p begin="00:00:01:15" end="3200ms">Hello<br/>world</p></body></tt>"""
+        val expectedTtml = com.nuvio.app.features.player.parseTtmlKotlin(ttml)
+        check(expectedTtml.size == 1 && subtitleParser.parse(ttml, "sample.ttml") == expectedTtml)
+        check(subtitleParser.parse(ttml, "sample.dfxp") == expectedTtml)
+        check(subtitleParser.parseFromText(ttml, "sample.ttml").isEmpty())
         record("self-check-passed", engine, started)
     }
 }
