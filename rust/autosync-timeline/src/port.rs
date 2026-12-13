@@ -162,7 +162,7 @@ pub extern "system" fn Java_com_nuvio_app_features_autosync_DesktopActivityTimel
 ) -> jobject {
     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let length = env.get_array_length(&endpoints).ok()? as usize;
-        if length == 0 || length % 2 != 0 || length / 2 > MAX_CUES {
+        if length == 0 || !length.is_multiple_of(2) || length / 2 > MAX_CUES {
             return None;
         }
         let mut raw = vec![0i64; length];
