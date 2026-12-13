@@ -2,7 +2,6 @@ package com.nuvio.app.features.autosync
 
 import com.nuvio.app.features.player.SubtitleSyncCue
 import kotlin.math.abs
-import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -58,8 +57,6 @@ internal object AutoSyncTimelineRetimer {
     // reference cue starts, which is sharp to a single bin.
     private const val ACTIVITY_FINE_TIE_SCORE_EPSILON = 0.005
     private const val ACTIVITY_ONSET_MATCH_TOLERANCE_MS = 250L
-    private const val ACTIVITY_MAX_CUE_DURATION_MS = 20_000L
-    private const val ACTIVITY_MAX_TIMELINE_MS = 8L * 60L * 60L * 1_000L
     private const val ACTIVITY_MIN_SCORE = 0.55
     private const val ACTIVITY_MIN_MARGIN = 0.02
     private const val ACTIVITY_DISTINCT_TRANSFORM_MS = 3_000.0
@@ -953,7 +950,7 @@ internal object AutoSyncTimelineRetimer {
         )
 
         val referenceWindowStart = max(0, segmentStart + offsetBins)
-        val referenceWindowEnd = min(reference.bins.lastIndex, segmentEnd + offsetBins)
+        val referenceWindowEnd = min(reference.lastBin, segmentEnd + offsetBins)
         if (referenceWindowEnd < referenceWindowStart) return null
         val referenceInWindow =
             reference.prefix[referenceWindowEnd + 1] - reference.prefix[referenceWindowStart]
@@ -1215,65 +1212,9 @@ internal object AutoSyncTimelineRetimer {
         )
     }
 
-    private fun buildActivityTimeline(
-        cues: List<SubtitleSyncCue>,
-        scale: Double,
-        binMs: Long,
-    ): ActivityTimeline? {
-        if (!scale.isFinite() || scale !in ACTIVITY_MIN_SCALE..ACTIVITY_MAX_SCALE) return null
-        if (cues.isEmpty() || binMs <= 0L) return null
-
-        val scaled = ArrayList<Pair<Long, Long>>(cues.size)
-        var maxEndMs = 0L
-        for (cue in cues) {
-            val safeStart = cue.startTimeMs.coerceAtLeast(0L)
-            val safeEnd = cue.endTimeMs
-                .coerceAtLeast(safeStart + 1L)
-                .coerceAtMost(safeStart + ACTIVITY_MAX_CUE_DURATION_MS)
-            val start = (safeStart * scale).roundToLong().coerceAtLeast(0L)
-            val end = (safeEnd * scale).roundToLong().coerceAtLeast(start + 1L)
-            if (end > ACTIVITY_MAX_TIMELINE_MS) return null
-            scaled += start to end
-            maxEndMs = max(maxEndMs, end)
-        }
-
-        val binCount = max(1, ceil((maxEndMs + 1L).toDouble() / binMs.toDouble()).toInt())
-        val bins = BooleanArray(binCount)
-        for ((start, end) in scaled) {
-            val first = (start / binMs).toInt().coerceIn(0, binCount - 1)
-            val lastExclusive = ceil(end.toDouble() / binMs.toDouble())
-                .toInt()
-                .coerceIn(first + 1, binCount)
-            for (index in first until lastExclusive) bins[index] = true
-        }
-
-        var activeCount = 0
-        for (active in bins) if (active) activeCount++
-        if (activeCount == 0) return null
-
-        val activeIndexes = IntArray(activeCount)
-        val prefix = IntArray(binCount + 1)
-        val packed = LongArray((binCount + 63) ushr 6)
-        var cursor = 0
-        for (index in bins.indices) {
-            if (bins[index]) {
-                activeIndexes[cursor++] = index
-                packed[index ushr 6] =
-                    packed[index ushr 6] or (1L shl (index and 63))
-                prefix[index + 1] = prefix[index] + 1
-            } else {
-                prefix[index + 1] = prefix[index]
-            }
-        }
-        return ActivityTimeline(
-            bins = bins,
-            packed = packed,
-            activeIndexes = activeIndexes,
-            prefix = prefix,
-            firstActive = activeIndexes.first(),
-            lastActive = activeIndexes.last(),
-        )
-    }
+    private fun buildActivityTimeline(cues: List<SubtitleSyncCue>, scale: Double, binMs: Long): ActivityTimeline? =
+        buildActivityTimelineForPlatform(cues, scale, binMs)
+            ?: buildActivityTimelineKotlin(cues.size, scale, binMs, { cues[it].startTimeMs }, { cues[it].endTimeMs })
 
     private fun scoreActivityOffset(
         reference: ActivityTimeline,
@@ -1419,17 +1360,6 @@ internal object AutoSyncTimelineRetimer {
         val endTimeMs: Long,
         val text: String,
     )
-
-    internal data class ActivityTimeline(
-        val bins: BooleanArray,
-        val packed: LongArray,
-        val activeIndexes: IntArray,
-        val prefix: IntArray,
-        val firstActive: Int,
-        val lastActive: Int,
-    ) {
-        internal val scoring = ActivityScoreTimeline(packed, prefix, firstActive, lastActive)
-    }
 
     internal class PreparedActivity(
         val coarse: ActivityTimeline,
