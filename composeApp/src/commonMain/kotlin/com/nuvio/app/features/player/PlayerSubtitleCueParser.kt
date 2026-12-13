@@ -66,67 +66,8 @@ object PlayerSubtitleCueParser {
 
     private fun parseSrt(text: String): List<SubtitleSyncCue> =
         parseSrtForPlatform(text) ?: parseSrtKotlin(text)
-    private fun parseVtt(text: String): List<SubtitleSyncCue> {
-        val lines = text
-            .lines()
-            .map { it.trimEnd() }
-
-        val cues = mutableListOf<SubtitleSyncCue>()
-        var cursor = 0
-
-        while (cursor < lines.size) {
-            val line = lines[cursor].trim()
-            if (line.isBlank()) {
-                cursor++
-                continue
-            }
-            if (line.startsWith("WEBVTT")) {
-                cursor++
-                continue
-            }
-            if (isWebVttMetadataBlockHeader(line)) {
-                val nextLine = lines.getOrNull(cursor + 1)?.trim().orEmpty()
-                if (nextLine.isEmpty() || !nextLine.contains("-->")) {
-                    cursor = skipWebVttBlock(lines, cursor + 1)
-                    continue
-                }
-            }
-
-            var timingLine = line
-            var textStart = cursor + 1
-            if (!timingLine.contains("-->")) {
-                timingLine = lines.getOrNull(cursor + 1)?.trim().orEmpty()
-                textStart = cursor + 2
-            }
-            if (!timingLine.contains("-->")) {
-                cursor++
-                continue
-            }
-
-            val (startTimeMs, endTimeMs) = parseStartEndTimeMs(timingLine) ?: run {
-                cursor++
-                continue
-            }
-            if (endTimeMs - startTimeMs <= 0) {
-                cursor++
-                continue
-            }
-
-            val textParts = mutableListOf<String>()
-            var i = textStart
-            while (i < lines.size && lines[i].isNotBlank()) {
-                textParts += lines[i].trim()
-                i++
-            }
-            val cueText = normalizeCueText(textParts.joinToString("\n"))
-            if (cueText.isNotBlank()) {
-                cues += SubtitleSyncCue(startTimeMs = startTimeMs, endTimeMs = endTimeMs, text = cueText)
-            }
-            cursor = i + 1
-        }
-
-        return cues
-    }
+    private fun parseVtt(text: String): List<SubtitleSyncCue> =
+        parseVttForPlatform(text) ?: parseVttKotlin(text)
 
     private val defaultAssFormatFields = listOf(
         "Layer",
@@ -247,22 +188,6 @@ object PlayerSubtitleCueParser {
         return max(0L, hours * 3_600_000L + minutes * 60_000L + seconds * 1_000L + frames * 1_000L / 30L)
     }
 
-    private fun isWebVttMetadataBlockHeader(line: String): Boolean {
-        return line == "STYLE" ||
-            line == "REGION" ||
-            line == "NOTE" ||
-            line.startsWith("NOTE ") ||
-            line.startsWith("NOTE\t")
-    }
-
-    private fun skipWebVttBlock(lines: List<String>, start: Int): Int {
-        var cursor = start
-        while (cursor < lines.size && lines[cursor].isNotBlank()) {
-            cursor++
-        }
-        return if (cursor < lines.size) cursor + 1 else cursor
-    }
-
     private fun List<String>.indexOfField(name: String): Int =
         indexOfFirst { it.equals(name, ignoreCase = true) }
 
@@ -277,3 +202,4 @@ object PlayerSubtitleCueParser {
 }
 
 internal expect fun parseSrtForPlatform(text: String): List<SubtitleSyncCue>?
+internal expect fun parseVttForPlatform(text: String): List<SubtitleSyncCue>?

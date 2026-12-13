@@ -31,11 +31,11 @@ fn kotlin_space(ch: char) -> bool {
         | '\u{2000}'..='\u{200A}' | '\u{2028}' | '\u{2029}' | '\u{202F}' | '\u{205F}' | '\u{3000}')
 }
 
-fn trim(value: &str) -> &str {
+pub fn trim(value: &str) -> &str {
     value.trim_matches(kotlin_space)
 }
 
-fn parse_time(value: &str) -> Option<i64> {
+pub fn parse_time(value: &str) -> Option<i64> {
     let token = trim(value).split(' ').next()?;
     let groups = TIMESTAMP.captures(token)?;
     let hours = groups
@@ -56,7 +56,7 @@ fn parse_time(value: &str) -> Option<i64> {
     )
 }
 
-fn normalize_text(text: &str) -> String {
+pub fn normalize_text(text: &str) -> String {
     let without_time_tags = TIME_TAG.replace_all(text, "");
     let cleaned = MARKUP
         .replace_all(&without_time_tags, "")
@@ -106,6 +106,15 @@ fn parse(text: &str) -> impl Iterator<Item = Cue> + '_ {
     })
 }
 
+pub fn append_native_cue(output: &mut Vec<u8>, start: i64, end: i64, text: &str) -> Option<()> {
+    let length = i32::try_from(text.len()).ok()?;
+    output.extend(start.to_be_bytes());
+    output.extend(end.to_be_bytes());
+    output.extend(length.to_be_bytes());
+    output.extend(text.as_bytes());
+    Some(())
+}
+
 pub fn srt_rows_for_parity(text: String) -> Result<Vec<String>, String> {
     Ok(parse(&text)
         .flat_map(|cue| [cue.start.to_string(), cue.end.to_string(), cue.text])
@@ -128,11 +137,7 @@ pub extern "system" fn Java_com_nuvio_app_features_player_DesktopSrtParser_parse
         let input = std::str::from_utf8(&data).ok()?;
         let mut result = Vec::new();
         for cue in parse(input) {
-            let text_length = i32::try_from(cue.text.len()).ok()?;
-            result.extend(cue.start.to_be_bytes());
-            result.extend(cue.end.to_be_bytes());
-            result.extend(text_length.to_be_bytes());
-            result.extend(cue.text.as_bytes());
+            append_native_cue(&mut result, cue.start, cue.end, &cue.text)?;
         }
         env.byte_array_from_slice(&result)
             .ok()

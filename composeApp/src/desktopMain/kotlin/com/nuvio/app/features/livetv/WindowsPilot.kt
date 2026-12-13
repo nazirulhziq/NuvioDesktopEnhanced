@@ -14,7 +14,7 @@ internal object WindowsPilot {
 
     fun configure(args: Array<String>) {
         if ("--kotlin" in args) engine = "Kotlin"
-        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt")) {
+        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt")) {
             System.setProperty("nuvio.$key.rust", if (engine == "Rust") "on" else "off")
         }
     }
@@ -52,6 +52,11 @@ internal object WindowsPilot {
         val expected = com.nuvio.app.features.player.parseSrtKotlin(srt)
         val parsed = com.nuvio.app.features.player.PlayerSubtitleCueParser.parse(srt)
         check(expected.size == 1 && parsed == expected)
+        val vtt = "WEBVTT\n\nNOTE Ignore this\n\ncue-id\n00:01.000 --> 00:03.250 line:90%\n<v Speaker>Hello &amp; welcome"
+        val expectedVtt = com.nuvio.app.features.player.parseVttKotlin(vtt)
+        val parsedVtt = com.nuvio.app.features.player.PlayerSubtitleCueParser.parse(vtt)
+        val parsedDownload = com.nuvio.app.features.player.PlayerSubtitleCueParser.parseFromText(vtt, "sample.vtt")
+        check(expectedVtt.size == 1 && parsedVtt == expectedVtt && parsedDownload == expectedVtt)
         record("self-check-passed", engine, started)
     }
 }

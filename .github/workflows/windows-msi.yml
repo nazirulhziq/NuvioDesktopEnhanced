@@ -90,7 +90,7 @@ jobs:
           $dist = 'composeApp/build/compose/binaries/main/app/NuvioRustTest'
           if (!(Test-Path "$dist/NuvioRustTest.exe")) { throw 'Missing portable launcher' }
           rustup update stable --no-self-update
-          foreach ($crate in 'm3u-playlist','xmltv-entities','xmltv-guide','srt-cues') {
+          foreach ($crate in 'm3u-playlist','xmltv-entities','xmltv-guide','srt-cues','webvtt-cues') {
             cargo +stable build --locked --release --manifest-path "rust/$crate/Cargo.toml" --target-dir target
             if ($LASTEXITCODE) { throw "Failed to compile $crate" }
             $dll = $crate.Replace('-','_') + '.dll'
@@ -103,25 +103,33 @@ jobs:
         shell: pwsh
         run: |
           $dist = (Resolve-Path 'composeApp/build/compose/binaries/main/app/NuvioRustTest').Path
+          $nativeLibraries = @("app/srt_cues.dll", "app/webvtt_cues.dll") | ForEach-Object { Join-Path $dist $_ }
           foreach ($engine in 'Rust','Kotlin','fallback') {
             $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP "nuvio-parser-check-$engine"
             $options = @('--check-parsers')
             if ($engine -eq 'Kotlin') { $options += '--kotlin' }
-            $native = Join-Path $dist 'app/srt_cues.dll'
-            if ($engine -eq 'fallback') {
-              Move-Item -LiteralPath $native -Destination "$native.test-disabled"
-            }
             try {
+              if ($engine -eq 'fallback') {
+                foreach ($native in $nativeLibraries) {
+                  Move-Item -LiteralPath $native -Destination "$native.test-disabled"
+                }
+              }
               $process = Start-Process -FilePath "$dist/NuvioRustTest.exe" -ArgumentList $options -WorkingDirectory $dist -WindowStyle Hidden -PassThru
               if (!$process.WaitForExit(30000) -or $process.ExitCode) { throw "Parser self-check failed for $engine" }
               $results = Get-Content "$env:LOCALAPPDATA/NuvioRustTest/performance.log"
               $results
               $mode = if ($engine -eq 'Kotlin') { 'Kotlin' } else { 'Rust' }
-              if ($engine -ne 'Kotlin' -and !($results -match " SRT $engine ")) { throw "Missing SRT $engine result" }
+              if ($engine -ne 'Kotlin') {
+                foreach ($format in 'SRT', 'WebVTT') {
+                  if (!($results -match " $format $engine ")) { throw "Missing $format $engine result" }
+                }
+              }
               if (!($results -match " self-check-passed $mode ")) { throw "Missing $mode result" }
             } finally {
-              if ($engine -eq 'fallback') {
-                Move-Item -LiteralPath "$native.test-disabled" -Destination $native
+              foreach ($native in $nativeLibraries) {
+                if (Test-Path "$native.test-disabled") {
+                  Move-Item -LiteralPath "$native.test-disabled" -Destination $native
+                }
               }
             }
           }
