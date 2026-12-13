@@ -14,7 +14,7 @@ internal object WindowsPilot {
 
     fun configure(args: Array<String>) {
         if ("--kotlin" in args) engine = "Kotlin"
-        for (key in listOf("m3u", "xmltv", "xmltv.guide")) {
+        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt")) {
             System.setProperty("nuvio.$key.rust", if (engine == "Rust") "on" else "off")
         }
     }
@@ -48,6 +48,10 @@ internal object WindowsPilot {
         val guide = DesktopXmltvGuideParser.parse(xml, start, end)
         check(guide.programsByEpgKey.isNotEmpty() && guide == parseXmltvGuideKotlin(xml, start, end))
         check(DesktopXmltvDecoder.decode("A &amp; B") == "A & B")
+        val srt = "1\n00:00:01,100 --> 00:00:03,000\n<i>Hello</i> &amp; welcome"
+        val expected = com.nuvio.app.features.player.parseSrtKotlin(srt)
+        val parsed = com.nuvio.app.features.player.PlayerSubtitleCueParser.parse(srt)
+        check(expected.size == 1 && parsed == expected)
         record("self-check-passed", engine, started)
     }
 }

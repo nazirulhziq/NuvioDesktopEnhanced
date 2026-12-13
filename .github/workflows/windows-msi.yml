@@ -76,6 +76,12 @@ jobs:
           }
           "WEBVIEW2_ROOT=$webView2Root" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
+      - name: Test Live TV sources and watch statistics
+        shell: pwsh
+        run: |
+          & .\gradlew.bat :composeApp:desktopTest --tests "*LiveTvAddonSourcesTest" --tests "*ProfileWatchStatsTest" "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT" --no-configuration-cache --no-daemon
+          if ($LASTEXITCODE) { throw 'Desktop tests failed' }
+
       - name: Build Windows portable app
         shell: pwsh
         run: |
@@ -84,7 +90,7 @@ jobs:
           $dist = 'composeApp/build/compose/binaries/main/app/NuvioRustTest'
           if (!(Test-Path "$dist/NuvioRustTest.exe")) { throw 'Missing portable launcher' }
           rustup update stable --no-self-update
-          foreach ($crate in 'm3u-playlist','xmltv-entities','xmltv-guide') {
+          foreach ($crate in 'm3u-playlist','xmltv-entities','xmltv-guide','srt-cues') {
             cargo +stable build --locked --release --manifest-path "rust/$crate/Cargo.toml" --target-dir target
             if ($LASTEXITCODE) { throw "Failed to compile $crate" }
             $dll = $crate.Replace('-','_') + '.dll'
@@ -92,6 +98,33 @@ jobs:
           }
           Copy-Item "rust/windows-test/*" $dist
 
+
+      - name: Verify the packaged Rust and Kotlin parsers
+        shell: pwsh
+        run: |
+          $dist = (Resolve-Path 'composeApp/build/compose/binaries/main/app/NuvioRustTest').Path
+          foreach ($engine in 'Rust','Kotlin','fallback') {
+            $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP "nuvio-parser-check-$engine"
+            $options = @('--check-parsers')
+            if ($engine -eq 'Kotlin') { $options += '--kotlin' }
+            $native = Join-Path $dist 'app/srt_cues.dll'
+            if ($engine -eq 'fallback') {
+              Move-Item -LiteralPath $native -Destination "$native.test-disabled"
+            }
+            try {
+              $process = Start-Process -FilePath "$dist/NuvioRustTest.exe" -ArgumentList $options -WorkingDirectory $dist -WindowStyle Hidden -PassThru
+              if (!$process.WaitForExit(30000) -or $process.ExitCode) { throw "Parser self-check failed for $engine" }
+              $results = Get-Content "$env:LOCALAPPDATA/NuvioRustTest/performance.log"
+              $results
+              $mode = if ($engine -eq 'Kotlin') { 'Kotlin' } else { 'Rust' }
+              if ($engine -ne 'Kotlin' -and !($results -match " SRT $engine ")) { throw "Missing SRT $engine result" }
+              if (!($results -match " self-check-passed $mode ")) { throw "Missing $mode result" }
+            } finally {
+              if ($engine -eq 'fallback') {
+                Move-Item -LiteralPath "$native.test-disabled" -Destination $native
+              }
+            }
+          }
 
       - name: Upload portable test build
         uses: actions/upload-artifact@v4

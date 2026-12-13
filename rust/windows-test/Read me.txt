@@ -1,7 +1,7 @@
 Nuvio for Windows - Rust pilot
 
 Start Rust.cmd opens the test app and samples its CPU and memory every five seconds.
-Start Kotlin.cmd runs the same app using Kotlin for the three parsers.
+Start Kotlin.cmd runs the same app using Kotlin for the Rust pilot parsers.
 Close the test app completely before switching modes. Both modes share the test profile.
 NuvioRustTest.exe opens Rust mode without the extra resource monitor.
 
