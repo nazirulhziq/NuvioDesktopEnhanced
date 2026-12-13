@@ -28,15 +28,50 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
-      - name: Fetch Windows runtime
-        shell: bash
+      - name: Fetch and verify Windows runtime
+        shell: pwsh
         run: |
+          $runtime = 'composeApp/src/desktopMain/native/windows/runtime/libmpv-2.dll'
+          $pointer = git show "HEAD:$runtime"
+          $hashLine = $pointer | Where-Object { $_ -match '^oid sha256:[a-f0-9]{64}$' }
+          $sizeLine = $pointer | Where-Object { $_ -match '^size [0-9]+$' }
+          if (!$hashLine -or !$sizeLine) { throw 'Invalid Git LFS pointer for libmpv' }
+          $expectedHash = $hashLine.Substring(11)
+          $expectedSize = [long]$sizeLine.Substring(5)
+
+          $PSNativeCommandUseErrorActionPreference = $false
           git lfs pull --include="composeApp/src/desktopMain/native/windows/runtime/**" --exclude=""
-          runtime_path="composeApp/src/desktopMain/native/windows/runtime/libmpv-2.dll"
-          if [[ ! -f "${runtime_path}" ]]; then
-            echo "The bundled Windows libmpv runtime is missing." >&2
-            exit 1
-          fi
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $runtime).Length -ne $expectedSize) {
+            Write-Host 'Git LFS was unavailable. Recovering the pinned DLL from the previous portable release.'
+            $backup = Join-Path $env:RUNNER_TEMP 'nuvio-rust-test-1.zip'
+            curl.exe --fail --location --retry 3 --silent --show-error --output $backup "https://github.com/nazirulhziq/NuvioDesktopEnhanced/releases/download/v1.1.8-rust.1/Nuvio-Rust-Test-1.1.8-rust.1-Windows-x64.zip"
+            if ($LASTEXITCODE -ne 0) { throw 'Previous portable release download failed' }
+            $archiveHash = (Get-FileHash $backup).Hash
+            if ($archiveHash -ne '0643890342FC40A0D225902A3ADEDF0DFCB8EF3426EA185946121A1563C9189E') {
+              throw 'Previous portable release checksum mismatch'
+            }
+            $archive = [IO.Compression.ZipFile]::OpenRead($backup)
+            try {
+              $appJar = @($archive.Entries | Where-Object { $_.FullName -match '^app/composeApp-desktop-[a-f0-9]+\.jar$' })
+              if ($appJar.Count -ne 1) { throw 'Expected one Nuvio app JAR in the verified release' }
+              $jarPath = Join-Path $env:RUNNER_TEMP 'previous-nuvio-app.jar'
+              [IO.Compression.ZipFileExtensions]::ExtractToFile($appJar[0], $jarPath, $true)
+            } finally {
+              $archive.Dispose()
+            }
+            $jar = [IO.Compression.ZipFile]::OpenRead($jarPath)
+            try {
+              $dll = $jar.GetEntry('native/windows/libmpv-2.dll')
+              if (!$dll -or $dll.Length -ne $expectedSize) { throw 'The release has a different libmpv runtime' }
+              [IO.Compression.ZipFileExtensions]::ExtractToFile($dll, (Join-Path $PWD $runtime), $true)
+            } finally {
+              $jar.Dispose()
+            }
+          }
+          if ((Get-Item $runtime).Length -ne $expectedSize -or (Get-FileHash $runtime).Hash -ne $expectedHash) {
+            throw 'libmpv does not match the tracked Git LFS object'
+          }
+          exit 0
 
       - name: Set up Java
         uses: actions/setup-java@v5
