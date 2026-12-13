@@ -36,8 +36,11 @@ pub fn trim(value: &str) -> &str {
 }
 
 pub fn parse_time(value: &str) -> Option<i64> {
-    let token = trim(value).split(' ').next()?;
-    let groups = TIMESTAMP.captures(token)?;
+    parse_timestamp(trim(value).split(' ').next()?)
+}
+
+pub fn parse_timestamp(value: &str) -> Option<i64> {
+    let groups = TIMESTAMP.captures(trim(value))?;
     let hours = groups
         .get(1)
         .and_then(|m| m.as_str().parse::<i64>().ok())
