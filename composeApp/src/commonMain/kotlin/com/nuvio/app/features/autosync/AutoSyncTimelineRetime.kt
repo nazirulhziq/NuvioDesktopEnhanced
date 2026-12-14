@@ -40,7 +40,6 @@ internal object AutoSyncTimelineRetimer {
     private const val ACTIVITY_FINE_BIN_MS = 100L
     private const val ACTIVITY_MAX_OFFSET_MS = 180_000L
     private const val ACTIVITY_FINE_RADIUS_MS = 750L
-    private const val ACTIVITY_FINE_TIE_SCORE_EPSILON = 0.005
     // Dense dialogue saturates 500 ms coarse bins, so neighbouring offsets can score within a
     // hair of each other and the coarse argmax lands on a plateau edge. Fine refinement then
     // spans the whole contiguous plateau (capped) instead of only the argmax's own radius.
@@ -59,9 +58,6 @@ internal object AutoSyncTimelineRetimer {
     private const val DELAY_ONLY_SCALE_TOLERANCE = 0.0015
     private const val DELAY_ONLY_MIN_SCORE = 0.78
     private const val DELAY_ONLY_MIN_MARGIN = 0.02
-    private const val DELAY_ONLY_MIN_SEGMENT_SCORE = 0.68
-    private const val DELAY_ONLY_SEGMENT_SEARCH_RADIUS_MS = 1_000L
-    private const val DELAY_ONLY_MAX_SEGMENT_OFFSET_DELTA_MS = 500L
     private const val DELAY_ONLY_FAST_PATH_MIN_SCORE = 0.90
     private const val DELAY_ONLY_FAST_PATH_MIN_MARGIN = 0.04
     private const val DELAY_ONLY_FAST_PATH_REQUIRED_SEGMENTS = 3
@@ -500,51 +496,27 @@ internal object AutoSyncTimelineRetimer {
 
         if (groups.isEmpty()) return null
 
-        val retimed = target.map { cue ->
-            AutoSyncRetimedCue(
-                originalStartTimeMs = cue.startTimeMs,
-                originalEndTimeMs = cue.endTimeMs,
-                startTimeMs = transformTime(cue.startTimeMs, coarseScale, coarseInterceptMs),
-                endTimeMs = transformTime(cue.endTimeMs, coarseScale, coarseInterceptMs)
-                    .coerceAtLeast(transformTime(cue.startTimeMs, coarseScale, coarseInterceptMs) + 1L),
-            )
-        }.toMutableList()
-
-        // Target ranges of groups are disjoint, so every shift can be read before any is applied.
-        val rawGroupShifts = LongArray(groups.size) { groupIndex ->
-            val group = groups[groupIndex]
-            reference[group.referenceStartIndex].startTimeMs -
-                retimed[group.targetStartIndex].startTimeMs
+        val originalTiming = LongArray(target.size * 2)
+        for ((index, cue) in target.withIndex()) {
+            originalTiming[index * 2] = cue.startTimeMs
+            originalTiming[index * 2 + 1] = cue.endTimeMs
         }
-        val groupShifts = filterLocalShiftsForPlatform(rawGroupShifts) ?: filterLocalShiftsKotlin(rawGroupShifts)
-        groups.forEachIndexed { groupIndex, group ->
-            transplantGroupTiming(group, retimed, groupShifts[groupIndex])
+        val anchors = LongArray(groups.size * 3)
+        for ((index, group) in groups.withIndex()) {
+            anchors[index * 3] = group.targetStartIndex.toLong()
+            anchors[index * 3 + 1] = group.targetCount.toLong()
+            anchors[index * 3 + 2] = reference[group.referenceStartIndex].startTimeMs
         }
-
-        // Keep the output monotonic even when malformed source cues overlap backwards.
-        for (index in retimed.indices) {
-            val previousStart = retimed.getOrNull(index - 1)?.startTimeMs ?: Long.MIN_VALUE
-            val cue = retimed[index]
-            val start = max(cue.startTimeMs, previousStart)
-            val end = max(cue.endTimeMs, start + 1L)
-            if (start != cue.startTimeMs || end != cue.endTimeMs) {
-                retimed[index] = cue.copy(startTimeMs = start, endTimeMs = end)
+        val retimed = applyCueTimingForPlatform(originalTiming, coarseScale, coarseInterceptMs, anchors) ?: run {
+            // The matcher returns disjoint groups. Read their shifts before applying any.
+            val rawShifts = LongArray(groups.size) { index ->
+                val group = groups[index]
+                val start = transformedTargetStarts[group.targetStartIndex].roundToLong().coerceAtLeast(0L)
+                anchors[index * 3 + 2] - start
             }
-        }
-
-        // Local group anchoring can move neighbouring groups by slightly different amounts.
-        // Preserve overlaps that already existed in the external subtitle, but never create a
-        // new overlap between two cues that were sequential before AutoSync.
-        for (index in 0 until retimed.lastIndex) {
-            val original = target[index]
-            val originalNext = target[index + 1]
-            if (original.endTimeMs > originalNext.startTimeMs) continue
-
-            val current = retimed[index]
-            val next = retimed[index + 1]
-            if (current.endTimeMs > next.startTimeMs && next.startTimeMs > current.startTimeMs) {
-                retimed[index] = current.copy(endTimeMs = next.startTimeMs)
-            }
+            val shifts = filterLocalShiftsForPlatform(rawShifts) ?: filterLocalShiftsKotlin(rawShifts)
+            for (index in shifts.indices) anchors[index * 3 + 2] = shifts[index]
+            applyCueTimingKotlin(originalTiming, transformedTargetStarts, transformedTargetEnds, anchors)
         }
 
         val summary = summarizeCueMatchesForPlatform(referenceStarts, transformedTargetStarts, groups)
@@ -716,64 +688,25 @@ internal object AutoSyncTimelineRetimer {
 
         val globalOffsetBins =
             (best.interceptMs.toDouble() / ACTIVITY_FINE_BIN_MS.toDouble()).roundToInt()
-        val localRadiusBins =
-            (DELAY_ONLY_SEGMENT_SEARCH_RADIUS_MS / ACTIVITY_FINE_BIN_MS).toInt()
-        val maxDeltaBins =
-            (DELAY_ONLY_MAX_SEGMENT_OFFSET_DELTA_MS / ACTIVITY_FINE_BIN_MS).toInt()
-
-        var availableSegments = 0
-        var passedSegments = 0
-        for (segment in 0..2) {
-            cancellationCheck?.invoke()
-            if (allowAmbiguousMargin) {
-                val targetCoverage = targetActivityCoverageAtOffsetSegment(
-                    reference = referenceFine,
-                    target = targetFine,
-                    offsetBins = globalOffsetBins,
-                    segment = segment,
-                ) ?: continue
-                availableSegments++
-                if (targetCoverage >= DELAY_ONLY_MIN_SEGMENT_SCORE) passedSegments++
-                continue
-            }
-
-            // The segment agrees when an offset within maxDelta of the global one scores as
-            // well as the segment's best, up to the coverage tie epsilon: on a flat coverage
-            // plateau the segment argmax is an arbitrary edge, not evidence of drift.
-            var segmentBestScore = Double.NEGATIVE_INFINITY
-            var segmentNearScore = Double.NEGATIVE_INFINITY
-            var hasScore = false
-            for (delta in -localRadiusBins..localRadiusBins) {
-                val candidateOffsetBins = globalOffsetBins + delta
-                val score = scoreActivityOffsetSegment(
-                    reference = referenceFine,
-                    target = targetFine,
-                    offsetBins = candidateOffsetBins,
-                    segment = segment,
-                ) ?: continue
-                hasScore = true
-                segmentBestScore = max(segmentBestScore, score)
-                if (abs(delta) <= maxDeltaBins) segmentNearScore = max(segmentNearScore, score)
-            }
-
-            if (!hasScore) continue
-            availableSegments++
-            if (
-                segmentBestScore >= DELAY_ONLY_MIN_SEGMENT_SCORE &&
-                segmentNearScore >= segmentBestScore - ACTIVITY_FINE_TIE_SCORE_EPSILON
-            ) {
-                passedSegments++
-            }
-        }
-
+        val referenceSegments = DelayActivity(
+            referenceFine.packed, referenceFine.prefix, referenceFine.firstActive, referenceFine.lastActive,
+        )
+        val targetSegments = DelayActivity(
+            targetFine.packed, targetFine.prefix, targetFine.firstActive, targetFine.lastActive,
+        )
+        val agreement = validateDelaySegmentsForPlatform(
+            referenceSegments, targetSegments, globalOffsetBins, allowAmbiguousMargin, cancellationCheck,
+        ) ?: validateDelaySegmentsKotlin(
+            referenceSegments, targetSegments, globalOffsetBins, allowAmbiguousMargin,
+            cancellationCheck, ::countShiftedActivityIntersection,
+        )
         val requiredSegments = if (targetSize < SMALL_SAMPLE_CUE_LIMIT) 2 else 3
-        if (availableSegments < requiredSegments || passedSegments < requiredSegments) return null
-
+        if (agreement.available < requiredSegments || agreement.passed < requiredSegments) return null
         return AutoSyncDelayOnlyAlignment(
             offsetMs = best.interceptMs.toDouble(),
             score = best.score,
             margin = margin,
-            segmentsPassed = passedSegments,
+            segmentsPassed = agreement.passed,
             stableSegmentMarginOverride =
                 !marginAccepted &&
                     allowStableSegmentMarginOverride &&
@@ -839,78 +772,6 @@ internal object AutoSyncTimelineRetimer {
             coverageSegmentsPassed = alignment.segmentsPassed,
             simpleGroupRatio = 1.0,
         )
-    }
-
-    private fun targetActivityCoverageAtOffsetSegment(
-        reference: ActivityTimeline,
-        target: ActivityTimeline,
-        offsetBins: Int,
-        segment: Int,
-    ): Double? {
-        if (segment !in 0..2) return null
-        val activeSpan = target.lastActive - target.firstActive + 1
-        if (activeSpan <= 0) return null
-
-        val segmentStart = target.firstActive + activeSpan * segment / 3
-        val segmentEnd = if (segment == 2) {
-            target.lastActive
-        } else {
-            target.firstActive + activeSpan * (segment + 1) / 3 - 1
-        }
-        if (segmentEnd < segmentStart) return null
-
-        val visibleTarget =
-            target.prefix[segmentEnd + 1] - target.prefix[segmentStart]
-        if (visibleTarget <= 0) return null
-        val intersection = countShiftedActivityIntersection(
-            reference = reference.packed,
-            target = target.packed,
-            offsetBins = offsetBins,
-            sourceStart = segmentStart,
-            sourceEnd = segmentEnd,
-        )
-        return intersection.toDouble() / visibleTarget.toDouble()
-    }
-
-    private fun scoreActivityOffsetSegment(
-        reference: ActivityTimeline,
-        target: ActivityTimeline,
-        offsetBins: Int,
-        segment: Int,
-    ): Double? {
-        if (segment !in 0..2) return null
-        val activeSpan = target.lastActive - target.firstActive + 1
-        if (activeSpan <= 0) return null
-
-        val segmentStart = target.firstActive + activeSpan * segment / 3
-        val segmentEnd = if (segment == 2) {
-            target.lastActive
-        } else {
-            target.firstActive + activeSpan * (segment + 1) / 3 - 1
-        }
-        if (segmentEnd < segmentStart) return null
-
-        val visibleTarget =
-            target.prefix[segmentEnd + 1] - target.prefix[segmentStart]
-        if (visibleTarget <= 0) return null
-        val intersection = countShiftedActivityIntersection(
-            reference = reference.packed,
-            target = target.packed,
-            offsetBins = offsetBins,
-            sourceStart = segmentStart,
-            sourceEnd = segmentEnd,
-        )
-
-        val referenceWindowStart = max(0, segmentStart + offsetBins)
-        val referenceWindowEnd = min(reference.lastBin, segmentEnd + offsetBins)
-        if (referenceWindowEnd < referenceWindowStart) return null
-        val referenceInWindow =
-            reference.prefix[referenceWindowEnd + 1] - reference.prefix[referenceWindowStart]
-        if (referenceInWindow <= 0) return null
-
-        val precision = intersection.toDouble() / visibleTarget.toDouble()
-        val recall = intersection.toDouble() / referenceInWindow.toDouble()
-        return precision * 0.72 + recall * 0.28
     }
 
     private fun discoverActivityAlignment(
@@ -984,7 +845,7 @@ internal object AutoSyncTimelineRetimer {
 
     /**
      * Best fine-bin offset from the plateau start minus the fine radius to its end plus it.
-     * Offsets whose coverage score ties the best within [ACTIVITY_FINE_TIE_SCORE_EPSILON] are
+     * Offsets whose coverage score ties the best within the coverage tie tolerance are
      * ranked by cue-start agreement, then by score.
      */
     private fun fineActivityBest(
@@ -1435,28 +1296,6 @@ internal object AutoSyncTimelineRetimer {
     private fun isValidRetimedCue(cue: AutoSyncRetimedCue): Boolean =
         cue.startTimeMs >= 0L && cue.endTimeMs > cue.startTimeMs
 
-    private fun transplantGroupTiming(
-        group: AutoSyncCueGroup,
-        output: MutableList<AutoSyncRetimedCue>,
-        groupShiftMs: Long,
-    ) {
-        val targetStartIndex = group.targetStartIndex
-        val targetEndIndex = group.targetStartIndex + group.targetCount - 1
-
-        // The affine pass already preserves each external cue's duration (including FPS scaling).
-        // Move the matched group as one unit toward its embedded reference start, but never
-        // inherit a foreign-language or estimated reference end time.
-        for (index in targetStartIndex..targetEndIndex) {
-            val cue = output[index]
-            val durationMs = (cue.endTimeMs - cue.startTimeMs).coerceAtLeast(1L)
-            val newStart = (cue.startTimeMs + groupShiftMs).coerceAtLeast(0L)
-            output[index] = cue.copy(
-                startTimeMs = newStart,
-                endTimeMs = newStart + durationMs,
-            )
-        }
-    }
-
     private fun transformTime(timeMs: Long, scale: Double, interceptMs: Double): Long =
         transformTimeDouble(timeMs, scale, interceptMs).roundToLong().coerceAtLeast(0L)
 
@@ -1478,13 +1317,6 @@ internal data class AutoSyncRetimePhaseTimings(
     val validationMs: Long,
     val totalMs: Long,
 )
-internal data class AutoSyncRetimedCue(
-    val originalStartTimeMs: Long,
-    val originalEndTimeMs: Long,
-    val startTimeMs: Long,
-    val endTimeMs: Long,
-)
-
 internal data class AutoSyncDelayOnlyAlignment(
     val offsetMs: Double,
     val score: Double,

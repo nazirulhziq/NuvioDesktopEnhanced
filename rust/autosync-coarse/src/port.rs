@@ -144,6 +144,62 @@ pub fn score(reference: &Timeline, target: &Timeline, offset: i32) -> Option<f64
     Some((precision * 0.72 + recall * 0.28) * (0.85 + 0.15 * visibility.clamp(0.0, 1.0)))
 }
 
+/// Inclusive bounds of one third of the active target timeline.
+pub fn active_segment(timeline: &Timeline, segment: i32) -> Option<(i32, i32)> {
+    if timeline.total == 0 || !(0..3).contains(&segment) {
+        return None;
+    }
+    let span = timeline.last - timeline.first + 1;
+    let first = timeline.first + span * segment / 3;
+    let last = timeline.first + span * (segment + 1) / 3 - 1;
+    (first <= last).then_some((first, last))
+}
+
+/// Unlike coarse scoring, this counts target activity outside the overlap as missed.
+pub fn segment_score(
+    reference: &Timeline,
+    target: &Timeline,
+    offset: i32,
+    first: i32,
+    last: i32,
+    precision_only: bool,
+) -> Option<f64> {
+    if !(-MAX_OFFSET..=MAX_OFFSET).contains(&offset)
+        || first < 0
+        || last < first
+        || last >= target.len
+    {
+        return None;
+    }
+    let visible = target.before(last + 1) - target.before(first);
+    if visible == 0 {
+        return None;
+    }
+    let first_visible = first.max(-offset);
+    let last_visible = last.min(reference.len - 1 - offset);
+    if first_visible > last_visible {
+        return precision_only.then_some(0.0);
+    }
+    let intersection = f64::from(overlap(
+        reference,
+        target,
+        offset,
+        first_visible,
+        last_visible,
+    ));
+    let precision = intersection / f64::from(visible);
+    if precision_only {
+        return Some(precision);
+    }
+    let ref_active =
+        reference.before(last_visible + offset + 1) - reference.before(first_visible + offset);
+    if ref_active == 0 {
+        return None;
+    }
+    let recall = intersection / f64::from(ref_active);
+    Some(precision * 0.72 + recall * 0.28)
+}
+
 pub fn fixture(input: &str) -> Option<Timeline> {
     let len = input.encode_utf16().count();
     if len > MAX_BINS {

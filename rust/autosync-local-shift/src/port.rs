@@ -6,7 +6,7 @@ const RADIUS: usize = 3;
 const WINDOW: usize = RADIUS * 2 + 1;
 const MAX_DEVIATION: i64 = 250;
 
-fn filtered_shifts(shifts: &[i64]) -> impl Iterator<Item = i64> {
+pub fn filtered_shifts(shifts: &[i64]) -> impl Iterator<Item = i64> {
     let mut window = [0; WINDOW];
     shifts
         .iter()
