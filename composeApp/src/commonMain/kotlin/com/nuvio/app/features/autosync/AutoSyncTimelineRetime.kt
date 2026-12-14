@@ -47,14 +47,13 @@ internal object AutoSyncTimelineRetimer {
     private const val ACTIVITY_FINE_BIN_MS = 100L
     private const val ACTIVITY_MAX_OFFSET_MS = 180_000L
     private const val ACTIVITY_FINE_RADIUS_MS = 750L
+    private const val ACTIVITY_FINE_TIE_SCORE_EPSILON = 0.005
     // Dense dialogue saturates 500 ms coarse bins, so neighbouring offsets can score within a
     // hair of each other and the coarse argmax lands on a plateau edge. Fine refinement then
     // spans the whole contiguous plateau (capped) instead of only the argmax's own radius.
     // Coverage scoring stays flat across such a plateau even at 100 ms bins. Fine offsets within
     // this score of the fine best are separated by how closely target cue starts land on
     // reference cue starts, which is sharp to a single bin.
-    private const val ACTIVITY_FINE_TIE_SCORE_EPSILON = 0.005
-    private const val ACTIVITY_ONSET_MATCH_TOLERANCE_MS = 250L
     private const val ACTIVITY_MIN_SCORE = 0.55
     private const val ACTIVITY_MIN_MARGIN = 0.02
     private const val ACTIVITY_MIN_SCALE = 0.94
@@ -1028,81 +1027,18 @@ internal object AutoSyncTimelineRetimer {
         plateauEndMs: Long,
         cancellationCheck: (() -> Unit)?,
     ): ActivityCandidate? {
-        val candidates = ArrayList<ActivityCandidate>()
-        var fineBest: ActivityCandidate? = null
-        var offsetMs = plateauStartMs - ACTIVITY_FINE_RADIUS_MS
-        while (offsetMs <= plateauEndMs + ACTIVITY_FINE_RADIUS_MS) {
-            cancellationCheck?.invoke()
-            val offsetBins = (offsetMs.toDouble() / ACTIVITY_FINE_BIN_MS.toDouble()).roundToInt()
-            val score = scoreActivityOffset(referenceFine, targetFine, offsetBins)
-            if (score != null) {
-                val candidate = ActivityCandidate(
-                    scale = scale,
-                    interceptMs = offsetBins * ACTIVITY_FINE_BIN_MS,
-                    score = score,
-                )
-                candidates += candidate
-                val current = fineBest
-                if (current == null || candidate.score > current.score) fineBest = candidate
-            }
-            offsetMs += ACTIVITY_FINE_BIN_MS
-        }
-        val best = fineBest ?: return null
-
-        var chosen = best
-        var chosenOnsets = -1.0
-        for (candidate in candidates) {
-            if (candidate.score < best.score - ACTIVITY_FINE_TIE_SCORE_EPSILON) continue
-            cancellationCheck?.invoke()
-            val onsets = onsetAgreement(
-                referenceStarts = referenceStarts,
-                targetStarts = targetStarts,
-                scale = scale,
-                interceptMs = candidate.interceptMs,
-            )
-            if (
-                onsets > chosenOnsets ||
-                (onsets == chosenOnsets && candidate.score > chosen.score)
-            ) {
-                chosen = candidate
-                chosenOnsets = onsets
-            }
-        }
-        return chosen
-    }
-
-    /**
-     * How well target cue starts, mapped by [scale] and [interceptMs], land on reference starts:
-     * each contributes 1 at an exact hit, falling linearly to 0 at
-     * [ACTIVITY_ONSET_MATCH_TOLERANCE_MS] from the nearest reference start.
-     */
-    private fun onsetAgreement(
-        referenceStarts: LongArray,
-        targetStarts: LongArray,
-        scale: Double,
-        interceptMs: Long,
-    ): Double {
-        if (referenceStarts.isEmpty()) return 0.0
-        val tolerance = ACTIVITY_ONSET_MATCH_TOLERANCE_MS
-        var agreement = 0.0
-        var cursor = 0
-        for (start in targetStarts) {
-            val mapped = (start * scale).roundToLong() + interceptMs
-            while (cursor < referenceStarts.size && referenceStarts[cursor] < mapped - tolerance) {
-                cursor++
-            }
-            if (cursor == referenceStarts.size) break
-            var nearest = Long.MAX_VALUE
-            var index = cursor
-            while (index < referenceStarts.size && referenceStarts[index] <= mapped + tolerance) {
-                nearest = min(nearest, abs(referenceStarts[index] - mapped))
-                index++
-            }
-            if (nearest <= tolerance) {
-                agreement += (tolerance - nearest).toDouble() / tolerance.toDouble()
-            }
-        }
-        return agreement
+        val start = plateauStartMs - ACTIVITY_FINE_RADIUS_MS
+        val end = plateauEndMs + ACTIVITY_FINE_RADIUS_MS
+        val first = (start.toDouble() / ACTIVITY_FINE_BIN_MS).roundToInt()
+        val count = ((end - start) / ACTIVITY_FINE_BIN_MS + 1L).toInt()
+        val result = selectFineOffsetForPlatform(
+            referenceFine.scoring, targetFine.scoring, referenceStarts, targetStarts,
+            scale, first, count, cancellationCheck,
+        ) ?: selectFineOffsetKotlin(
+            referenceFine.scoring, targetFine.scoring, referenceStarts, targetStarts,
+            scale, first, count, cancellationCheck,
+        ) ?: return null
+        return ActivityCandidate(scale, result.bin * ACTIVITY_FINE_BIN_MS, result.score)
     }
 
     private fun collectCoarseSweep(
@@ -1132,12 +1068,6 @@ internal object AutoSyncTimelineRetimer {
     private fun buildActivityTimeline(cues: List<SubtitleSyncCue>, scale: Double, binMs: Long): ActivityTimeline? =
         buildActivityTimelineForPlatform(cues, scale, binMs)
             ?: buildActivityTimelineKotlin(cues.size, scale, binMs, { cues[it].startTimeMs }, { cues[it].endTimeMs })
-
-    private fun scoreActivityOffset(
-        reference: ActivityTimeline,
-        target: ActivityTimeline,
-        offsetBins: Int,
-    ): Double? = scoreActivityOffsetKotlin(reference.scoring, target.scoring, offsetBins)
 
     private fun activityScaleCandidates(
         reference: List<SubtitleSyncCue>,

@@ -6,11 +6,11 @@ use jni::{
     sys::jdoubleArray,
 };
 
-const MAX_BINS: usize = 58_000;
+const MAX_BINS: usize = 288_001;
 const MAX_BATCH: i32 = 512;
 const MAX_OFFSET: i32 = 1_000_000;
 
-struct Timeline {
+pub struct Timeline {
     // Padding keeps the shifted window readable at either boundary.
     words: Vec<u64>,
     prefix: Vec<u32>,
@@ -115,7 +115,7 @@ fn overlap(reference: &Timeline, target: &Timeline, offset: i32, start: i32, end
     total
 }
 
-fn score(reference: &Timeline, target: &Timeline, offset: i32) -> Option<f64> {
+pub fn score(reference: &Timeline, target: &Timeline, offset: i32) -> Option<f64> {
     if target.total == 0 || reference.total == 0 {
         return None;
     }
@@ -144,7 +144,7 @@ fn score(reference: &Timeline, target: &Timeline, offset: i32) -> Option<f64> {
     Some((precision * 0.72 + recall * 0.28) * (0.85 + 0.15 * visibility.clamp(0.0, 1.0)))
 }
 
-fn fixture(input: &str) -> Option<Timeline> {
+pub fn fixture(input: &str) -> Option<Timeline> {
     let len = input.encode_utf16().count();
     if len > MAX_BINS {
         return None;
@@ -177,6 +177,10 @@ pub fn coarse_scores_for_parity(
     let Some(offsets) = checked_range(i64::from(first as i32), i64::from(count as i32)) else {
         return Ok(Vec::new());
     };
+    if reference_bits.encode_utf16().count() > 58_000 || target_bits.encode_utf16().count() > 58_000
+    {
+        return Ok(Vec::new());
+    }
     let (Some(reference), Some(target)) = (fixture(&reference_bits), fixture(&target_bits)) else {
         return Ok(Vec::new());
     };
@@ -188,7 +192,7 @@ pub fn coarse_scores_for_parity(
         .collect())
 }
 
-fn read_timeline(env: &JNIEnv, array: &JLongArray, len: i32) -> Option<Timeline> {
+pub fn read_timeline(env: &JNIEnv, array: &JLongArray, len: i32) -> Option<Timeline> {
     let len = usize::try_from(len).ok()?;
     if len > MAX_BINS {
         return None;
@@ -221,6 +225,9 @@ pub extern "system" fn Java_com_nuvio_app_features_autosync_DesktopCoarseActivit
     count: i32,
 ) -> jdoubleArray {
     std::panic::catch_unwind(|| {
+        if reference_bins > 58_000 || target_bins > 58_000 {
+            return None;
+        }
         let offsets = checked_range(i64::from(first), i64::from(count))?;
         let reference = read_timeline(&env, &reference, reference_bins)?;
         let target = read_timeline(&env, &target, target_bins)?;
