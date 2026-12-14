@@ -2,11 +2,11 @@ package com.nuvio.app.features.autosync
 
 import com.nuvio.app.features.livetv.WindowsPilot
 
-internal actual fun summarizeCueMatchesForPlatform(
+internal actual fun summarizeCueMatchesWithCoverageForPlatform(
     referenceStarts: DoubleArray,
     targetStarts: DoubleArray,
     groups: List<AutoSyncCueGroup>,
-): CueMatchSummary? {
+): CueMatchSummaryResult? {
     if (System.getProperty("nuvio.autosync.summary.rust") != "on") return null
     return DesktopCueMatchSummary.summarize(referenceStarts, targetStarts, groups)
 }
@@ -28,7 +28,7 @@ internal object DesktopCueMatchSummary {
         referenceStarts: DoubleArray,
         targetStarts: DoubleArray,
         groups: List<AutoSyncCueGroup>,
-    ): CueMatchSummary? {
+    ): CueMatchSummaryResult? {
         if (!available || groups.isEmpty() || groups.size > Int.MAX_VALUE / GROUP_FIELDS) return null
         val wire = LongArray(groups.size * GROUP_FIELDS)
         for ((index, group) in groups.withIndex()) {
@@ -40,12 +40,14 @@ internal object DesktopCueMatchSummary {
             wire[offset + 4] = group.cost.toRawBits()
         }
         val result = try {
-            summarizeNative(referenceStarts, targetStarts, wire)
+            summarizeWithCoverageNative(
+                referenceStarts, targetStarts, wire, System.getProperty("nuvio.autosync.coverage.rust") == "on",
+            )
         } catch (_: LinkageError) {
             null
         } ?: return null
-        if (result.size != 11) return null
-        return CueMatchSummary(
+        if (result.size != 12) return null
+        val summary = CueMatchSummary(
             matchedTarget = result[0].toInt(),
             matchedReference = result[1].toInt(),
             longestTargetSkip = result[2].toInt(),
@@ -58,13 +60,15 @@ internal object DesktopCueMatchSummary {
             threeToOne = result[9].toInt(),
             twoToTwo = result[10].toInt(),
         )
+        return CueMatchSummaryResult(summary, result[11].toInt().takeIf { it >= 0 })
     }
 
     @JvmStatic
-    private external fun summarizeNative(
+    private external fun summarizeWithCoverageNative(
         referenceStarts: DoubleArray,
         targetStarts: DoubleArray,
         groups: LongArray,
+        coverage: Boolean,
     ): DoubleArray?
 }
 
@@ -73,11 +77,27 @@ internal fun verifyCueMatchSummaryPilot() {
     val target = doubleArrayOf(0.0, 12.0, 26.0, 32.0, 49.0, 53.0, 64.0, 80.0)
     val groups = listOf(AutoSyncCueGroup(0, 1, 1, 2, 1.0), AutoSyncCueGroup(2, 1, 4, 1, 5.0))
     val before = System.nanoTime()
-    val native = summarizeCueMatchesForPlatform(reference, target, groups)
+    val native = summarizeCueMatchesWithCoverageForPlatform(reference, target, groups)
     val expected = summarizeCueMatchesKotlin(reference, target, groups)
     check(expected == CueMatchSummary(3, 2, 3, 3.0, 12.0, 1, 1, 0, 0, 0, 0))
-    if (native != null) check(native == expected)
+    if (native != null) check(native.summary == expected)
     WindowsPilot.record("CueMatchSummary", when {
+        native != null -> "Rust"
+        WindowsPilot.engine == "Rust" -> "fallback"
+        else -> "Kotlin"
+    }, before)
+}
+
+
+internal fun verifyStructuralCoveragePilot() {
+    val starts = DoubleArray(12) { it * 1_000.0 }
+    val groups = List(12) { AutoSyncCueGroup(it, 1, it, 1, if (it < 4) 1.40 else 1.20) }
+    val before = System.nanoTime()
+    val native = summarizeCueMatchesWithCoverageForPlatform(starts, starts, groups)?.structuralCoverage
+    val expected = structuralCoverageKotlin(12, groups.size, { groups[it].targetStartIndex },
+        { groups[it].targetCount }, { groups[it].cost })
+    check(expected == 2 && (native == null || native == expected))
+    WindowsPilot.record("StructuralCoverage", when {
         native != null -> "Rust"
         WindowsPilot.engine == "Rust" -> "fallback"
         else -> "Kotlin"

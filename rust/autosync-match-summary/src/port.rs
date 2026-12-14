@@ -1,11 +1,18 @@
+use autosync_structural_coverage::port::StructuralCoverage;
 use jni::JNIEnv;
 use jni::objects::{JClass, JDoubleArray, JLongArray};
 use jni::sys::jdoubleArray;
 
 const GROUP_FIELDS: usize = 5;
-const SUMMARY_FIELDS: usize = 11;
+const PARITY_FIELDS: usize = 11;
+const SUMMARY_FIELDS: usize = PARITY_FIELDS + 1;
 
-fn summarize(reference: &[f64], target: &[f64], groups: &[i64]) -> Option<[f64; SUMMARY_FIELDS]> {
+fn summarize(
+    reference: &[f64],
+    target: &[f64],
+    groups: &[i64],
+    coverage_enabled: bool,
+) -> Option<[f64; SUMMARY_FIELDS]> {
     let (groups, trailing) = groups.as_chunks::<GROUP_FIELDS>();
     if groups.is_empty() || !trailing.is_empty() {
         return None;
@@ -18,6 +25,11 @@ fn summarize(reference: &[f64], target: &[f64], groups: &[i64]) -> Option<[f64; 
     let mut total_cost = 0.0;
     let mut shape_counts = [0; 6];
     let mut residuals = Vec::with_capacity(groups.len());
+    let mut coverage = if coverage_enabled {
+        StructuralCoverage::new(target.len())
+    } else {
+        None
+    };
 
     for group in groups {
         let shape = match (group[1], group[3]) {
@@ -46,7 +58,11 @@ fn summarize(reference: &[f64], target: &[f64], groups: &[i64]) -> Option<[f64; 
         matched_target += nt;
         reference_end = next_reference;
         target_end = next_target;
-        total_cost += f64::from_bits(group[4] as u64);
+        let cost = f64::from_bits(group[4] as u64);
+        total_cost += cost;
+        if let Some(coverage) = &mut coverage {
+            coverage.add(t, nt, cost)?;
+        }
         shape_counts[shape] += 1;
         residuals.push((reference[r] - target[t]).abs());
     }
@@ -65,6 +81,7 @@ fn summarize(reference: &[f64], target: &[f64], groups: &[i64]) -> Option<[f64; 
         f64::from(shape_counts[3]),
         f64::from(shape_counts[4]),
         f64::from(shape_counts[5]),
+        f64::from(coverage.as_ref().map_or(-1, StructuralCoverage::passed)),
     ])
 }
 
@@ -96,7 +113,8 @@ pub fn cue_match_summary_for_parity(
             (f64::from(cost) / 10.0).to_bits() as i64,
         ]);
     }
-    Ok(summarize(&times(reference), &times(target), &groups).map_or_else(Vec::new, |v| v.to_vec()))
+    Ok(summarize(&times(reference), &times(target), &groups, false)
+        .map_or_else(Vec::new, |v| v[..PARITY_FIELDS].to_vec()))
 }
 
 fn read_times(env: &JNIEnv<'_>, array: &JDoubleArray<'_>) -> Option<Vec<f64>> {
@@ -110,20 +128,21 @@ fn native_summary<'local>(
     reference: &JDoubleArray<'local>,
     target: &JDoubleArray<'local>,
     groups: &JLongArray<'local>,
+    coverage: bool,
 ) -> Option<JDoubleArray<'local>> {
     let reference = read_times(env, reference)?;
     let target = read_times(env, target)?;
     let mut wire = vec![0; env.get_array_length(groups).ok()? as usize];
     env.get_long_array_region(groups, 0, &mut wire).ok()?;
-    let result = summarize(&reference, &target, &wire)?;
+    let result = summarize(&reference, &target, &wire, coverage)?;
     let array = env.new_double_array(SUMMARY_FIELDS as i32).ok()?;
     env.set_double_array_region(&array, 0, &result).ok()?;
     Some(array)
 }
 
-// SAFETY: The unique JNI symbol matches DesktopCueMatchSummary.summarizeNative.
+// SAFETY: The unique JNI symbol matches DesktopCueMatchSummary.summarizeWithCoverageNative.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_nuvio_app_features_autosync_DesktopCueMatchSummary_summarizeNative<
+pub extern "system" fn Java_com_nuvio_app_features_autosync_DesktopCueMatchSummary_summarizeWithCoverageNative<
     'local,
 >(
     env: JNIEnv<'local>,
@@ -131,8 +150,9 @@ pub extern "system" fn Java_com_nuvio_app_features_autosync_DesktopCueMatchSumma
     reference: JDoubleArray<'local>,
     target: JDoubleArray<'local>,
     groups: JLongArray<'local>,
+    coverage: jni::sys::jboolean,
 ) -> jdoubleArray {
-    native_summary(&env, &reference, &target, &groups)
+    native_summary(&env, &reference, &target, &groups, coverage != 0)
         .map_or(std::ptr::null_mut(), JDoubleArray::into_raw)
 }
 
@@ -157,15 +177,15 @@ mod tests {
             5.0_f64.to_bits() as i64,
         ];
         assert_eq!(
-            summarize(&reference, &target, &groups),
-            Some([3.0, 2.0, 3.0, 3.0, 12.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0])
+            summarize(&reference, &target, &groups, true),
+            Some([3.0, 2.0, 3.0, 3.0, 12.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0])
         );
     }
 
     #[test]
     fn leaves_invalid_or_overlapping_groups_to_the_caller() {
-        assert!(summarize(&[0.0], &[0.0], &[0, 1, 0, 1]).is_none());
-        assert!(summarize(&[0.0], &[0.0], &[0, 2, 0, 1, 0]).is_none());
-        assert!(summarize(&[0.0], &[0.0], &[0, 1, 0, 1, 0, 0, 1, 0, 1, 0]).is_none());
+        assert!(summarize(&[0.0], &[0.0], &[0, 1, 0, 1], false).is_none());
+        assert!(summarize(&[0.0], &[0.0], &[0, 2, 0, 1, 0], false).is_none());
+        assert!(summarize(&[0.0], &[0.0], &[0, 1, 0, 1, 0, 0, 1, 0, 1, 0], false).is_none());
     }
 }

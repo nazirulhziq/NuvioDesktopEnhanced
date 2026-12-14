@@ -73,9 +73,6 @@ internal object AutoSyncTimelineRetimer {
     private const val DISCOVERED_MIN_SIMPLE_GROUP_RATIO = 0.55
     private const val SEGMENTATION_IMBALANCE_RATIO = 1.60
     private const val SEGMENTATION_MIN_TIMELINE_COVERAGE = 0.80
-    private const val COVERAGE_SEGMENT_MIN_COVERAGE = 0.72
-    private const val COVERAGE_SEGMENT_MAX_AVERAGE_COST = 1.35
-    private const val COVERAGE_SEGMENT_MIN_GROUPS = 4
 
     // Conservative post-confidence repair for a supported 2:2 reply boundary. These checks are
     // intentionally output-only: they never feed back into DP scoring, confidence, or selection.
@@ -519,7 +516,8 @@ internal object AutoSyncTimelineRetimer {
             applyCueTimingKotlin(originalTiming, transformedTargetStarts, transformedTargetEnds, anchors)
         }
 
-        val summary = summarizeCueMatchesForPlatform(referenceStarts, transformedTargetStarts, groups)
+        val nativeSummary = summarizeCueMatchesWithCoverageForPlatform(referenceStarts, transformedTargetStarts, groups)
+        val summary = nativeSummary?.summary
             ?: summarizeCueMatchesKotlin(referenceStarts, transformedTargetStarts, groups)
         val matchedTargetCount = summary.matchedTarget
         val targetCoverage = matchedTargetCount.toDouble() / target.size
@@ -563,6 +561,7 @@ internal object AutoSyncTimelineRetimer {
             twoToTwoGroups = summary.twoToTwo,
             confident = confident,
             medianGroupResidualMs = summary.medianResidualMs,
+            coverageSegmentsPassed = nativeSummary?.structuralCoverage ?: -1,
             rejectReason = rejectReasons.joinToString(",").ifEmpty { null },
         )
     }
@@ -947,43 +946,11 @@ internal object AutoSyncTimelineRetimer {
             max(baseBins, reference.lastActive - target.lastActive + baseBins)
     }
 
-    private fun coverageSegmentsPassed(
-        result: AutoSyncTimelineRetimeResult,
-        targetSize: Int,
-    ): Int {
-        if (targetSize < MIN_CUES || result.groups.isEmpty()) return 0
-        val matched = BooleanArray(targetSize)
-        val costs = Array(3) { mutableListOf<Double>() }
-        result.groups.forEach { group ->
-            val groupEnd = (group.targetStartIndex + group.targetCount).coerceAtMost(targetSize)
-            for (index in group.targetStartIndex until groupEnd) matched[index] = true
-            val midpoint = group.targetStartIndex + (group.targetCount - 1) / 2
-            val segment =
-                ((midpoint.toLong() * 3L) / targetSize.coerceAtLeast(1)).toInt().coerceIn(0, 2)
-            costs[segment] += group.cost
-        }
-
-        var passed = 0
-        for (segment in 0..2) {
-            val start = segment * targetSize / 3
-            val end = if (segment == 2) targetSize else (segment + 1) * targetSize / 3
-            val length = (end - start).coerceAtLeast(1)
-            var matchedCount = 0
-            for (index in start until end) if (matched[index]) matchedCount++
-            val coverage = matchedCount.toDouble() / length
-            val segmentCosts = costs[segment]
-            val averageCost =
-                if (segmentCosts.isEmpty()) Double.POSITIVE_INFINITY else segmentCosts.average()
-            val requiredGroups = min(COVERAGE_SEGMENT_MIN_GROUPS, length)
-            if (
-                coverage >= COVERAGE_SEGMENT_MIN_COVERAGE &&
-                averageCost <= COVERAGE_SEGMENT_MAX_AVERAGE_COST &&
-                segmentCosts.size >= requiredGroups
-            ) {
-                passed++
-            }
-        }
-        return passed
+    private fun coverageSegmentsPassed(result: AutoSyncTimelineRetimeResult, targetSize: Int): Int {
+        if (result.coverageSegmentsPassed >= 0) return result.coverageSegmentsPassed
+        val groups = result.groups
+        return structuralCoverageKotlin(targetSize, groups.size, { groups[it].targetStartIndex },
+            { groups[it].targetCount }, { groups[it].cost })
     }
 
     private fun structuralGroupRatio(

@@ -1,0 +1,443 @@
+{"fn":"structuralCoverageForParity","args":[-100,"ΣΊΣΥΦΟΣ"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,":"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"日本語のテキスト"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"﻿bomkey_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"hello worldünïcödé"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"straße"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"﻿bom"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"trailing."],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,":"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"HELLO"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"a.b.c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"HELLO"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"src/a/b.tsab"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"a..b"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,""],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"Hello World"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"abc"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"﻿boma.b.c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"tab\tseparated"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"a"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"tab\tseparated"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"emoji \ud83d\udc4d\ud83c\udffd mixHELLO"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"{name} has {count} items"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"line1\nline2"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"key_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"a\ud83d\ude00b\ud83d\ude00csrc/a/b.ts"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"a.b.c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"hello"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"tab\tseparated"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,""],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"a\ud83d\ude00b\ud83d\ude00c{name} has {count} items"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"a\ud83d\ude00b\ud83d\ude00cé"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"İstanbul"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"ΣΊΣΥΦΟΣ"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,":"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"﻿bom"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"HELLO"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"﻿bom"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"src/a/b.ts"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"trailing."],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"src/a/b.ts"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"trailing."],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"key_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"tab\tseparated"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"./x/**/*.json"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"Hello World"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"a..b"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"key_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"ns:key.patha.b.c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"{name} has {count} itemsa"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,""],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"a:b:c{name} has {count} items"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"é日本語のテキスト"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,".leading"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"./x/**/*.json"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"ΣΊΣΥΦΟΣtrailing."],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"straße"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"./x/**/*.json"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"tab\tseparated"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"./x/**/*.jsona:b:c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"﻿bom"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"src/a/b.ts"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"a:b:c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"\ud83d\ude00"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"ab"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"ΣΊΣΥΦΟΣ"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"trailing."],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"a..b"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"日本語のテキスト﻿bom"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"hello"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"a:b:c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"abc"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"a.b.c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"a..bab"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,":"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"straße"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"hello"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"key_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"日本語のテキスト"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"\ud83d\ude00İstanbul"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"abc"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"{name} has {count} items"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"hello world"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"ab"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"a\ud83d\ude00b\ud83d\ude00c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"tab\tseparated"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"abc"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"é"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"hello worldkey_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,".leading"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"helloΣΊΣΥΦΟΣ"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,".leadinga"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"ns:key.pathsrc/a/b.ts"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"  padded  "],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"  padded  "],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"ns:key.pathline1\nline2"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"hello world{name} has {count} items"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"日本語のテキスト"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,".leading"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"İstanbul"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"hello world"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"a\ud83d\ude00b\ud83d\ude00c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"ünïcödéa.b.c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"ns:key.path"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"trailing."],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"a./x/**/*.json"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"Hello World"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,""],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"straße"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"ünïcödé"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"hello"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"a.b.c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"tab\tseparatedHELLO"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"key_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"emoji \ud83d\udc4d\ud83c\udffd mixkey_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"straßeHello World"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"src/a/b.ts"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"a"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"ΣΊΣΥΦΟΣab"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"hello world"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"İstanbul"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,":日本語のテキスト"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"hello"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"abc"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"ab"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"日本語のテキスト"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"a.b.cns:key.path"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"HELLOHELLO"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"﻿bomhello world"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"İstanbul"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"HELLO"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"src/a/b.ts"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"﻿bom日本語のテキスト"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-2147483648,"HELLO"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,""],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"İstanbul"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"hello{name} has {count} items"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"Hello World"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"ΣΊΣΥΦΟΣ"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"Hello World日本語のテキスト"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"line1\nline2"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"line1\nline2"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"src/a/b.tssrc/a/b.ts"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"key_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"ünïcödé"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,":"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"é"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"\ud83d\ude00"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"  padded  emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"ünïcödé"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"Hello World"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"﻿bom"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"﻿bomstraße"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"ns:key.path"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"hello"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"Hello Worlda.b.c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"hello"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,""],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"日本語のテキスト"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"line1\nline2"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"a\ud83d\ude00b\ud83d\ude00c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"\ud83d\ude00abc"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"hello"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"ns:key.path"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"./x/**/*.json"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"İstanbul"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2147483647,"a.b.c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,".leading"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"a\ud83d\ude00b\ud83d\ude00c"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"\ud83d\ude00"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"{name} has {count} items"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"tab\tseparated:"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,"abckey_name-1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[2,".leading"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-1,"Hello World./x/**/*.json"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"{name} has {count} items"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[255,"abc:"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"src/a/b.ts"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"é"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,"  padded  "],"ok":0}
+{"fn":"structuralCoverageForParity","args":[1,""],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"trailing."],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,":"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"./x/**/*.json"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[100,"\ud83d\ude00ab"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-7,"ΣΊΣΥΦΟΣ"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[0,"ΣΊΣΥΦΟΣ"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"héllo wörld"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"\ud83d\udc4d\ud83c\udffd thumbs"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"日本語"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"é"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"İstanbul"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"straße"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"ılık ırmak"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"a b"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"a\ud83d\ude00b"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"﻿bom"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"a²b x½ y①"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"aⅠb Ⅻ"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"a\ud801\udc00b \ud835\udc00bc"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[-100,"कि ٣٤"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[4,"0,1,0;1,1,0;2,1,0;3,1,0"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[4,"0,1,134;1,1,134;2,1,134;3,1,134"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[4,"0,1,135;1,1,135;2,1,135;3,1,135"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[4,"0,1,136;1,1,136;2,1,136;3,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[4,"0,1,400;1,1,400;2,1,400;3,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[5,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[5,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[5,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[5,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[5,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[6,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[6,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[6,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[6,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[6,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[7,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[7,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[7,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[8,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[8,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[8,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[8,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[8,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[9,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[9,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[9,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[9,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[9,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[10,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[10,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[10,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[10,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[10,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[11,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[11,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[11,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[11,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[11,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[12,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[12,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[12,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[12,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[12,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[13,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[13,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[13,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[13,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[13,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[14,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[14,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[14,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[14,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[14,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[15,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[15,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[15,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[15,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[15,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[16,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0;15,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[16,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134;15,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[16,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135;15,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[16,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136;15,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[16,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400;15,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[17,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0;15,1,0;16,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[17,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134;15,1,134;16,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[17,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135;15,1,135;16,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[17,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136;15,1,136;16,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[17,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400;15,1,400;16,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[18,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0;15,1,0;16,1,0;17,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[18,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134;15,1,134;16,1,134;17,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[18,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135;15,1,135;16,1,135;17,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[18,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136;15,1,136;16,1,136;17,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[18,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400;15,1,400;16,1,400;17,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[19,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0;15,1,0;16,1,0;17,1,0;18,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[19,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134;15,1,134;16,1,134;17,1,134;18,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[19,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135;15,1,135;16,1,135;17,1,135;18,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[19,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136;15,1,136;16,1,136;17,1,136;18,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[19,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400;15,1,400;16,1,400;17,1,400;18,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[20,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0;15,1,0;16,1,0;17,1,0;18,1,0;19,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[20,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134;15,1,134;16,1,134;17,1,134;18,1,134;19,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[20,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135;15,1,135;16,1,135;17,1,135;18,1,135;19,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[20,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136;15,1,136;16,1,136;17,1,136;18,1,136;19,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[20,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400;15,1,400;16,1,400;17,1,400;18,1,400;19,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[21,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0;15,1,0;16,1,0;17,1,0;18,1,0;19,1,0;20,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[21,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134;15,1,134;16,1,134;17,1,134;18,1,134;19,1,134;20,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[21,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135;15,1,135;16,1,135;17,1,135;18,1,135;19,1,135;20,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[21,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136;15,1,136;16,1,136;17,1,136;18,1,136;19,1,136;20,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[21,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400;15,1,400;16,1,400;17,1,400;18,1,400;19,1,400;20,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[22,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0;15,1,0;16,1,0;17,1,0;18,1,0;19,1,0;20,1,0;21,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[22,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134;15,1,134;16,1,134;17,1,134;18,1,134;19,1,134;20,1,134;21,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[22,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135;15,1,135;16,1,135;17,1,135;18,1,135;19,1,135;20,1,135;21,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[22,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136;15,1,136;16,1,136;17,1,136;18,1,136;19,1,136;20,1,136;21,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[22,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400;15,1,400;16,1,400;17,1,400;18,1,400;19,1,400;20,1,400;21,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[23,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0;15,1,0;16,1,0;17,1,0;18,1,0;19,1,0;20,1,0;21,1,0;22,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[23,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134;15,1,134;16,1,134;17,1,134;18,1,134;19,1,134;20,1,134;21,1,134;22,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[23,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135;15,1,135;16,1,135;17,1,135;18,1,135;19,1,135;20,1,135;21,1,135;22,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[23,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136;15,1,136;16,1,136;17,1,136;18,1,136;19,1,136;20,1,136;21,1,136;22,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[23,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400;15,1,400;16,1,400;17,1,400;18,1,400;19,1,400;20,1,400;21,1,400;22,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[24,"0,1,0;1,1,0;2,1,0;3,1,0;4,1,0;5,1,0;6,1,0;7,1,0;8,1,0;9,1,0;10,1,0;11,1,0;12,1,0;13,1,0;14,1,0;15,1,0;16,1,0;17,1,0;18,1,0;19,1,0;20,1,0;21,1,0;22,1,0;23,1,0"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[24,"0,1,134;1,1,134;2,1,134;3,1,134;4,1,134;5,1,134;6,1,134;7,1,134;8,1,134;9,1,134;10,1,134;11,1,134;12,1,134;13,1,134;14,1,134;15,1,134;16,1,134;17,1,134;18,1,134;19,1,134;20,1,134;21,1,134;22,1,134;23,1,134"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[24,"0,1,135;1,1,135;2,1,135;3,1,135;4,1,135;5,1,135;6,1,135;7,1,135;8,1,135;9,1,135;10,1,135;11,1,135;12,1,135;13,1,135;14,1,135;15,1,135;16,1,135;17,1,135;18,1,135;19,1,135;20,1,135;21,1,135;22,1,135;23,1,135"],"ok":3}
+{"fn":"structuralCoverageForParity","args":[24,"0,1,136;1,1,136;2,1,136;3,1,136;4,1,136;5,1,136;6,1,136;7,1,136;8,1,136;9,1,136;10,1,136;11,1,136;12,1,136;13,1,136;14,1,136;15,1,136;16,1,136;17,1,136;18,1,136;19,1,136;20,1,136;21,1,136;22,1,136;23,1,136"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[24,"0,1,400;1,1,400;2,1,400;3,1,400;4,1,400;5,1,400;6,1,400;7,1,400;8,1,400;9,1,400;10,1,400;11,1,400;12,1,400;13,1,400;14,1,400;15,1,400;16,1,400;17,1,400;18,1,400;19,1,400;20,1,400;21,1,400;22,1,400;23,1,400"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[130,"0,3,186;3,1,7;4,3,3;9,3,173;13,1,12;15,1,150;18,1,92;21,1,92;24,2,153;28,2,16;30,1,163;31,3,221;36,1,220;37,1,111;40,1,187;41,1,183;42,1,134;45,2,224;47,3,135;51,1,170;53,1,14;56,2,118;58,2,59;60,2,25;64,3,220;69,3,220;73,2,40;77,3,129;81,2,128;85,1,219;87,2,212;89,3,211;93,3,152;96,1,156;98,3,153;102,1,205;103,1,3;105,3,147;109,2,90;112,2,46;116,1,92;117,3,188;120,2,212;122,2,216;124,1,81;126,2,217"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[6,"0,2,153;4,2,215"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[160,"0,1,151;1,2,212;4,2,78;8,1,53;9,3,65;13,3,225;17,1,75;19,1,14;20,2,138;23,3,66;27,2,84;31,1,207;34,2,116;37,2,192;41,2,50;43,3,11;48,3,160;53,2,198;56,1,229;58,1,18;59,1,137;60,2,196;64,1,181;66,3,82;70,1,138;72,2,204;76,1,171;78,3,35;82,3,15;86,2,192;90,1,103;92,1,103;93,3,4;97,1,98;98,2,207;101,1,66;102,3,144;105,3,24;109,3,71;113,2,122;117,2,167;121,2,134;125,1,188;126,1,161;129,2,187;131,1,84;132,1,134;135,1,142;136,3,109;140,1,109;141,3,99;145,2,201;149,1,200;150,2,49;153,1,155;156,1,62;157,1,109"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[42,"0,1,217;1,1,24;4,3,25;8,3,79;11,2,62;14,3,216;18,3,113;23,3,84;26,1,216;27,2,47;29,1,229;30,2,51;33,2,172;36,2,45;38,3,59;41,1,53"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[180,"0,2,79;3,2,103;5,2,133;9,3,38;13,1,207;15,3,80;20,3,10;25,2,44;27,2,67;31,3,24;34,1,163;36,3,192;41,3,114;46,2,193;50,3,172;54,1,19;55,2,87;59,1,91;61,1,6;62,2,21;64,2,95;67,2,222;70,3,93;73,3,47;78,1,106;79,3,108;83,2,65;85,2,142;89,2,172;91,1,158;94,2,68;97,2,195;100,2,80;104,3,68;109,1,124;110,3,47;115,2,32;118,3,179;123,3,20;128,3,23;131,1,184;134,1,57;137,2,109;140,3,88;143,2,143;147,2,43;149,2,111;152,2,143;155,1,194;157,2,149;161,2,171;163,2,191;166,3,226;169,1,110;172,1,141;175,2,10;177,3,96"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[151,"0,1,141;3,3,41;6,1,92;8,3,190;13,1,146;16,1,182;18,2,47;22,1,0;25,1,1;28,3,184;32,3,53;37,3,127;41,3,16;44,3,225;49,3,145;54,2,106;56,2,216;59,1,197;62,3,207;66,3,162;69,2,42;72,1,18;74,3,56;77,1,48;80,1,173;81,3,96;85,3,134;89,3,56;94,3,101;98,1,225;100,1,6;102,1,100;105,1,192;107,1,109;108,1,76;111,2,33;113,2,8;116,1,218;117,2,159;121,3,8;125,1,189;126,2,48;128,2,10;130,2,138;133,3,138;136,1,146;139,1,81;140,1,159;143,1,179;144,1,115;147,3,126"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[192,"0,1,150;3,2,27;6,1,23;9,1,100;12,2,79;14,1,12;15,2,156;18,3,30;21,1,99;22,1,124;24,2,11;28,3,119;32,2,7;36,2,16;38,2,149;41,1,82;44,1,44;47,3,216;50,2,29;53,2,78;57,2,39;60,1,108;62,1,118;65,2,216;67,1,5;69,1,109;71,3,229;74,2,202;77,3,171;80,2,77;83,3,169;88,1,32;91,2,60;93,1,33;96,3,155;99,3,135;104,2,95;107,1,187;109,2,18;111,1,77;114,1,106;115,2,143;117,2,30;121,3,119;124,1,160;127,1,103;128,1,48;129,1,32;132,3,204;137,2,112;139,2,96;143,2,193;147,2,112;149,1,76;151,1,186;154,2,171;156,2,87;159,1,26;160,2,20;162,1,156;165,1,227;167,3,22;170,1,193;173,1,132;176,1,10;179,3,35;182,1,72;183,3,197;186,2,120;188,3,204"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[79,"0,2,185;2,3,79;7,1,164;10,1,207;11,1,185;14,3,15;17,3,214;22,1,84;24,2,30;27,2,131;31,2,218;33,3,40;36,3,63;40,3,218;44,1,39;45,2,123;47,3,135;50,2,4;54,2,36;57,3,68;60,1,186;61,1,149;64,1,117;66,2,24;70,3,225;75,2,4;77,2,212"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[52,"0,2,225;3,3,214;6,2,4;10,1,225;11,2,31;14,1,119;15,2,5;19,1,110;21,3,8;26,1,31;27,2,86;30,1,41;31,2,164;33,3,19;37,3,3;42,2,84;46,3,186;51,1,122"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[119,"0,2,115;2,1,205;4,2,202;7,3,138;12,2,220;14,3,184;17,2,216;19,2,106;22,2,153;26,1,75;28,2,193;30,2,182;33,2,143;35,2,154;39,1,73;40,3,182;45,2,13;49,3,6;53,2,212;55,2,148;57,2,66;60,3,81;65,2,22;67,2,89;69,1,14;70,2,32;72,2,172;76,1,126;77,3,129;82,2,225;86,2,207;90,3,229;94,1,94;97,2,13;101,3,210;106,3,145;111,2,36;115,3,6"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[76,"0,2,170;2,1,181;5,1,26;6,1,111;7,1,15;10,1,167;11,3,158;14,2,145;17,3,214;22,1,189;23,3,201;26,2,150;29,3,45;32,2,195;35,2,202;37,2,87;41,2,227;43,3,10;46,1,222;47,3,49;52,1,33;53,1,70;55,1,162;57,1,65;59,1,109;62,2,215;66,2,114;69,3,135;74,1,4"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[184,"0,2,157;3,1,225;4,2,161;6,1,132;8,2,154;11,1,162;13,3,130;17,2,7;20,1,165;21,1,128;23,1,65;26,1,78;29,3,22;33,3,14;36,1,163;37,3,24;42,2,80;44,2,71;46,2,179;49,1,204;50,1,62;51,3,11;54,3,36;57,3,122;61,3,5;65,1,64;66,1,109;68,2,154;70,1,155;73,2,166;76,1,119;77,1,153;80,3,108;84,3,0;89,2,163;93,2,122;95,3,64;99,1,2;101,2,135;104,3,114;108,1,70;110,3,156;113,2,156;116,3,55;121,2,65;124,3,200;129,2,186;131,3,170;135,1,171;137,3,147;140,1,11;143,1,131;146,2,180;148,3,28;153,3,11;156,3,154;161,3,225;166,2,126;170,1,144;172,3,162;177,2,138;179,1,118;180,3,86"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[164,"0,1,20;3,2,158;5,3,158;9,2,16;13,3,152;17,2,115;19,1,217;20,2,17;22,1,120;25,2,122;29,3,67;32,1,189;34,3,220;39,3,199;44,2,78;48,3,170;52,3,220;57,2,76;61,2,147;63,3,68;66,2,24;68,2,117;72,3,161;77,3,194;81,1,22;82,1,213;85,1,131;88,2,169;91,1,70;94,1,116;95,2,202;98,3,111;103,3,6;108,1,220;109,2,42;111,1,60;112,3,91;117,1,136;120,2,5;123,2,93;125,3,118;128,2,26;132,3,103;136,1,123;139,3,35;143,3,208;147,2,2;149,3,130;152,2,78;154,3,104;158,2,31;161,2,60"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[178,"0,3,15;3,1,187;5,2,198;9,2,101;11,2,26;15,1,91;16,1,218;17,1,178;20,3,229;23,3,91;26,1,205;27,3,7;31,1,171;32,1,46;33,2,223;37,3,186;41,2,3;43,2,39;46,3,157;49,2,72;53,2,100;56,2,20;59,3,172;62,1,185;64,3,225;69,3,124;74,3,29;77,3,81;81,1,188;84,3,30;88,1,196;90,2,147;94,3,27;99,1,202;100,1,57;101,2,120;103,3,211;106,2,143;108,2,151;110,1,109;111,3,59;115,3,30;120,1,121;122,3,13;126,3,125;129,1,125;130,1,110;131,2,216;133,1,161;134,1,178;137,3,161;141,2,107;144,2,120;146,1,81;149,3,173;154,3,131;157,3,117;160,3,207;165,3,68;168,2,122;171,3,224;176,2,69"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[165,"0,1,17;2,3,5;7,3,29;10,3,42;14,2,30;16,1,60;19,3,184;23,2,39;25,1,228;28,2,87;30,2,104;33,3,60;36,1,191;37,3,225;42,3,141;45,1,10;46,2,152;49,2,137;52,1,152;55,1,147;56,1,88;59,1,43;62,3,126;67,1,0;69,3,164;74,3,224;78,1,225;81,2,222;85,3,2;90,3,184;94,1,226;95,1,156;97,1,137;99,2,48;102,2,95;105,1,160;108,3,81;113,2,33;116,1,212;118,1,74;119,3,206;124,1,12;125,1,167;126,1,152;128,1,179;131,2,218;134,1,156;135,3,48;139,3,172;144,2,223;148,1,18;149,1,119;150,3,38;154,2,188;158,3,118;163,1,49"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[188,"0,2,224;4,3,147;9,3,158;12,2,70;14,3,173;17,1,134;18,3,59;22,3,179;25,2,197;28,1,160;31,2,123;34,2,77;38,1,21;40,2,141;43,2,188;45,2,24;47,2,109;49,1,75;50,2,215;52,2,133;56,2,180;60,2,171;64,3,19;68,2,164;71,2,116;74,3,58;79,1,215;82,1,127;83,2,90;85,2,45;88,2,152;91,3,195;96,2,208;98,1,174;99,3,14;104,2,171;108,2,136;112,1,118;114,1,93;115,3,204;119,2,80;123,1,212;124,3,140;128,3,47;132,3,197;135,3,75;139,2,9;142,2,205;145,3,79;148,3,190;152,2,198;154,3,168;158,1,178;159,3,144;162,1,150;164,2,79;167,2,67;169,3,70;174,3,37;178,1,69;180,3,27;185,1,48;187,1,38"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[161,"0,2,126;3,3,95;7,1,55;8,2,0;11,2,122;14,3,127;17,1,130;20,3,109;24,3,117;28,3,101;31,1,40;33,3,158;37,2,126;40,1,214;41,1,211;43,2,166;45,3,79;50,1,34;52,3,172;55,3,220;60,1,65;63,1,86;66,3,159;71,3,110;74,3,190;78,3,180;82,3,86;87,1,22;88,1,194;89,3,204;94,2,136;97,2,6;100,2,205;103,3,106;106,2,2;110,3,96;113,3,16;118,2,185;121,1,14;122,3,212;126,3,227;131,3,89;136,2,48;140,3,74;145,1,52;148,3,159;151,1,106;153,3,10;158,3,214"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[6,"0,2,221;3,3,223"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[201,"0,2,52;3,2,224;6,1,120;9,3,16;13,2,153;16,2,24;19,2,24;21,3,226;26,2,23;29,3,192;33,2,212;35,1,101;37,1,106;38,1,50;39,1,15;42,2,47;45,1,137;47,1,117;50,3,122;53,2,38;57,3,93;62,2,33;64,2,71;66,3,40;70,1,86;73,3,191;78,1,5;81,1,172;82,1,80;84,1,92;87,1,141;88,2,24;92,2,163;96,3,216;101,1,50;103,3,12;106,1,219;109,1,127;110,3,212;114,2,49;118,3,88;123,1,124;125,2,186;127,1,95;128,3,60;131,3,215;135,3,109;138,1,21;140,1,221;141,1,95;142,1,11;144,1,4;146,3,183;151,3,84;154,3,215;158,2,74;160,1,224;163,1,143;166,2,106;168,2,24;171,2,43;174,1,213;176,2,200;178,2,2;180,3,222;183,1,93;184,3,145;188,3,20;192,1,4;194,3,144;198,1,121"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[24,"0,2,40;4,3,2;7,3,104;10,2,222;14,1,151;16,2,13;18,2,109;22,2,22"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[187,"0,3,217;5,1,157;6,2,103;10,2,214;12,2,33;16,3,42;21,2,108;24,3,175;27,1,114;28,3,49;31,2,18;35,3,23;38,1,49;40,1,111;42,2,11;46,1,100;49,3,183;54,3,125;58,2,40;60,3,13;63,1,115;64,2,225;68,1,167;69,2,136;73,2,62;77,3,44;82,2,215;84,1,36;86,2,145;89,2,82;93,1,81;94,1,36;97,1,219;98,3,214;103,3,72;106,3,143;109,2,133;113,2,68;115,1,224;117,3,39;121,1,210;123,1,104;124,3,46;127,1,182;128,2,135;130,2,48;134,1,144;135,1,205;138,3,132;141,1,10;142,2,79;146,3,120;149,2,188;153,3,222;157,1,115;160,3,190;165,1,178;168,2,138;171,2,13;173,2,40;177,1,179;178,3,83;182,2,211;184,3,1"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[205,"0,1,151;2,1,89;5,1,172;7,3,62;11,1,171;12,2,106;16,3,147;21,3,43;24,1,32;26,1,208;28,1,176;30,2,80;34,3,220;38,2,224;40,3,199;45,2,52;49,1,124;51,3,57;56,3,108;60,1,201;61,2,211;65,3,179;69,1,140;71,2,144;74,2,37;77,3,216;80,2,161;84,2,13;87,1,33;89,2,121;93,2,99;95,2,215;97,1,31;98,2,111;101,1,202;104,1,142;105,1,32;107,1,217;108,2,4;112,2,152;115,3,94;118,2,212;120,2,227;122,2,130;126,1,227;127,1,75;128,2,216;131,2,123;134,2,61;137,3,9;142,1,186;144,2,91;146,2,182;150,3,156;154,3,110;158,3,213;163,3,10;168,3,5;173,1,129;176,3,37;180,3,116;185,1,93;188,1,176;190,1,173;192,1,169;193,3,127;196,3,143;200,2,220;204,1,119"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[160,"0,2,191;2,3,144;5,1,39;8,2,16;12,2,36;15,3,66;18,2,65;21,1,1;24,3,124;27,1,126;30,1,203;33,2,95;37,3,209;42,3,166;45,1,228;48,1,51;49,1,35;52,1,14;54,1,32;57,2,223;59,3,192;63,3,110;66,3,191;71,2,195;74,1,122;76,2,0;78,3,200;81,1,0;83,1,3;86,2,60;88,3,131;93,3,216;98,2,110;101,3,35;105,2,132;107,1,187;109,3,217;112,3,127;115,3,195;120,1,110;122,2,87;125,2,151;127,2,98;130,3,204;134,2,6;138,3,160;142,1,212;143,1,120;144,1,29;145,3,13;148,1,55;151,1,100;154,3,222;159,1,204"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[196,"0,1,13;2,1,120;4,3,35;8,1,127;9,1,197;10,2,122;12,2,84;15,2,148;18,2,135;22,1,167;24,1,8;27,2,59;29,2,188;32,2,51;36,2,22;39,3,85;44,2,144;47,3,66;50,2,149;53,1,196;56,2,166;59,3,19;63,2,163;66,3,187;71,3,32;74,2,221;77,1,155;78,1,123;79,1,66;82,3,213;86,3,99;91,2,2;94,2,175;96,3,75;100,1,133;103,2,1;105,3,198;110,3,2;113,3,96;116,1,174;119,3,151;124,3,31;128,3,46;131,2,12;133,2,34;136,2,162;140,1,107;141,2,212;143,3,227;147,3,193;151,1,44;152,1,36;155,3,76;159,2,210;163,1,51;166,2,75;170,3,36;175,1,9;176,2,38;180,3,14;183,3,221;187,2,77;191,1,71;194,2,156"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[109,"0,3,126;4,2,160;6,2,152;9,3,157;14,1,34;17,3,228;22,1,62;23,2,219;26,2,204;30,1,4;33,1,109;35,3,44;40,1,135;41,2,142;44,2,229;48,2,58;52,2,138;56,3,119;59,1,85;61,1,22;64,1,34;66,3,187;69,2,83;73,3,154;77,3,161;81,3,18;86,3,191;90,1,187;92,3,92;97,1,115;100,1,2;102,1,34;104,3,162;107,2,25"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[158,"0,2,213;3,3,188;7,2,67;10,1,60;11,1,77;12,3,94;15,1,198;16,3,152;21,2,126;23,3,86;28,1,166;31,2,72;34,1,126;35,3,22;39,2,172;41,1,18;42,2,203;46,1,183;47,2,153;49,3,43;52,1,99;55,3,219;59,2,134;61,3,125;66,1,121;69,2,74;73,3,137;77,1,82;79,3,21;84,3,202;88,1,136;90,3,116;94,2,146;98,3,146;102,1,202;104,3,20;107,1,228;109,2,229;112,3,51;115,2,201;119,2,163;123,2,118;127,2,58;129,1,0;132,1,229;135,3,215;139,1,19;140,2,104;144,1,198;146,3,16;149,2,42;153,3,15"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[166,"0,3,83;4,2,191;6,1,227;8,1,229;10,3,65;14,1,181;17,3,59;22,1,150;24,3,42;29,2,188;33,1,213;34,1,47;35,3,156;38,2,67;42,2,143;45,1,58;48,3,209;53,1,24;56,3,151;61,1,152;63,2,149;65,3,12;68,2,145;70,2,115;72,3,128;77,3,98;80,3,138;85,3,118;90,3,23;95,2,49;98,2,169;100,2,206;103,3,210;107,2,126;110,3,117;114,3,92;118,3,10;121,3,64;124,3,175;127,1,179;130,1,49;132,2,17;136,1,35;138,1,46;140,2,51;142,1,190;143,2,20;147,1,153;148,1,166;150,3,185;153,2,105;155,2,66;157,1,87;159,2,177;161,3,88"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[151,"0,1,13;1,2,215;3,3,158;6,3,126;9,1,81;10,1,80;12,3,170;16,3,214;21,1,102;23,3,72;27,2,64;29,2,116;32,3,90;35,2,159;38,2,73;42,3,36;45,1,145;48,2,132;50,2,85;52,1,71;54,2,208;57,3,133;60,3,144;65,3,43;70,1,99;71,3,113;75,3,32;78,2,120;82,2,4;86,1,59;87,1,152;88,3,187;93,1,127;96,2,7;99,1,96;101,3,9;104,1,92;107,2,80;109,1,17;111,3,56;115,2,162;118,3,145;122,3,141;126,1,199;129,3,96;132,3,58;135,1,141;138,2,38;142,1,177;143,3,115;148,2,86;150,1,219"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[36,"0,2,181;4,1,98;6,3,122;11,2,213;13,2,188;15,2,145;18,1,124;20,2,198;22,3,25;27,3,112;31,3,106"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[127,"0,3,73;3,2,126;5,2,74;7,1,88;10,1,211;11,3,154;15,3,179;19,1,212;22,1,72;24,3,9;27,3,106;30,3,19;35,1,18;36,3,38;39,1,166;42,1,12;45,3,130;50,1,119;51,3,155;55,2,101;57,2,102;59,1,45;62,2,49;66,1,180;68,2,221;71,2,210;73,3,2;76,3,44;80,2,194;84,1,203;86,2,121;89,3,140;94,3,30;98,3,115;103,1,129;106,2,120;109,2,118;113,1,165;115,3,156;118,3,153;122,3,78;125,2,139"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[200,"0,3,81;5,2,180;9,3,117;13,2,144;17,3,73;21,3,84;25,2,186;27,3,214;31,1,106;32,3,36;36,3,220;40,2,173;42,2,225;46,2,168;50,2,24;53,1,159;54,2,110;58,3,55;62,3,218;66,2,98;68,2,13;71,3,202;76,1,128;78,1,83;80,2,193;82,1,62;85,3,228;90,1,79;93,2,208;97,1,155;100,3,15;104,2,8;108,2,145;110,3,218;113,2,88;115,2,28;118,2,101;122,2,134;125,2,79;129,3,85;134,3,19;139,3,97;142,3,2;147,2,168;150,2,205;152,2,157;156,2,223;160,1,164;161,1,39;163,1,24;166,3,205;169,1,229;172,1,161;175,3,169;178,2,220;182,1,2;185,2,209;188,3,23;192,1,145;194,2,145;196,3,164"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[27,"0,2,192;3,2,206;5,2,226;7,3,53;12,3,173;16,1,37;19,3,45;22,1,182;25,1,83"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[128,"0,1,161;1,1,48;3,2,201;6,3,182;9,2,156;13,2,38;16,3,141;19,2,21;21,3,161;24,1,9;26,1,122;29,3,210;32,3,49;36,1,55;38,2,112;40,2,155;43,2,100;47,2,103;51,2,121;54,3,7;58,2,61;62,1,92;63,2,169;67,2,142;71,1,154;73,2,24;76,1,106;77,3,179;81,3,167;84,3,68;88,3,170;91,3,195;96,3,66;99,3,0;104,2,4;108,3,111;113,2,2;116,1,227;118,2,149;121,1,74;124,1,162;126,2,173"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[163,"0,1,189;2,2,187;5,1,105;6,1,175;9,1,55;10,1,66;13,3,172;17,2,46;20,2,222;23,2,67;26,1,60;29,3,84;34,1,81;36,2,167;38,2,112;42,2,55;45,3,92;48,2,15;50,1,150;52,3,14;57,1,159;58,2,218;61,3,26;66,2,47;70,2,44;72,2,14;76,3,34;81,3,159;86,2,184;88,3,182;93,2,42;95,3,89;98,3,187;102,1,138;103,2,122;105,1,10;108,1,155;110,3,36;115,1,27;116,1,54;117,1,5;118,1,2;119,2,138;123,3,124;126,1,121;128,2,98;130,3,31;135,1,164;136,1,97;137,2,145;139,1,156;141,2,213;144,3,91;148,1,132;150,1,24;151,2,170;154,2,122;158,3,130;161,2,225"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[46,"0,1,134;3,1,223;5,3,198;10,3,138;15,3,6;19,2,129;21,1,140;24,3,157;28,1,23;30,1,26;32,1,217;33,2,82;37,1,72;39,2,32;41,3,220;44,2,169"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[47,"0,1,123;1,3,160;4,1,207;6,1,200;9,3,172;12,3,151;17,1,153;20,2,56;24,3,107;29,1,166;31,2,83;35,3,16;40,3,48;44,2,23;46,1,15"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[121,"0,2,120;3,1,85;6,2,228;9,3,66;12,1,52;14,1,40;15,2,117;17,3,155;20,3,102;23,3,130;27,3,41;30,1,23;31,2,124;35,3,188;40,2,86;43,3,45;47,3,218;52,2,101;54,2,128;58,1,78;61,2,165;64,3,213;67,3,199;70,1,124;72,1,163;75,1,77;76,2,30;78,3,221;82,3,97;87,1,144;89,2,84;91,1,75;92,2,141;95,2,170;97,1,121;99,1,24;102,2,88;104,2,150;106,3,188;111,3,10;115,2,186;117,2,228;119,2,39"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[125,"0,2,166;4,1,89;7,2,99;9,2,73;11,3,56;14,3,163;19,2,117;22,3,130;27,1,214;28,2,122;30,3,214;34,3,168;38,3,140;43,3,63;46,2,105;48,2,10;52,1,47;54,2,180;58,1,224;59,3,201;63,3,206;68,3,184;72,2,218;75,3,23;78,1,144;79,1,14;80,3,184;85,1,88;86,3,76;89,2,129;93,2,177;97,2,213;100,2,149;103,3,161;106,2,99;108,2,64;110,2,54;114,1,38;115,2,170;118,2,41;121,1,44;123,2,111"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[79,"0,3,161;5,2,95;8,3,22;13,2,219;15,2,11;19,3,74;24,1,138;26,3,42;31,3,107;34,2,117;38,3,217;43,3,109;47,3,150;51,2,51;55,3,31;59,2,174;62,1,83;63,3,43;68,3,5;72,3,166;77,1,87"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[21,"0,3,1;4,2,132;7,1,154;9,3,87;14,3,11;17,2,162"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[69,"0,1,147;3,3,9;6,2,215;10,3,127;13,3,89;18,1,127;21,1,195;24,1,90;26,2,80;28,1,107;31,1,54;33,1,100;35,1,57;37,1,28;39,1,171;42,2,124;44,1,179;47,2,87;51,2,193;53,1,60;56,1,98;58,1,165;59,3,178;64,1,52;65,2,41"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[25,"0,1,148;3,1,186;6,3,157;11,2,196;14,2,136;16,3,226;21,3,159;24,1,6"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[116,"0,3,80;3,2,101;5,1,43;7,3,138;11,1,203;13,3,181;16,1,106;17,1,82;18,2,73;22,1,7;25,3,142;28,2,10;31,3,29;35,2,150;38,3,181;42,1,194;45,1,228;47,1,206;48,1,100;51,3,21;54,2,204;56,2,220;60,1,129;63,1,4;65,2,155;69,3,87;73,2,44;76,3,227;79,2,179;83,1,60;85,2,160;87,2,19;91,1,96;94,2,12;96,3,30;101,3,103;104,1,112;105,2,120;109,2,98;113,1,203;114,1,214;115,1,186"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[132,"0,1,135;1,2,220;5,3,32;8,3,197;11,3,76;15,1,178;17,3,40;20,3,150;25,1,123;27,2,28;31,3,73;35,1,52;37,1,209;38,3,155;43,2,112;45,1,212;48,3,197;52,3,198;55,2,108;59,1,103;61,1,113;62,1,39;64,2,208;66,3,207;71,2,60;74,2,69;76,3,15;80,3,135;83,2,20;86,2,131;90,3,228;94,3,138;97,3,53;100,2,151;102,3,207;107,2,53;110,2,23;112,3,81;116,3,63;121,3,175;124,1,204;125,2,36;129,2,176"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[68,"0,2,15;4,1,94;6,1,158;7,3,196;12,3,108;16,3,147;19,3,74;22,3,108;25,2,176;29,2,170;31,1,107;34,1,105;35,3,7;40,1,47;41,2,223;43,1,5;46,3,51;49,1,205;51,1,150;53,2,205;56,3,157;61,1,123;63,3,123;66,2,3"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[26,"0,2,26;2,2,115;4,1,171;7,2,118;11,3,131;15,1,185;17,1,31;18,1,120;19,1,99;22,1,111;25,1,47"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[49,"0,1,51;3,1,22;5,3,206;8,1,99;10,2,187;12,1,47;15,3,107;20,2,136;24,2,15;26,3,59;31,1,70;32,3,78;36,2,159;39,3,102;43,1,105;46,3,190"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[202,"0,1,146;1,2,44;4,3,144;7,3,7;11,3,147;14,3,28;18,3,109;23,3,117;27,1,5;29,1,30;32,3,54;35,3,1;39,1,186;42,1,105;45,1,218;47,1,152;50,1,166;53,1,215;55,1,83;56,3,111;59,1,171;61,1,17;64,1,192;66,3,164;69,2,142;71,1,158;73,1,173;75,2,2;78,1,77;79,2,215;82,1,62;83,3,44;88,1,6;91,2,220;95,1,83;96,2,204;98,2,182;102,2,128;106,3,117;111,1,205;114,2,162;118,3,124;122,3,157;126,1,222;128,3,138;133,2,97;136,2,203;139,3,12;142,3,150;147,2,218;151,3,37;154,1,20;155,3,34;160,2,93;162,3,53;167,1,200;170,3,62;173,1,157;174,1,117;176,3,6;181,3,88;186,3,75;191,2,129;194,2,141;196,3,192;200,1,21"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[69,"0,3,180;5,3,155;9,3,109;12,3,133;16,1,27;19,3,4;23,1,208;24,2,71;27,2,151;31,1,195;33,1,95;36,2,17;38,3,164;41,1,101;42,2,166;46,3,103;49,3,229;53,3,217;58,1,106;60,1,65;61,3,142;65,2,179;67,2,167"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[175,"0,3,69;4,1,106;7,1,134;9,2,48;12,2,195;14,1,108;17,1,141;19,2,99;21,2,189;25,3,217;30,1,165;31,1,29;32,2,216;35,2,83;39,3,194;44,1,55;47,2,112;51,3,136;55,1,49;58,2,148;61,3,71;65,3,60;69,2,74;73,3,215;77,2,120;79,3,193;83,1,55;85,3,59;89,1,73;90,3,196;95,1,225;96,3,142;99,1,14;101,1,128;104,1,141;106,1,91;107,1,106;109,1,30;111,1,15;112,1,155;115,2,203;118,3,145;123,1,148;126,1,112;129,1,213;132,2,200;135,3,208;140,1,113;142,2,0;146,3,173;150,1,14;152,2,218;156,2,56;160,2,213;164,1,225;167,2,62;169,3,90;172,2,65"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"0,1,89;1,1,144;2,2,204;5,1,98"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[79,"0,3,1;3,2,153;5,3,38;10,2,95;14,3,148;17,2,81;20,3,143;24,2,65;27,3,80;31,2,199;35,3,124;38,3,52;43,1,131;46,3,181;51,2,202;54,1,207;56,1,121;59,2,150;63,3,76;68,3,150;71,3,89;74,1,166;77,2,188"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[99,"0,1,180;3,3,191;8,1,92;11,2,103;13,2,77;17,1,204;19,1,206;22,2,210;25,1,91;27,1,35;30,2,18;32,3,79;35,3,197;40,3,19;43,1,2;46,3,222;51,1,123;54,1,149;56,2,194;60,2,147;63,1,215;64,3,12;68,3,165;73,2,102;75,2,45;79,3,43;84,2,80;87,2,5;90,3,65;94,2,53;97,2,70"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[106,"0,3,34;3,1,219;5,3,57;10,3,21;15,3,104;20,3,151;25,3,67;28,2,209;31,1,177;34,2,111;37,1,31;40,1,104;42,2,220;46,1,117;47,2,78;50,3,112;55,3,98;60,2,99;64,2,25;66,2,28;68,2,90;72,2,98;76,1,181;79,1,46;82,1,186;85,3,4;89,1,59;90,3,143;93,2,200;97,3,118;101,2,36;105,1,117"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[89,"0,1,209;2,3,160;7,3,52;10,2,142;12,2,20;15,1,198;18,2,177;22,3,127;25,1,62;27,2,9;31,1,69;34,2,203;37,2,128;40,3,197;45,2,115;47,3,196;50,3,190;55,3,213;59,3,71;63,1,103;65,1,30;66,1,29;67,2,57;69,3,183;72,1,136;75,3,73;78,1,114;80,2,200;82,3,86;86,1,162;88,1,49"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[36,"0,3,167;4,1,85;7,1,138;8,3,7;12,2,77;15,3,227;18,1,219;19,3,60;24,2,173;28,1,124;30,3,133;33,1,212;34,1,21"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[85,"0,1,188;2,1,41;3,3,7;8,3,134;11,1,34;12,3,106;16,3,142;21,1,13;23,1,103;25,2,95;27,2,205;30,3,171;33,2,34;37,1,212;40,1,151;41,3,120;44,1,41;47,2,59;49,2,15;53,3,9;58,3,103;62,2,69;66,2,67;69,3,37;72,3,155;77,3,203;81,2,89"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[88,"0,2,53;3,3,146;7,1,156;9,2,25;11,2,108;13,2,81;16,1,53;18,1,4;20,3,133;24,3,41;28,2,150;32,2,17;35,1,69;36,3,23;41,2,115;43,3,65;46,2,61;48,1,21;51,3,75;54,1,66;55,1,119;57,1,28;59,1,7;61,3,116;64,1,106;65,3,116;69,1,208;70,1,12;73,1,115;75,1,135;78,1,228;79,1,145;81,1,106;83,3,126;86,2,163"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[208,"0,3,144;4,3,188;9,3,87;14,1,106;16,3,143;21,1,102;23,3,117;26,1,191;28,3,9;31,2,81;33,1,79;34,1,174;37,2,170;41,2,20;44,1,131;45,2,162;49,3,95;54,1,225;55,3,102;60,1,34;63,2,101;65,3,172;68,2,102;72,3,134;77,3,57;81,2,11;83,2,15;86,2,141;90,1,27;92,3,81;95,1,123;97,1,209;99,2,122;103,1,43;104,3,204;109,1,109;112,3,129;116,2,136;118,2,43;122,1,108;124,3,125;127,2,190;129,1,128;131,3,182;135,2,97;139,1,110;142,1,31;144,2,17;148,3,138;153,2,164;157,3,119;160,1,56;162,1,79;163,3,226;168,2,10;172,3,21;175,1,83;178,1,224;180,3,28;184,1,145;185,1,140;188,2,220;190,2,58;192,1,208;193,2,75;195,3,55;198,1,8;200,3,69;204,1,165;206,2,46"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[39,"0,3,163;5,3,85;8,3,20;12,2,193;16,3,104;20,2,148;22,1,202;24,1,137;27,1,70;29,2,55;33,3,11;36,1,6;38,1,150"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[138,"0,2,215;3,2,154;7,2,206;10,1,205;12,3,56;17,2,26;19,2,15;22,1,194;25,3,181;30,3,97;33,2,228;36,2,93;39,3,224;42,2,223;45,1,220;48,1,24;51,2,97;53,3,70;58,1,70;59,3,216;64,3,100;68,1,154;71,1,77;74,1,199;75,1,183;76,3,227;81,3,111;86,1,130;87,3,207;92,3,123;95,2,222;97,1,162;99,1,204;100,3,11;105,3,25;109,1,143;111,2,17;113,1,196;115,1,162;118,2,100;122,1,104;125,3,186;130,1,211;131,2,201;133,2,224;136,2,37"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[96,"0,3,64;3,1,106;6,1,26;8,3,0;12,2,104;15,3,137;20,1,69;22,1,161;24,1,45;25,2,202;27,1,124;29,1,173;31,1,88;33,3,137;38,2,220;40,3,51;44,1,55;47,3,214;50,3,142;54,3,3;57,2,139;59,2,154;62,1,144;65,1,162;66,2,64;70,3,122;75,1,35;78,2,120;81,1,78;83,1,52;84,3,60;88,1,88;91,2,223;93,2,150"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[199,"0,1,123;2,1,149;4,3,20;9,2,197;11,3,18;15,2,75;19,3,91;23,1,101;26,2,206;30,1,128;32,3,115;36,2,110;38,2,4;42,3,69;45,1,188;47,3,88;52,3,138;57,3,151;60,2,212;62,3,177;67,3,140;71,2,173;74,3,86;78,2,186;80,3,43;83,2,10;86,1,174;88,3,82;93,2,208;97,1,54;99,1,176;100,1,14;103,2,160;105,1,201;106,1,106;109,2,206;112,1,200;115,2,107;117,1,215;118,2,203;122,2,169;124,1,111;125,1,155;126,2,229;129,2,39;133,2,114;137,1,193;138,2,15;141,3,124;144,1,222;145,2,217;149,1,145;150,3,59;155,3,135;158,2,162;162,2,208;164,1,169;166,2,94;168,3,34;173,3,85;178,3,189;183,1,220;184,2,80;187,3,146;190,3,94;193,3,5;197,2,31"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[5,"0,1,52;3,1,122"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[79,"0,2,108;2,3,9;5,3,117;9,3,188;12,2,173;15,1,45;17,1,181;18,1,70;19,1,71;22,3,110;25,3,120;30,3,13;33,2,80;37,2,112;39,3,140;44,1,17;45,3,29;49,2,121;53,1,81;54,3,150;59,1,9;60,1,202;61,1,132;64,1,128;67,2,137;69,3,103;74,2,21;76,2,1"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[174,"0,1,228;3,3,162;6,3,160;9,1,103;10,2,168;13,3,115;17,2,131;20,1,214;23,2,208;26,1,128;28,3,7;33,1,148;34,2,207;38,1,190;39,2,108;43,2,183;47,1,43;50,3,93;55,1,38;56,1,34;59,2,120;61,2,74;64,2,102;66,1,105;68,2,136;72,2,146;75,3,224;78,2,225;81,3,201;85,3,4;89,1,76;92,1,82;93,1,180;94,2,227;97,3,36;102,1,82;105,1,159;107,2,65;109,3,35;113,3,202;117,3,149;121,2,189;123,3,85;126,2,110;130,1,88;133,3,140;138,2,144;141,3,198;144,3,148;147,2,114;149,3,54;154,3,149;158,3,63;161,2,67;165,2,139;167,3,66;172,1,216"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[152,"0,1,57;3,3,181;6,2,41;8,1,201;9,3,56;14,2,169;17,3,77;21,1,77;23,1,59;24,1,82;25,2,128;28,1,22;30,3,154;34,3,140;37,2,6;39,2,215;43,3,154;46,2,25;48,1,23;51,2,172;54,3,91;59,3,199;62,2,143;64,1,195;65,1,1;68,2,116;70,2,156;72,1,120;75,3,196;79,2,187;83,3,82;88,1,191;89,1,136;90,3,40;93,3,103;98,1,102;99,2,204;102,2,227;104,1,196;107,1,218;108,3,211;113,1,124;115,1,16;116,2,2;120,1,141;122,1,72;123,3,202;127,2,222;131,2,33;134,3,188;139,2,44;142,1,214;143,2,155;147,1,220;149,3,224"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[144,"0,2,86;3,1,123;6,1,15;8,2,219;12,3,91;15,1,57;16,1,188;17,1,157;18,2,146;20,2,212;22,2,227;24,3,159;29,1,145;31,2,210;34,2,93;36,2,213;39,1,155;40,3,185;43,2,101;47,1,154;50,2,172;52,2,25;56,3,7;61,1,228;63,3,145;68,3,109;71,3,208;76,2,73;78,3,156;81,3,71;84,1,223;87,2,209;89,2,218;91,2,178;95,3,18;100,2,224;102,1,162;105,2,88;109,1,222;111,3,156;115,3,195;120,2,189;122,2,49;126,3,61;130,3,136;133,3,197;136,2,90;140,1,191;142,1,206"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[44,"0,2,216;4,2,62;8,2,212;10,2,59;13,3,175;17,2,100;20,2,181;23,2,25;25,1,66;28,3,4;31,1,213;33,2,197;37,3,168;40,1,5;41,2,118"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[190,"0,2,216;3,2,37;7,2,183;10,3,190;14,1,226;15,3,208;18,1,76;19,2,207;23,2,162;25,1,175;27,3,136;30,2,172;34,1,139;37,1,105;39,3,201;44,2,120;46,3,52;49,2,79;52,3,32;55,3,227;59,2,38;61,1,57;62,1,181;63,2,134;65,1,192;68,2,113;70,3,222;73,3,73;77,1,34;78,2,172;81,3,74;85,2,155;87,2,178;90,3,28;95,1,146;97,3,108;101,3,16;105,1,39;106,1,170;109,2,226;111,3,175;114,2,136;116,3,141;119,2,1;123,2,229;127,2,200;131,3,33;136,3,182;141,3,170;144,2,49;148,2,22;152,2,168;155,3,95;158,2,70;162,2,43;164,3,141;167,1,192;170,1,138;173,2,54;177,2,152;181,1,21;183,1,32;186,3,199;189,1,171"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[134,"0,2,193;4,2,139;7,1,29;10,2,86;12,1,113;15,1,114;17,2,172;19,1,49;21,1,10;22,3,171;27,3,21;31,2,20;35,2,192;38,3,144;43,1,155;44,1,198;46,3,174;51,1,92;54,2,55;57,2,64;60,2,9;63,1,166;64,2,171;67,3,117;71,1,136;72,2,33;75,2,220;77,3,3;82,1,138;85,3,20;90,2,54;93,3,65;97,2,11;101,3,115;104,1,6;105,1,12;108,2,222;110,1,213;111,2,166;113,2,216;115,2,219;118,2,135;120,1,53;121,2,30;123,2,160;126,1,166;129,3,5;133,1,26"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[159,"0,1,71;1,2,129;4,3,24;9,1,126;11,2,101;15,1,188;17,1,191;20,2,52;24,1,229;25,2,211;28,3,192;32,3,71;37,3,186;42,3,43;47,3,127;52,2,61;55,3,4;60,2,13;62,3,178;65,2,25;68,2,66;70,1,97;73,3,152;76,1,30;77,3,20;81,1,170;84,3,164;89,2,204;93,3,78;98,1,8;100,3,115;105,1,101;108,3,115;111,1,152;113,2,172;117,3,144;122,2,174;124,2,94;127,3,7;131,1,95;132,3,159;136,2,31;139,1,130;141,3,45;144,2,175;146,1,17;147,1,28;150,3,137;153,2,107;155,1,80;157,2,118"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[13,"0,1,223;3,3,140;6,2,13;8,3,129"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[182,"0,2,78;4,3,59;7,1,85;8,1,80;9,3,124;12,1,54;13,3,34;17,2,19;19,1,122;22,3,150;26,3,164;31,2,102;35,2,104;37,1,182;40,1,201;42,3,216;47,2,192;49,2,202;52,2,31;54,2,161;58,2,132;62,2,90;65,2,16;67,1,133;70,3,102;74,3,87;77,2,122;80,1,72;83,2,8;87,1,51;88,3,19;93,2,166;95,3,110;99,3,74;104,2,82;106,1,153;108,1,128;111,1,7;112,1,107;113,3,57;117,3,81;122,3,76;126,1,109;129,1,197;132,3,121;135,3,98;140,2,21;143,2,173;146,2,151;148,2,88;150,3,13;153,1,45;156,1,191;157,3,62;160,3,34;165,3,75;169,3,94;172,1,77;173,3,90;177,1,54;180,2,103"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[99,"0,1,184;3,2,76;5,3,136;10,3,189;13,3,139;18,3,75;22,2,223;24,2,166;26,1,184;28,3,136;32,1,188;33,1,222;36,1,169;37,3,162;41,2,123;43,3,163;48,1,125;50,3,190;53,1,121;54,2,102;57,3,199;62,2,109;64,1,100;66,1,115;68,2,207;70,3,62;73,3,78;76,2,143;78,1,102;81,3,0;85,3,137;88,2,195;92,2,185;94,1,165;95,2,32;97,2,113"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[179,"0,2,58;4,3,23;8,2,56;12,2,6;14,1,100;15,1,208;16,3,12;20,1,107;21,2,143;25,1,111;26,1,218;27,1,118;28,3,172;31,1,81;33,2,57;35,1,142;38,1,204;39,2,171;43,2,39;47,3,100;51,2,109;55,3,70;58,3,223;63,1,72;64,1,126;67,3,186;70,1,21;71,3,197;75,3,182;78,1,161;80,2,40;82,3,134;87,3,129;92,3,85;96,3,32;100,3,80;103,1,134;105,2,152;108,2,146;111,1,16;113,3,175;116,2,143;118,3,92;123,3,1;126,1,34;129,2,14;133,1,203;135,1,2;136,3,187;140,3,52;145,1,152;147,2,16;150,2,78;153,2,32;157,1,82;159,1,68;161,2,28;164,3,33;167,1,200;170,1,136;173,2,199;175,1,127;177,2,195"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[27,"0,3,165;3,2,170;6,3,149;10,3,119;13,2,23;16,2,118;18,2,45;22,1,171;25,2,63"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[47,"0,3,53;4,2,100;7,1,196;10,2,102;13,1,23;15,3,66;19,2,16;22,1,191;24,2,202;26,3,224;30,3,107;35,2,194;37,2,16;40,3,220;44,3,220"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[167,"0,1,173;2,1,96;3,3,159;7,2,92;11,3,127;14,2,201;16,3,224;21,2,58;23,1,49;24,2,26;26,2,200;29,3,180;33,1,219;34,2,162;36,3,51;41,2,26;43,2,130;46,2,43;50,3,127;54,1,187;55,1,22;57,2,25;60,1,60;63,3,56;68,1,38;69,3,125;72,2,134;74,1,12;76,2,9;80,3,169;83,1,192;84,3,110;88,2,129;90,2,72;94,1,200;95,3,76;98,2,37;100,2,208;102,1,17;103,1,216;104,3,136;108,2,168;111,3,61;116,2,78;120,3,5;123,1,186;124,1,179;127,2,20;130,1,123;133,3,175;137,2,97;140,1,122;143,1,159;144,3,213;147,2,221;151,1,126;154,3,196;157,3,186;160,2,41;163,3,75;166,1,203"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[61,"0,1,210;2,3,112;6,3,27;9,1,195;11,1,29;14,1,226;15,3,208;18,3,140;22,3,81;25,2,84;29,2,9;32,1,199;35,2,154;38,2,216;40,3,116;43,3,195;47,1,30;48,2,218;51,1,91;52,3,45;55,1,122;58,1,198"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[21,"0,1,60;3,2,72;6,2,222;10,3,23;13,3,116;18,1,53"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[6,"0,1,222;3,2,137"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[101,"0,1,22;2,2,166;5,2,144;8,1,78;10,3,178;14,2,31;17,1,173;18,2,111;21,2,85;25,3,26;29,3,58;34,3,88;38,2,139;40,2,149;43,3,167;48,2,190;50,2,78;54,3,90;57,1,146;59,1,200;61,3,180;65,1,73;66,3,13;70,1,14;72,2,170;74,3,161;79,2,204;82,2,14;86,2,195;90,3,136;95,3,115;100,1,154"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[174,"0,3,93;5,3,177;10,2,64;12,2,150;16,2,215;20,2,226;24,1,165;27,3,108;30,1,107;32,1,128;35,2,15;37,1,1;39,3,18;44,3,99;48,1,64;49,3,53;54,3,214;59,3,114;62,1,6;65,2,172;67,1,95;70,2,228;73,2,69;77,2,192;81,1,92;82,1,84;83,1,43;84,3,60;88,1,134;90,1,222;93,2,45;95,2,131;97,3,192;100,2,48;104,3,105;107,3,220;110,3,195;114,3,117;118,1,86;119,1,97;121,1,130;123,3,17;127,2,129;131,1,107;133,3,92;138,1,217;141,2,44;144,2,53;146,1,156;149,3,92;152,3,157;156,3,139;160,2,214;163,2,62;166,1,136;168,1,191;169,2,176;172,2,127"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[164,"0,2,76;2,2,90;6,3,37;10,2,179;12,1,182;14,3,2;18,1,211;19,1,147;22,1,195;24,1,145;27,2,30;29,1,15;30,2,69;34,2,107;36,2,44;39,1,184;40,1,15;42,3,107;45,2,76;49,2,101;52,2,143;55,3,200;59,3,213;64,1,73;67,2,136;70,1,133;72,1,40;73,1,215;75,2,138;78,3,127;83,2,207;87,2,25;91,3,174;94,3,16;99,2,49;103,3,112;108,3,125;113,1,80;114,2,28;118,3,120;121,3,17;125,3,95;129,3,226;133,2,68;137,1,41;138,1,154;141,3,146;144,3,0;147,3,84;151,2,218;155,1,169;156,1,222;159,2,136;163,1,198"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[84,"0,1,56;3,1,38;4,1,104;7,1,204;8,1,16;10,1,11;13,1,7;15,2,128;18,1,48;19,3,17;24,2,177;27,2,173;31,1,57;33,2,145;36,1,137;38,3,179;43,1,134;46,2,141;49,3,181;54,2,9;58,1,149;60,1,148;61,2,180;63,2,221;67,2,187;70,3,65;75,1,40;77,1,123;79,1,9;80,1,117;83,1,162"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[91,"0,2,226;2,1,219;3,2,228;6,2,142;10,3,184;13,3,115;18,1,198;20,3,25;25,3,138;30,2,63;33,2,59;36,1,100;38,3,35;41,1,189;43,2,229;47,1,16;49,1,132;51,2,138;54,3,113;59,1,55;61,1,219;64,1,3;66,2,209;69,2,29;72,3,20;75,1,71;76,1,153;78,2,74;82,3,37;86,1,35;89,2,123"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[139,"0,3,199;5,1,226;7,3,36;12,2,102;14,2,118;16,3,41;21,1,131;24,2,144;26,2,195;30,1,173;32,1,136;34,1,78;35,2,229;37,2,188;40,2,206;42,3,119;45,3,78;50,3,64;54,3,21;57,3,217;60,3,166;64,2,76;68,3,135;71,1,101;72,2,170;76,2,7;80,3,136;83,2,43;86,2,70;88,1,50;89,3,155;92,3,163;95,3,13;99,2,21;103,3,186;108,2,37;111,2,88;113,2,214;116,3,52;120,3,208;123,2,134;126,3,43;131,1,144;132,2,111;136,1,82;138,1,138"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[109,"0,1,32;3,2,191;5,2,170;9,1,111;11,3,35;15,3,117;19,1,142;20,2,123;23,3,207;26,2,132;30,2,144;32,2,189;36,3,17;40,3,173;43,2,98;46,1,117;49,2,111;53,3,128;58,2,145;61,1,132;64,1,23;65,3,184;70,2,113;72,2,25;75,1,70;78,1,2;79,3,192;83,1,163;84,3,126;87,2,24;89,1,113;91,2,146;94,3,137;98,3,158;101,2,223;104,2,190;106,3,60"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[106,"0,1,170;2,3,90;5,3,58;10,1,89;11,2,141;15,2,153;17,1,94;19,1,33;21,3,169;26,1,165;29,2,194;32,3,43;37,1,185;38,3,145;42,3,158;46,2,136;50,2,95;53,3,0;56,1,8;58,1,12;60,2,148;63,3,113;67,2,136;70,1,80;73,3,109;78,1,84;80,3,96;83,3,161;86,1,189;89,2,177;91,1,206;94,2,95;98,3,212;101,1,181;102,2,100;104,2,168"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[93,"0,3,154;3,2,145;6,2,216;8,3,153;13,1,189;14,1,104;15,2,14;19,1,101;20,2,144;22,2,61;24,2,21;26,3,200;30,1,109;31,1,229;32,2,39;35,2,134;37,1,96;39,2,90;42,2,143;44,3,173;47,2,184;51,3,58;55,2,63;59,3,227;64,3,54;67,3,154;70,3,65;73,3,127;78,2,202;82,3,65;85,1,36;88,1,169;89,2,140"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[199,"0,3,71;3,1,98;5,2,35;8,3,218;13,1,108;16,2,57;20,2,86;24,2,227;28,2,191;30,3,114;35,2,14;38,3,66;43,3,69;47,3,59;51,2,88;53,1,6;54,1,78;57,2,53;60,1,105;61,2,159;64,2,170;67,2,120;71,2,77;73,1,150;76,2,91;78,1,16;80,2,64;84,3,167;87,3,190;92,3,165;97,2,50;100,3,135;104,3,217;109,2,154;113,1,212;116,3,33;121,2,170;124,3,27;128,3,89;131,2,133;135,1,182;137,2,188;140,2,132;144,2,101;146,3,228;150,1,213;153,2,215;157,3,90;162,2,159;164,1,7;165,2,90;168,1,81;171,1,165;172,1,149;174,1,189;175,1,223;176,3,156;180,1,7;182,1,14;184,2,209;186,1,34;188,2,21;190,3,133;194,3,9;197,2,48"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[28,"0,3,130;5,1,165;8,2,80;12,1,82;15,1,66;17,2,185;21,3,115;24,2,167;26,2,89"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[21,"0,2,58;3,3,81;8,1,191;11,3,93;15,3,44;20,1,158"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[93,"0,2,56;3,2,167;5,3,21;9,3,96;14,1,114;15,3,111;20,2,83;22,1,149;24,1,130;26,3,190;30,3,129;34,3,29;39,1,196;42,2,130;46,2,228;49,1,18;52,2,110;55,3,34;60,1,35;62,1,74;63,3,12;66,3,207;71,1,85;73,2,158;76,1,0;79,2,148;82,3,5;86,3,60;90,1,216;92,1,177"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[53,"0,3,122;4,3,118;8,2,21;12,3,162;16,1,181;19,3,33;24,3,117;29,1,68;32,3,181;37,3,220;41,2,137;44,1,190;45,2,38;47,3,18;51,1,44"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[53,"0,1,128;2,3,61;7,1,106;8,2,53;12,3,166;16,3,31;19,2,24;21,3,220;25,2,225;28,3,98;32,1,24;35,3,122;39,2,225;41,2,129;45,3,53;50,2,71"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[63,"0,1,97;3,3,155;6,2,137;10,2,66;12,1,7;15,2,29;17,1,44;18,2,35;20,3,125;23,3,167;28,1,154;29,2,25;33,1,68;34,2,12;38,2,129;42,1,81;45,1,161;48,2,43;51,1,211;52,3,222;55,3,142;60,1,74;62,1,154"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[200,"0,2,190;4,2,31;7,3,136;10,2,44;12,3,5;15,3,110;20,2,43;24,1,75;25,2,99;29,2,54;31,1,156;34,1,68;37,2,152;39,2,22;43,2,88;47,3,178;52,3,143;55,2,36;59,1,27;61,3,212;66,2,60;69,3,131;73,1,181;76,1,36;79,2,226;81,1,150;84,1,204;86,1,134;88,1,101;90,1,181;91,2,177;95,2,211;99,1,158;102,2,97;106,1,194;108,1,26;109,2,58;112,2,143;114,1,128;117,3,186;120,3,12;125,2,164;128,1,213;129,1,158;132,1,166;134,3,213;139,1,189;140,2,138;143,3,197;146,3,109;150,1,131;153,3,100;157,3,131;160,1,52;161,1,88;163,2,96;167,2,87;170,3,139;175,3,147;179,2,191;183,1,87;185,3,22;188,1,104;189,1,155;191,2,13;194,1,54;195,3,48;199,1,31"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[155,"0,1,222;3,3,183;8,2,169;10,3,194;15,2,65;18,2,221;21,2,162;23,1,126;25,2,92;27,2,143;30,3,56;34,3,202;37,1,132;39,1,32;41,2,49;45,2,189;49,2,182;52,2,152;55,2,203;58,2,49;61,3,9;64,3,193;68,2,103;71,1,51;73,1,66;75,2,229;77,2,57;80,1,222;83,3,86;87,3,113;92,3,158;96,1,115;97,2,110;100,1,8;102,2,51;105,1,113;107,3,189;112,1,196;115,3,84;118,1,210;120,1,91;123,2,130;126,1,8;129,2,32;132,3,115;135,1,181;138,1,193;141,1,35;144,1,148;147,2,64;149,1,50;151,3,28"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[89,"0,1,151;1,1,105;3,2,156;6,1,81;9,2,133;11,1,16;13,3,55;16,1,212;19,2,174;22,2,211;26,1,86;28,3,153;31,1,177;33,2,184;37,3,117;41,2,154;44,3,44;48,1,71;50,1,190;53,2,102;57,3,210;62,2,19;66,1,187;69,1,183;70,1,45;72,1,125;74,1,226;75,1,170;78,2,165;80,1,152;83,2,205;85,3,155"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[50,"0,1,98;2,2,197;5,2,91;7,1,26;10,3,64;13,1,105;15,3,39;18,3,84;23,3,34;26,3,207;31,2,119;34,1,51;37,3,118;40,2,67;42,1,128;45,1,190;47,1,178"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[25,"0,3,164;3,2,13;6,2,163;9,2,113;11,3,136;15,3,12;19,2,216;22,2,201"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[148,"0,3,220;5,1,115;8,1,24;10,3,192;15,3,212;18,1,118;21,3,192;24,3,82;29,1,117;32,2,212;36,2,192;39,2,58;42,3,89;45,3,83;48,2,208;51,3,44;55,1,206;58,2,30;62,2,223;65,3,59;70,1,176;71,2,59;73,2,47;77,2,81;79,3,16;83,3,104;87,1,40;88,1,15;89,3,208;94,2,229;96,1,166;97,1,108;99,3,175;103,2,112;107,3,188;111,3,168;114,2,168;117,1,166;118,3,218;123,1,179;125,1,179;126,2,99;129,3,164;133,3,227;138,3,155;143,1,115;144,2,21;146,2,50"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[161,"0,3,0;3,2,119;7,3,226;10,1,163;13,2,89;17,3,3;21,2,171;25,2,10;28,2,102;31,2,157;33,2,128;37,2,123;40,3,71;43,3,46;48,2,93;52,2,31;56,2,79;58,1,162;60,3,129;65,2,13;67,2,27;69,1,140;70,3,170;75,1,185;78,2,122;81,1,189;83,2,183;85,2,20;88,1,110;91,2,158;95,3,65;98,1,122;99,2,91;103,3,162;107,1,66;109,2,183;111,3,186;116,1,56;117,3,197;120,3,21;123,1,97;124,3,140;128,2,86;130,2,165;133,3,135;136,3,134;141,3,131;146,3,101;151,1,80;152,3,56;157,1,103;158,2,121;160,1,28"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[8,"0,1,97;1,2,20;3,2,150;5,3,63"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[35,"0,2,103;3,3,40;7,1,109;9,1,76;11,1,28;12,1,185;14,2,27;18,2,59;21,3,181;26,3,89;31,2,90"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[64,"0,3,49;5,1,37;7,2,124;10,1,193;11,3,44;14,2,82;16,3,25;20,3,43;23,1,89;26,2,20;29,3,215;33,3,79;38,1,116;40,3,161;43,1,222;45,3,222;50,2,183;53,1,132;56,3,189;59,3,54"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[152,"0,1,104;3,2,207;6,3,195;10,2,195;14,3,93;17,3,51;21,1,96;22,3,67;25,2,82;29,1,119;32,2,62;35,1,157;38,1,94;41,1,28;44,1,83;46,1,171;47,3,203;52,2,225;55,3,41;58,3,220;62,2,182;64,2,14;67,1,129;70,2,193;74,3,222;77,1,144;80,2,73;83,2,60;86,1,8;87,1,131;89,2,75;92,1,148;93,2,184;95,1,18;96,2,102;98,3,147;101,1,120;103,1,53;105,3,15;109,3,63;112,1,210;115,1,164;117,2,108;119,3,145;124,2,115;126,2,228;130,2,33;133,1,52;134,3,91;137,3,65;141,3,193;145,1,170;146,1,83;149,2,145;151,1,22"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[153,"0,2,167;3,2,17;7,1,30;9,1,157;12,1,73;14,2,43;18,1,182;19,2,174;21,1,144;22,1,117;23,2,30;25,1,182;27,2,181;30,1,170;32,2,165;35,1,22;37,1,20;40,3,213;43,2,59;47,1,59;49,2,8;52,2,101;55,3,8;59,1,28;61,1,18;62,3,160;65,2,228;68,3,218;72,1,146;73,1,185;75,2,21;78,1,106;81,3,55;84,3,106;87,3,15;92,2,159;96,1,118;98,3,167;101,3,215;104,1,37;107,2,167;109,3,149;112,3,46;116,2,30;119,3,153;123,2,185;127,2,151;131,2,1;133,3,107;137,1,29;139,2,134;141,2,132;145,3,203;149,3,163"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[51,"0,3,87;3,1,14;6,2,30;8,3,115;13,3,166;18,1,42;21,2,16;23,3,126;27,1,21;30,2,211;33,2,218;36,1,68;39,3,68;42,2,156;45,2,196;48,2,133;50,1,199"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[57,"0,1,97;1,3,191;6,3,223;11,3,48;16,1,126;18,3,97;21,1,204;23,1,89;26,1,160;29,3,117;34,3,11;37,1,195;38,3,73;41,1,96;42,2,201;44,3,150;47,1,163;49,3,165;53,3,2;56,1,155"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[195,"0,1,106;1,1,37;3,3,161;7,3,24;12,1,107;13,2,118;16,2,9;20,2,183;22,3,75;27,2,192;31,2,147;35,1,49;38,2,190;40,1,167;41,3,191;45,3,164;50,3,116;54,3,10;57,1,166;59,3,35;64,2,124;68,2,75;71,1,182;72,1,18;75,2,103;77,2,152;81,3,224;85,1,122;86,2,142;89,3,12;93,1,105;96,1,129;97,2,98;100,1,209;103,2,155;106,3,101;110,3,163;113,3,57;116,1,137;117,2,209;121,3,35;126,3,222;130,1,68;133,1,226;134,2,159;136,3,90;141,3,149;144,1,15;146,2,116;148,2,224;152,1,213;154,3,35;159,1,197;162,3,187;165,3,150;170,3,54;174,1,120;175,1,144;176,2,198;178,2,76;181,2,120;183,3,218;186,3,152;190,1,117;192,1,23"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[11,"0,1,94;2,2,61;5,2,103;9,1,69;10,1,67"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[165,"0,2,57;3,1,189;6,3,153;9,2,5;13,1,153;14,2,97;17,2,156;21,3,43;26,1,200;27,3,173;31,2,55;34,3,1;39,3,124;42,2,162;46,2,159;49,2,99;51,1,178;54,3,166;59,1,184;60,2,34;64,2,178;68,2,43;72,1,66;74,1,186;77,1,15;80,3,52;84,1,130;86,1,209;89,2,138;92,2,167;94,3,20;98,1,198;101,1,195;103,3,96;106,2,208;110,3,118;114,1,38;116,2,111;119,2,134;123,3,4;127,1,114;129,2,62;133,2,1;135,1,183;137,3,67;140,1,143;141,1,155;142,3,149;146,2,64;149,3,173;152,1,22;155,3,134;160,2,223;163,1,106"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[98,"0,3,84;3,2,44;6,1,220;9,3,78;13,2,195;15,3,228;18,3,58;23,3,161;27,1,162;28,3,149;32,3,48;36,2,158;38,2,164;41,2,122;43,1,38;45,2,42;47,2,31;50,1,182;51,2,223;54,2,112;57,1,117;58,2,39;60,3,228;63,3,93;66,3,66;71,2,180;74,1,151;76,1,28;78,3,142;82,1,199;85,2,177;87,3,40;90,1,165;93,2,115;95,3,178"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[78,"0,2,115;3,3,42;6,2,191;10,1,89;13,3,127;18,2,29;21,1,145;22,3,26;27,2,15;30,3,35;33,1,80;36,2,41;40,3,213;44,2,39;47,3,30;51,1,222;53,2,210;55,2,113;57,1,152;59,3,81;62,2,207;66,2,181;68,1,86;70,3,182;73,3,204;77,1,188"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[18,"0,2,22;2,1,55;3,3,196;8,1,119;10,3,131;14,3,61"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[70,"0,2,136;2,2,17;6,1,198;8,2,146;11,3,92;16,3,5;20,3,101;24,3,42;27,1,195;28,3,144;32,1,44;35,2,147;38,1,116;39,1,27;41,1,58;42,2,155;44,1,134;46,1,95;47,3,80;51,3,65;54,2,65;56,1,115;58,3,79;63,1,188;65,2,149;67,3,167"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[61,"0,3,39;3,2,10;5,3,178;10,2,66;12,1,50;15,2,191;17,1,172;19,3,75;23,3,175;28,3,176;33,3,143;37,2,93;39,2,150;41,3,156;46,1,184;48,1,122;49,3,6;53,3,111;56,3,33"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[163,"0,3,64;3,1,1;6,2,152;9,3,186;14,1,41;17,2,15;21,3,121;26,3,53;30,1,169;32,1,32;33,3,59;36,3,214;41,2,146;44,1,53;47,2,192;50,3,196;53,3,32;56,3,98;59,3,6;62,3,224;65,1,88;67,1,178;69,2,115;71,1,161;73,1,97;74,1,14;76,1,21;79,1,83;82,1,39;85,3,182;90,3,219;94,2,9;98,1,76;99,3,104;103,1,172;105,3,108;108,1,182;111,2,138;115,2,20;117,2,26;120,3,143;125,2,47;129,3,202;133,2,184;137,1,34;139,2,23;142,2,114;146,3,203;149,3,48;153,3,1;158,3,174;161,2,49"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[136,"0,3,124;5,3,136;9,2,227;11,1,103;12,3,226;16,3,141;21,3,170;26,2,229;29,3,200;33,2,10;36,3,214;41,3,88;44,3,135;47,1,73;48,3,204;53,2,35;57,2,182;60,2,76;62,3,72;66,1,210;69,1,214;72,3,102;76,2,221;79,2,20;81,3,155;85,3,161;88,2,106;92,2,50;94,3,74;98,3,219;101,2,134;105,2,4;108,1,223;110,2,21;112,2,16;116,2,173;119,3,54;123,2,181;126,1,168;129,3,188;132,3,164;135,1,186"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[76,"0,2,151;2,2,168;6,1,85;8,1,34;10,1,130;13,1,165;15,1,183;16,2,65;20,2,35;22,2,86;24,3,60;27,1,79;30,2,139;34,3,154;37,2,146;40,1,111;42,3,153;45,1,163;48,1,6;50,2,56;53,2,149;57,2,59;61,2,25;63,3,95;66,2,76;68,1,206;70,1,56;73,3,114"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[189,"0,3,126;4,1,72;6,1,83;7,2,4;9,1,87;12,3,86;15,1,57;16,2,87;19,3,30;24,1,0;27,2,35;29,2,112;32,3,5;37,1,31;40,1,210;41,1,172;42,2,105;44,2,109;47,3,64;50,3,20;53,3,4;57,2,191;61,3,163;66,2,213;69,2,161;71,2,48;74,2,218;77,2,191;80,2,34;84,3,163;87,1,217;90,3,95;93,2,203;95,1,54;96,2,19;99,3,1;104,2,69;106,3,98;109,3,105;112,3,178;117,1,228;118,3,39;123,2,160;125,3,7;128,2,56;132,2,16;136,1,156;137,3,108;141,1,106;143,3,212;148,3,131;151,2,12;153,1,159;156,2,119;158,2,81;160,3,74;163,2,106;166,2,184;168,2,63;171,2,126;175,2,143;179,1,13;181,1,226;182,2,69;185,3,107;188,1,97"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[31,"0,2,31;2,2,105;5,2,176;7,3,179;12,2,32;14,1,205;16,1,68;19,2,77;23,3,36;26,2,77;30,1,196"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[98,"0,1,131;1,1,72;4,2,158;6,1,94;9,3,54;13,2,61;15,1,188;16,3,184;20,2,68;23,3,99;26,1,212;27,3,226;31,3,146;34,2,168;36,1,47;38,1,69;41,3,217;46,2,135;49,1,68;52,3,194;55,1,156;56,1,223;58,2,202;60,1,102;62,1,199;63,1,122;65,3,45;70,3,207;74,2,174;77,3,194;82,3,34;87,1,47;88,3,49;91,1,181;93,2,225;96,1,69"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[106,"0,3,176;3,1,149;4,2,179;8,3,49;11,3,7;15,1,68;18,3,151;21,2,72;24,2,94;27,1,212;30,2,105;33,1,210;36,3,26;39,1,187;40,1,117;41,3,22;45,3,192;48,1,92;49,2,135;52,3,85;55,2,26;59,3,75;64,2,103;66,2,104;68,3,165;73,3,57;78,2,166;80,1,75;81,3,39;84,2,177;86,2,200;90,3,168;95,2,71;97,1,94;99,1,70;101,1,116;104,1,160"],"ok":1}
+{"fn":"structuralCoverageForParity","args":[136,"0,2,148;4,1,181;7,3,35;12,3,155;17,1,134;19,3,226;22,2,215;25,1,72;27,3,5;32,3,153;36,2,17;40,3,92;43,3,110;48,2,73;50,2,99;54,2,29;58,2,164;62,1,79;64,1,90;66,1,77;69,1,52;71,1,147;73,3,80;76,2,187;79,1,163;81,2,118;85,3,101;90,3,41;95,3,61;100,2,183;102,3,164;105,1,130;106,2,53;110,2,154;114,2,56;118,1,191;120,3,101;125,2,132;129,3,39;132,2,150;135,1,49"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[40,"0,2,22;3,1,32;5,1,65;6,1,177;7,1,215;8,2,99;10,3,82;13,1,32;14,1,90;15,1,132;17,2,105;19,2,154;23,3,170;27,1,91;29,2,58;31,3,205;34,2,38;38,2,93"],"ok":2}
+{"fn":"structuralCoverageForParity","args":[14,"0,1,220;1,3,171;5,1,162;8,3,72;13,1,60"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[8,"0,3,20;1,2,20"],"ok":0}
+{"fn":"structuralCoverageForParity","args":[7,"0,2,134;2,3,136;5,2,135"],"ok":0}

@@ -6,6 +6,16 @@ version = 4
 name = "autosync-match-summary"
 version = "0.1.0"
 dependencies = [
+ "autosync-structural-coverage",
+ "jni",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "autosync-structural-coverage"
+version = "0.1.0"
+dependencies = [
  "jni",
  "serde",
  "serde_json",

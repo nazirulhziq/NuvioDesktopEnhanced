@@ -1,7 +1,7 @@
 package com.nuvio.app.features.autosync
 
-internal actual fun summarizeCueMatchesForPlatform(
+internal actual fun summarizeCueMatchesWithCoverageForPlatform(
     referenceStarts: DoubleArray,
     targetStarts: DoubleArray,
     groups: List<AutoSyncCueGroup>,
-): CueMatchSummary? = null
+): CueMatchSummaryResult? = null
