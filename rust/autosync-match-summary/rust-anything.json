@@ -1,0 +1,48 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/matchsummary",
+  "unit": "CueMatchSummary.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-match-summary",
+  "exports": [
+    {
+      "name": "cueMatchSummaryForParity",
+      "file": "CueMatchSummary.kt",
+      "line": 64,
+      "params": [
+        {
+          "name": "reference",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "target",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "rawGroups",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "number[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<Double>",
+      "prototype": "com.nuvio.app.features.autosync.CueMatchSummaryKt.cueMatchSummaryForParity(String reference, String target, String rawGroups)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

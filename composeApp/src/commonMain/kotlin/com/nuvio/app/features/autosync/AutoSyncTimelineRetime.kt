@@ -34,13 +34,6 @@ internal object AutoSyncTimelineRetimer {
     // it, so its offset search covers the whole reference instead of only ACTIVITY_MAX_OFFSET_MS.
     private const val PARTIAL_TARGET_SPAN_RATIO = 0.75
 
-    // Each matched group is anchored to its reference start unless its shift differs from the
-    // median of its neighbours by more than LOCAL_SHIFT_MAX_DEVIATION_MS. Genuine per-line
-    // corrections survive; a mis-paired group takes the local median instead of snapping a line
-    // up to a full match tolerance away.
-    private const val LOCAL_SHIFT_RADIUS_GROUPS = 3
-    private const val LOCAL_SHIFT_MAX_DEVIATION_MS = 250L
-
     // Whole-timeline subtitle activity correlation. This is deliberately global:
     // mid-film cuts/splits are rejected rather than growing another piecewise synchronization layer.
     private const val ACTIVITY_COARSE_BIN_MS = 500L
@@ -507,8 +500,6 @@ internal object AutoSyncTimelineRetimer {
 
         if (groups.isEmpty()) return null
 
-        val matchedTarget = BooleanArray(target.size)
-        val matchedReference = BooleanArray(reference.size)
         val retimed = target.map { cue ->
             AutoSyncRetimedCue(
                 originalStartTimeMs = cue.startTimeMs,
@@ -520,20 +511,13 @@ internal object AutoSyncTimelineRetimer {
         }.toMutableList()
 
         // Target ranges of groups are disjoint, so every shift can be read before any is applied.
-        val groupShifts = rejectLocalShiftOutliers(
-            LongArray(groups.size) { groupIndex ->
-                val group = groups[groupIndex]
-                reference[group.referenceStartIndex].startTimeMs -
-                    retimed[group.targetStartIndex].startTimeMs
-            },
-        )
+        val rawGroupShifts = LongArray(groups.size) { groupIndex ->
+            val group = groups[groupIndex]
+            reference[group.referenceStartIndex].startTimeMs -
+                retimed[group.targetStartIndex].startTimeMs
+        }
+        val groupShifts = filterLocalShiftsForPlatform(rawGroupShifts) ?: filterLocalShiftsKotlin(rawGroupShifts)
         groups.forEachIndexed { groupIndex, group ->
-            for (index in group.targetStartIndex until group.targetStartIndex + group.targetCount) {
-                matchedTarget[index] = true
-            }
-            for (index in group.referenceStartIndex until group.referenceStartIndex + group.referenceCount) {
-                matchedReference[index] = true
-            }
             transplantGroupTiming(group, retimed, groupShifts[groupIndex])
         }
 
@@ -563,24 +547,15 @@ internal object AutoSyncTimelineRetimer {
             }
         }
 
-        val matchedTargetCount = matchedTarget.count { it }
-        val matchedReferenceCount = matchedReference.count { it }
+        val summary = summarizeCueMatchesForPlatform(referenceStarts, transformedTargetStarts, groups)
+            ?: summarizeCueMatchesKotlin(referenceStarts, transformedTargetStarts, groups)
+        val matchedTargetCount = summary.matchedTarget
         val targetCoverage = matchedTargetCount.toDouble() / target.size
-        val referenceCoverage = matchedReferenceCount.toDouble() / reference.size
+        val referenceCoverage = summary.matchedReference.toDouble() / reference.size
         val skippedTarget = target.size - matchedTargetCount
-        val skippedReference = reference.size - matchedReferenceCount
-        val longestTargetSkipRun = longestFalseRun(matchedTarget)
-        val averageGroupCost = groups.map { it.cost }.average()
-
-        // Offset each matched group still needs after the seed transform.
-        val groupResiduals = DoubleArray(groups.size) { groupIndex ->
-            val group = groups[groupIndex]
-            abs(
-                referenceStarts[group.referenceStartIndex] -
-                    transformedTargetStarts[group.targetStartIndex],
-            )
-        }
-        groupResiduals.sort()
+        val skippedReference = reference.size - summary.matchedReference
+        val longestTargetSkipRun = summary.longestTargetSkip
+        val averageGroupCost = summary.averageCost
 
         val minMatchedTarget = min(MIN_MATCHED_TARGET_CUES, target.size)
         val rejectReasons = buildList {
@@ -599,8 +574,6 @@ internal object AutoSyncTimelineRetimer {
         }
         val confident = rejectReasons.isEmpty()
 
-        val shapeCounts = groups.groupingBy { "${it.referenceCount}:${it.targetCount}" }.eachCount()
-
         return AutoSyncTimelineRetimeResult(
             cues = retimed,
             groups = groups,
@@ -610,14 +583,14 @@ internal object AutoSyncTimelineRetimer {
             skippedReferenceCues = skippedReference,
             longestTargetSkipRun = longestTargetSkipRun,
             averageGroupCost = averageGroupCost,
-            oneToOneGroups = shapeCounts["1:1"] ?: 0,
-            oneToTwoGroups = shapeCounts["1:2"] ?: 0,
-            twoToOneGroups = shapeCounts["2:1"] ?: 0,
-            oneToThreeGroups = shapeCounts["1:3"] ?: 0,
-            threeToOneGroups = shapeCounts["3:1"] ?: 0,
-            twoToTwoGroups = shapeCounts["2:2"] ?: 0,
+            oneToOneGroups = summary.oneToOne,
+            oneToTwoGroups = summary.oneToTwo,
+            twoToOneGroups = summary.twoToOne,
+            oneToThreeGroups = summary.oneToThree,
+            threeToOneGroups = summary.threeToOne,
+            twoToTwoGroups = summary.twoToTwo,
             confident = confident,
-            medianGroupResidualMs = groupResiduals[groupResiduals.size / 2],
+            medianGroupResidualMs = summary.medianResidualMs,
             rejectReason = rejectReasons.joinToString(",").ifEmpty { null },
         )
     }
@@ -1462,27 +1435,6 @@ internal object AutoSyncTimelineRetimer {
     private fun isValidRetimedCue(cue: AutoSyncRetimedCue): Boolean =
         cue.startTimeMs >= 0L && cue.endTimeMs > cue.startTimeMs
 
-    /**
-     * Replaces each group shift further than [LOCAL_SHIFT_MAX_DEVIATION_MS] from the median shift
-     * of the groups within [LOCAL_SHIFT_RADIUS_GROUPS] on either side with that median.
-     * O(groups) with a tiny window.
-     */
-    private fun rejectLocalShiftOutliers(shifts: LongArray): LongArray {
-        val windowSize = LOCAL_SHIFT_RADIUS_GROUPS * 2 + 1
-        if (shifts.size < windowSize) return shifts
-
-        val window = LongArray(windowSize)
-        return LongArray(shifts.size) { index ->
-            val from = max(0, index - LOCAL_SHIFT_RADIUS_GROUPS)
-            val to = min(shifts.lastIndex, index + LOCAL_SHIFT_RADIUS_GROUPS)
-            val count = to - from + 1
-            shifts.copyInto(window, 0, from, to + 1)
-            window.sort(0, count)
-            val median = window[count / 2]
-            if (abs(shifts[index] - median) <= LOCAL_SHIFT_MAX_DEVIATION_MS) shifts[index] else median
-        }
-    }
-
     private fun transplantGroupTiming(
         group: AutoSyncCueGroup,
         output: MutableList<AutoSyncRetimedCue>,
@@ -1513,20 +1465,6 @@ internal object AutoSyncTimelineRetimer {
 
     private fun round3(value: Double): Double = (value * 1_000.0).roundToLong() / 1_000.0
 
-    private fun longestFalseRun(values: BooleanArray): Int {
-        var longest = 0
-        var current = 0
-        for (value in values) {
-            if (value) {
-                current = 0
-            } else {
-                current++
-                longest = max(longest, current)
-            }
-        }
-        return longest
-    }
-
 
 }
 
@@ -1540,14 +1478,6 @@ internal data class AutoSyncRetimePhaseTimings(
     val validationMs: Long,
     val totalMs: Long,
 )
-internal data class AutoSyncCueGroup(
-    val referenceStartIndex: Int,
-    val referenceCount: Int,
-    val targetStartIndex: Int,
-    val targetCount: Int,
-    val cost: Double,
-)
-
 internal data class AutoSyncRetimedCue(
     val originalStartTimeMs: Long,
     val originalEndTimeMs: Long,
