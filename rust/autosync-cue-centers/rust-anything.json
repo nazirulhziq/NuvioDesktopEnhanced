@@ -1,0 +1,48 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/cuecenters",
+  "unit": "CueMatchCenters.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-cue-centers",
+  "exports": [
+    {
+      "name": "cueCentersForParity",
+      "file": "CueMatchCenters.kt",
+      "line": 22,
+      "params": [
+        {
+          "name": "reference",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "target",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "end",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<Integer>",
+      "prototype": "com.nuvio.app.features.autosync.CueMatchCentersKt.cueCentersForParity(String reference, String target, Long end)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

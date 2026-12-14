@@ -479,15 +479,12 @@ internal object AutoSyncTimelineRetimer {
                 transformTimeDouble(cue.endTimeMs, coarseScale, coarseInterceptMs)
         }
 
-        val centers = IntArray(target.size + 1)
-        for (targetIndex in target.indices) {
-            val predictedStart =
-                transformedTargetStarts[targetIndex].roundToLong().coerceAtLeast(0L)
-            centers[targetIndex] = lowerBoundReference(reference, predictedStart)
-        }
-        val predictedEnd =
-            transformedTargetEnds[target.lastIndex].roundToLong().coerceAtLeast(0L)
-        centers[target.size] = lowerBoundReference(reference, predictedEnd)
+        val transformedTargetEnd = transformedTargetEnds.last()
+        val centers = buildCueMatchCentersForPlatform(
+            referenceStarts, transformedTargetStarts, transformedTargetEnd,
+        ) ?: cueMatchCentersKotlin(
+            reference.size, { reference[it].startTimeMs }, transformedTargetStarts, transformedTargetEnd,
+        )
 
         val input = CueMatchInput(
             referenceStarts, referenceEnds, estimatedEndPrefix,
@@ -1506,20 +1503,6 @@ internal object AutoSyncTimelineRetimer {
                 endTimeMs = newStart + durationMs,
             )
         }
-    }
-
-    private fun lowerBoundReference(reference: List<SubtitleSyncCue>, timeMs: Long): Int {
-        var low = 0
-        var high = reference.size
-        while (low < high) {
-            val mid = (low + high) ushr 1
-            if (reference[mid].startTimeMs < timeMs) {
-                low = mid + 1
-            } else {
-                high = mid
-            }
-        }
-        return low.coerceIn(0, reference.size)
     }
 
     private fun transformTime(timeMs: Long, scale: Double, interceptMs: Double): Long =
