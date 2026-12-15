@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/textboundaries",
+  "unit": "SubtitleBoundaryQueries.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-text-boundaries",
+  "exports": [
+    {
+      "name": "subtitleBoundaryQueriesForParity",
+      "file": "SubtitleBoundaryQueries.kt",
+      "line": 53,
+      "params": [
+        {
+          "name": "cueText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "queryText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "scalePermille",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "offset",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<String>",
+      "prototype": "com.nuvio.app.features.autosync.SubtitleBoundaryQueriesKt.subtitleBoundaryQueriesForParity(String cueText, String queryText, Int scalePermille, Long offset)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}
