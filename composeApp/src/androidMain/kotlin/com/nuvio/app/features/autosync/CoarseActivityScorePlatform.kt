@@ -6,3 +6,11 @@ internal actual fun coarseActivityScoresForPlatform(
     first: Int,
     count: Int,
 ): DoubleArray? = null
+
+internal actual fun coarseActivitySweepForPlatform(
+    reference: ActivityScoreTimeline,
+    target: ActivityScoreTimeline,
+    first: Int,
+    count: Int,
+    cancellationCheck: (() -> Unit)?,
+): DoubleArray? = null

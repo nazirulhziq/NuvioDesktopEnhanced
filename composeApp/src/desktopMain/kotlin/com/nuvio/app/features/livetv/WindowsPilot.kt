@@ -14,7 +14,7 @@ internal object WindowsPilot {
 
     fun configure(args: Array<String>) {
         if ("--kotlin" in args) engine = "Kotlin"
-        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt", "ass", "ttml", "autosync.coarse", "autosync.match", "autosync.timeline", "autosync.ranking", "autosync.fine", "autosync.centers", "autosync.localshift", "autosync.summary", "autosync.delayvalidation", "autosync.timing", "autosync.coverage")) {
+        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt", "ass", "ttml", "autosync.coarse", "autosync.match", "autosync.timeline", "autosync.ranking", "autosync.fine", "autosync.centers", "autosync.localshift", "autosync.summary", "autosync.delayvalidation", "autosync.timing", "autosync.coverage", "autosync.sweep")) {
             System.setProperty("nuvio.$key.rust", if (engine == "Rust") "on" else "off")
         }
     }
@@ -69,6 +69,7 @@ internal object WindowsPilot {
         check(subtitleParser.parse(ttml, "sample.dfxp") == expectedTtml)
         check(subtitleParser.parseFromText(ttml, "sample.ttml").isEmpty())
         com.nuvio.app.features.autosync.verifyCoarseActivityPilot()
+        com.nuvio.app.features.autosync.verifyCoarseSweepPilot()
         com.nuvio.app.features.autosync.verifyCueMatcherPilot()
         com.nuvio.app.features.autosync.verifyActivityTimelinePilot()
         com.nuvio.app.features.autosync.verifyCoarseRankingPilot()

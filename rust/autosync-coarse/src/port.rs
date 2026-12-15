@@ -6,6 +6,9 @@ use jni::{
     sys::jdoubleArray,
 };
 
+#[path = "sweep.rs"]
+mod sweep;
+
 const MAX_BINS: usize = 288_001;
 const MAX_BATCH: i32 = 512;
 const MAX_OFFSET: i32 = 1_000_000;
@@ -214,10 +217,10 @@ pub fn fixture(input: &str) -> Option<Timeline> {
     Timeline::new(packed, len)
 }
 
-fn checked_range(first: i64, count: i64) -> Option<std::ops::Range<i32>> {
+fn checked_range(first: i64, count: i64, limit: i32) -> Option<std::ops::Range<i32>> {
     let first = i32::try_from(first).ok()?;
     let count = i32::try_from(count).ok()?;
-    if !(-MAX_OFFSET..=MAX_OFFSET).contains(&first) || !(1..=MAX_BATCH).contains(&count) {
+    if !(-MAX_OFFSET..=MAX_OFFSET).contains(&first) || !(1..=limit).contains(&count) {
         return None;
     }
     Some(first..first + count)
@@ -230,7 +233,11 @@ pub fn coarse_scores_for_parity(
     count: i64,
 ) -> Result<Vec<String>, String> {
     // The Java bridge narrows arguments to Kotlin Int before the function call.
-    let Some(offsets) = checked_range(i64::from(first as i32), i64::from(count as i32)) else {
+    let Some(offsets) = checked_range(
+        i64::from(first as i32),
+        i64::from(count as i32),
+        sweep::MAX_SWEEP,
+    ) else {
         return Ok(Vec::new());
     };
     if reference_bits.encode_utf16().count() > 58_000 || target_bits.encode_utf16().count() > 58_000
@@ -240,12 +247,19 @@ pub fn coarse_scores_for_parity(
     let (Some(reference), Some(target)) = (fixture(&reference_bits), fixture(&target_bits)) else {
         return Ok(Vec::new());
     };
-    Ok(offsets
-        .map(|offset| {
-            score(&reference, &target, offset)
-                .map_or_else(|| "-".into(), |value| (value.to_bits() as i64).to_string())
-        })
-        .collect())
+    Ok(
+        sweep::score_sweep(&reference, &target, offsets, || Some(()))
+            .unwrap_or_default()
+            .into_iter()
+            .map(|value| {
+                if value.is_nan() {
+                    "-".into()
+                } else {
+                    (value.to_bits() as i64).to_string()
+                }
+            })
+            .collect(),
+    )
 }
 
 pub fn read_timeline(env: &JNIEnv, array: &JLongArray, len: i32) -> Option<Timeline> {
@@ -284,7 +298,7 @@ pub extern "system" fn Java_com_nuvio_app_features_autosync_DesktopCoarseActivit
         if reference_bins > 58_000 || target_bins > 58_000 {
             return None;
         }
-        let offsets = checked_range(i64::from(first), i64::from(count))?;
+        let offsets = checked_range(i64::from(first), i64::from(count), MAX_BATCH)?;
         let reference = read_timeline(&env, &reference, reference_bins)?;
         let target = read_timeline(&env, &target, target_bins)?;
         let values: Vec<f64> = offsets
@@ -317,8 +331,8 @@ mod tests {
 
     #[test]
     fn rejects_bad_batches_and_empty_activity() {
-        assert!(checked_range(0, 513).is_none());
-        assert!(checked_range(i64::MAX, 10).is_none());
+        assert!(checked_range(0, 513, MAX_BATCH).is_none());
+        assert!(checked_range(i64::MAX, 10, MAX_BATCH).is_none());
         let no_activity = fixture("000").unwrap();
         assert_eq!(score(&no_activity, &no_activity, 0), None);
     }

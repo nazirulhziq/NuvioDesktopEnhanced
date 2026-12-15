@@ -108,11 +108,46 @@ internal fun activityFromFixture(bits: String): ActivityScoreTimeline {
 }
 
 fun coarseScoresForParity(referenceBits: String, targetBits: String, first: Int, count: Int): List<String> {
-    if (count !in 1..512 || first !in -1_000_000..1_000_000 ||
+    if (count !in 1..131_072 || first !in -1_000_000..1_000_000 ||
         referenceBits.length > 58_000 || targetBits.length > 58_000) return emptyList()
     val reference = activityFromFixture(referenceBits)
     val target = activityFromFixture(targetBits)
-    return List(count) { index ->
-        scoreActivityOffsetKotlin(reference, target, first + index)?.toBits()?.toString() ?: "-"
+    val scores = MutableList(count) { "-" }
+    forEachCoarseActivityScoreKotlin(reference, target, first until (first + count), null, { _, _ -> null }) { offset, score ->
+        scores[offset - first] = score.toBits().toString()
+    }
+    return scores
+}
+
+private const val OFFSET_BATCH = 512
+private const val CANCELLATION_INTERVAL = 64
+
+/** Process results in Kotlin's original ascending offset order. */
+internal inline fun forEachCoarseActivityScoreKotlin(
+    reference: ActivityScoreTimeline,
+    target: ActivityScoreTimeline,
+    offsets: IntRange,
+    noinline cancellationCheck: (() -> Unit)?,
+    readBatch: (first: Int, count: Int) -> DoubleArray?,
+    onScore: (offset: Int, score: Double) -> Unit,
+) {
+    var batch: DoubleArray? = null
+    var batchStart = offsets.first
+    var tryNative = true
+    for (offset in offsets) {
+        val index = offset - offsets.first
+        if (index % CANCELLATION_INTERVAL == 0) cancellationCheck?.invoke()
+        if (tryNative && index % OFFSET_BATCH == 0) {
+            batchStart = offset
+            val count = minOf(OFFSET_BATCH, offsets.last - offset + 1)
+            batch = readBatch(offset, count)
+                ?.takeIf { it.size == count }
+            // Use Kotlin for the rest of this sweep if the native call was unavailable.
+            tryNative = batch != null
+        }
+        val values = batch
+        val score = if (values == null) scoreActivityOffsetKotlin(reference, target, offset) ?: continue
+            else values[offset - batchStart]
+        if (!score.isNaN()) onScore(offset, score)
     }
 }

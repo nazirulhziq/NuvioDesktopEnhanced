@@ -878,10 +878,7 @@ internal object AutoSyncTimelineRetimer {
         offsets: IntRange,
         cancellationCheck: (() -> Unit)?,
     ): CoarseScoreSweep {
-        val scores = DoubleArray(offsets.last - offsets.first + 1) { Double.NaN }
-        forEachCoarseActivityScore(reference.scoring, target.scoring, offsets, cancellationCheck) { offset, score ->
-            scores[offset - offsets.first] = score
-        }
+        val scores = collectCoarseActivitySweep(reference.scoring, target.scoring, offsets, cancellationCheck)
         return CoarseScoreSweep(scale, offsets.first, scores)
     }
 
