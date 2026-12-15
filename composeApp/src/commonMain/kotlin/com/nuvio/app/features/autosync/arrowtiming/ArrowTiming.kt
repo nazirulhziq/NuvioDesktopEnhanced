@@ -50,3 +50,58 @@ fun arrowTimingForParity(text: String): List<String> {
             style(it.start), style(it.end)).joinToString(":")
     }
 }
+
+internal data class AssTimingSpan(
+    val startFrom: Int,
+    val startTo: Int,
+    val endFrom: Int,
+    val endTo: Int,
+    val startMs: Long,
+    val endMs: Long,
+)
+
+internal fun scanAssTimingKotlin(text: String): List<AssTimingSpan> = buildList {
+    var inEvents = false
+    var fieldCount = 10
+    var startIndex = 1
+    var endIndex = 2
+    var nextLineStart = 0
+    for (line in text.split('\n')) {
+        val lineStart = nextLineStart
+        nextLineStart += line.length + 1
+        val trimmed = line.trim()
+        when {
+            trimmed.startsWith("[") && trimmed.endsWith("]") ->
+                inEvents = trimmed.equals("[Events]", ignoreCase = true)
+            inEvents && trimmed.startsWith("Format:", ignoreCase = true) -> {
+                val fields = trimmed.substringAfter(':').split(',').map { it.trim() }
+                fieldCount = fields.size
+                startIndex = fields.indexOfFirst { it.equals("Start", ignoreCase = true) }.takeIf { it >= 0 } ?: 1
+                endIndex = fields.indexOfFirst { it.equals("End", ignoreCase = true) }.takeIf { it >= 0 } ?: 2
+            }
+            inEvents && trimmed.startsWith("Dialogue:", ignoreCase = true) -> {
+                val colon = line.indexOf(':')
+                val parts = line.substring(colon + 1).split(',', limit = fieldCount)
+                if (parts.size <= maxOf(startIndex, endIndex)) continue
+                val start = parseAutoSyncTextTimestamp(parts[startIndex].trim()) ?: continue
+                val end = parseAutoSyncTextTimestamp(parts[endIndex].trim()) ?: continue
+                fun bounds(index: Int): Pair<Int, Int> {
+                    var first = lineStart + colon + 1
+                    for (i in 0 until index) first += parts[i].length + 1
+                    val field = parts[index]
+                    return first + field.indexOfFirst { !it.isWhitespace() } to first + field.length
+                }
+                val (startFrom, startTo) = bounds(startIndex)
+                val (endFrom, endTo) = bounds(endIndex)
+                add(AssTimingSpan(startFrom, startTo, endFrom, endTo, start.ms, end.ms))
+            }
+        }
+    }
+}
+
+fun assTimingForParity(text: String): List<String> {
+    val spans = scanAssTimingKotlin(text)
+    return spans.map {
+        listOf(it.startFrom, it.startTo, it.endFrom, it.endTo, it.startMs, it.endMs).joinToString(":")
+    }
+}

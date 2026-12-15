@@ -12,9 +12,6 @@ internal object AutoSyncSubtitleTextRetimer {
     private val ttmlRegex = Regex("""<tt[\s>]""", RegexOption.IGNORE_CASE)
     private val assEventsHeaderRegex =
         Regex("""^[ \t]*\[Events\][ \t]*$""", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
-    private const val ASS_DEFAULT_FIELD_COUNT = 10
-    private const val ASS_DEFAULT_START_INDEX = 1
-    private const val ASS_DEFAULT_END_INDEX = 2
     private const val ASS_MIN_DURATION_MS = 10L
 
     fun retime(body: String, timeline: AutoSyncTimelineRetimeResult): String? {
@@ -78,56 +75,40 @@ internal object AutoSyncSubtitleTextRetimer {
 
     /** ASS/SSA: the Start and End fields of each Dialogue line in [Events]. */
     private fun retimeAss(text: String, mapper: AutoSyncTimelineTimeMapper): String? {
-        val lines = text.split('\n').toMutableList()
-        var inEvents = false
-        var fieldCount = ASS_DEFAULT_FIELD_COUNT
-        var startIndex = ASS_DEFAULT_START_INDEX
-        var endIndex = ASS_DEFAULT_END_INDEX
-        val entries = ArrayList<AssTimingEntry>()
-
-        for (index in lines.indices) {
-            val line = lines[index]
-            val trimmed = line.trim()
-            when {
-                trimmed.startsWith("[") && trimmed.endsWith("]") ->
-                    inEvents = trimmed.equals("[Events]", ignoreCase = true)
-                inEvents && trimmed.startsWith("Format:", ignoreCase = true) -> {
-                    val fields = trimmed.substringAfter(':').split(',').map { it.trim() }
-                    fieldCount = fields.size
-                    startIndex = fields.indexOfFirst { it.equals("Start", ignoreCase = true) }
-                        .takeIf { it >= 0 } ?: ASS_DEFAULT_START_INDEX
-                    endIndex = fields.indexOfFirst { it.equals("End", ignoreCase = true) }
-                        .takeIf { it >= 0 } ?: ASS_DEFAULT_END_INDEX
-                }
-                inEvents && trimmed.startsWith("Dialogue:", ignoreCase = true) -> {
-                    val colon = line.indexOf(':')
-                    val parts = line.substring(colon + 1).split(',', limit = fieldCount).toMutableList()
-                    if (parts.size <= maxOf(startIndex, endIndex)) continue
-                    val start = parseAutoSyncTextTimestamp(parts[startIndex].trim()) ?: continue
-                    val end = parseAutoSyncTextTimestamp(parts[endIndex].trim()) ?: continue
-                    entries += AssTimingEntry(index, colon, parts, startIndex, endIndex, start.ms,
-                        end.ms.coerceAtLeast(start.ms + 1L))
-                }
-            }
-        }
+        val entries = scanAssTimingForPlatform(text) ?: scanAssTimingKotlin(text)
         if (entries.isEmpty()) return null
         val queries = LongArray(entries.size * 2) { index ->
             val entry = entries[index / 2]
-            if (index % 2 == 0) entry.originalStartMs else entry.originalEndMs
+            if (index % 2 == 0) entry.startMs else entry.endMs.coerceAtLeast(entry.startMs + 1L)
         }
         val mapped = mapper.map(queries)
-        entries.forEachIndexed { index, entry ->
-            val start = mapped[index * 2]
-            val end = mapped[index * 2 + 1].coerceAtLeast(start + ASS_MIN_DURATION_MS)
-            val parts = entry.parts
-            parts[entry.startIndex] = parts[entry.startIndex].leadingWhitespace() + formatAss(start)
-            parts[entry.endIndex] = parts[entry.endIndex].leadingWhitespace() + formatAss(end)
-            lines[entry.lineIndex] = lines[entry.lineIndex].substring(0, entry.colon + 1) + parts.joinToString(",")
+        return buildString(text.length) {
+            var cursor = 0
+            fun replace(from: Int, to: Int, time: Long) {
+                append(text, cursor, from)
+                append(formatAss(time))
+                cursor = to
+            }
+            entries.forEachIndexed { index, entry ->
+                val start = mapped[index * 2]
+                val end = mapped[index * 2 + 1].coerceAtLeast(start + ASS_MIN_DURATION_MS)
+                when {
+                    entry.startFrom == entry.endFrom -> replace(entry.endFrom, entry.endTo, end)
+                    entry.startFrom < entry.endFrom -> {
+                        replace(entry.startFrom, entry.startTo, start)
+                        replace(entry.endFrom, entry.endTo, end)
+                    }
+                    else -> {
+                        replace(entry.endFrom, entry.endTo, end)
+                        replace(entry.startFrom, entry.startTo, start)
+                    }
+                }
+            }
+            append(text, cursor, text.length)
         }
-        return lines.joinToString("\n")
     }
 
-    /** `HH:MM:SS,mmm` in the original's style: same decimal separator, hours only if it had them or needs them. */
+    /** Keeps the decimal separator and includes hours when present or needed. */
     private fun formatLike(ms: Long, original: AutoSyncTextTimestamp): String {
         val hours = ms / 3_600_000L
         val minutes = (ms / 60_000L) % 60L
@@ -146,23 +127,11 @@ internal object AutoSyncSubtitleTextRetimer {
 
     private fun Long.pad(width: Int): String = toString().padStart(width, '0')
 
-    private fun String.leadingWhitespace(): String = takeWhile { it.isWhitespace() }
-
     private class TimingEntry(
         val span: ArrowTimingSpan,
         val originalStartMs: Long,
         val originalEndMs: Long,
         var startMs: Long = 0,
         var endMs: Long = 0,
-    )
-
-    private class AssTimingEntry(
-        val lineIndex: Int,
-        val colon: Int,
-        val parts: MutableList<String>,
-        val startIndex: Int,
-        val endIndex: Int,
-        val originalStartMs: Long,
-        val originalEndMs: Long,
     )
 }

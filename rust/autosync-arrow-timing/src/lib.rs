@@ -66,6 +66,10 @@ fn out_num(x: f64) -> Value {
 
 fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
     match name {
+        "assTimingForParity" => {
+            let out = port::ass_timing_for_parity(arg(args, 0)?)?;
+            Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
+        }
         "arrowTimingForParity" => {
             let out = port::arrow_timing_for_parity(arg(args, 0)?)?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
@@ -242,6 +246,41 @@ fn java_string(env: &mut jni::JNIEnv, text: &str) -> jni::sys::jstring {
     };
     // SAFETY: `units` holds `len` UTF-16 code units, read during the call only.
     unsafe { new_string(raw, units.as_ptr(), len) }
+}
+
+/// `com.nuvio.app.features.autosync.ArrowTimingKt.assTimingForParity(String text)`: binary wire.
+// SAFETY: the JNI symbol of `rustanything.AutosyncArrowTimingNative.w_assTimingForParity`; nothing else defines it.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_rustanything_AutosyncArrowTimingNative_w_1assTimingForParity<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
+    let Ok(input) = env.convert_byte_array(&args) else {
+        return std::ptr::null_mut();
+    };
+    let result = run(|| {
+        let r = &mut wire::Reader::new(&input);
+        let text: String = r.string()?;
+        let w = &mut wire::Writer::default();
+        let out = &port::ass_timing_for_parity(text)?;
+        w.tag(1);
+        w.count(out.len());
+        for x0 in out.iter() {
+            w.string(x0);
+        }
+        Ok(std::mem::take(&mut w.0))
+    });
+    match result {
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Err(message) => {
+            report(&mut env, &slot, &message);
+            std::ptr::null_mut()
+        }
+    }
 }
 
 /// `com.nuvio.app.features.autosync.ArrowTimingKt.arrowTimingForParity(String text)`: binary wire.

@@ -155,7 +155,7 @@ jobs:
               $results
               $mode = if ($engine -eq 'Kotlin') { 'Kotlin' } else { 'Rust' }
               if ($engine -ne 'Kotlin') {
-                foreach ($format in 'SRT', 'WebVTT', 'ASS', 'TTML', 'CoarseAlignment', 'CoarseSweep', 'CueMatching', 'ActivityTimeline', 'UnitActivity', 'CoarseRanking', 'FineRefinement', 'CueMatchCenters', 'LocalShiftFilter', 'CueMatchSummary', 'DelaySegmentValidation', 'CueTimingApplication', 'StructuralCoverage', 'SampledCandidates', 'SampledVotes', 'TextBoundaries', 'ArrowTiming') {
+                foreach ($format in 'SRT', 'WebVTT', 'ASS', 'TTML', 'CoarseAlignment', 'CoarseSweep', 'CueMatching', 'ActivityTimeline', 'UnitActivity', 'CoarseRanking', 'FineRefinement', 'CueMatchCenters', 'LocalShiftFilter', 'CueMatchSummary', 'DelaySegmentValidation', 'CueTimingApplication', 'StructuralCoverage', 'SampledCandidates', 'SampledVotes', 'TextBoundaries', 'ArrowTiming', 'AssTiming') {
                   if (!($results -match " $format $engine ")) { throw "Missing $format $engine result" }
                 }
               }

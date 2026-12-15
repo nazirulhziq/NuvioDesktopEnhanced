@@ -11,4 +11,10 @@ public final class ArrowTimingKt {
     public static List<String> arrowTimingForParity(String text) {
         return rustanything.AutosyncArrowTimingNative.call_arrowTimingForParity(text);
     }
+
+    /** The Rust port of `com.nuvio.app.features.autosync.ArrowTimingKt.assTimingForParity(String text)` (`ArrowTiming.kt:102`). */
+    @SuppressWarnings("unchecked")
+    public static List<String> assTimingForParity(String text) {
+        return rustanything.AutosyncArrowTimingNative.call_assTimingForParity(text);
+    }
 }

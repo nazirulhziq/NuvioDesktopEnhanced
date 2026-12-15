@@ -26,6 +26,27 @@
       "uses_instanceof": false,
       "native_return": "List<String>",
       "prototype": "com.nuvio.app.features.autosync.ArrowTimingKt.arrowTimingForParity(String text)"
+    },
+    {
+      "name": "assTimingForParity",
+      "file": "ArrowTiming.kt",
+      "line": 102,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<String>",
+      "prototype": "com.nuvio.app.features.autosync.ArrowTimingKt.assTimingForParity(String text)"
     }
   ],
   "classes": [],

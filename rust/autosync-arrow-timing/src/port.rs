@@ -4,6 +4,12 @@ use jni::{
     sys::jlongArray,
 };
 
+#[path = "ass.rs"]
+mod ass;
+pub fn ass_timing_for_parity(text: String) -> Result<Vec<String>, String> {
+    ass::ass_timing_for_parity(text)
+}
+
 const MAX_UNITS: usize = 4_000_000;
 type Line = [i64; 9];
 

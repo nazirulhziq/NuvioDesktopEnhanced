@@ -20,6 +20,23 @@ public final class AutosyncArrowTimingNative {
 
     // Typed methods: primitives and strings cross JNI directly, without JSON.
 
+    private static native byte[] w_assTimingForParity(byte[] args, String[] slot);
+
+    @SuppressWarnings("unchecked")
+    public static List<String> call_assTimingForParity(String text) {
+        try {
+        RustAnythingWire.Writer w = new RustAnythingWire.Writer();
+        w.str(text);
+        String[] slot = RustAnythingError.slot();
+        byte[] out = w_assTimingForParity(w.bytes(), slot);
+        RustAnythingError.check(slot);
+        RustAnythingWire.Reader r = new RustAnythingWire.Reader(out);
+        return r.list(() -> r.str());
+        } catch (RustAnythingError e) {
+            throw e.real();
+        }
+    }
+
     private static native byte[] w_arrowTimingForParity(byte[] args, String[] slot);
 
     @SuppressWarnings("unchecked")
