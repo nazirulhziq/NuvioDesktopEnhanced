@@ -1,7 +1,6 @@
 package com.nuvio.app.features.autosync
 
 import kotlin.math.abs
-import kotlin.math.max
 
 /**
  * Embedded subtitle tracks in one file are all timed to the same video, so every independent
@@ -15,7 +14,6 @@ import kotlin.math.max
 internal object AutoSyncReferenceConsistency {
     private const val MAX_CHECKED_REFERENCES = 8
     private const val MAX_CHECKED_SOURCES = 6
-    private const val SAME_SOURCE_MIN_OVERLAP = 0.90
     private const val MAX_AGREEING_OFFSET_MS = 1_000.0
 
     internal data class Reference(
@@ -29,14 +27,14 @@ internal object AutoSyncReferenceConsistency {
         references: List<Reference>,
         cancellationCheck: (() -> Unit)? = null,
     ): Set<String> {
-        val sources = mutableListOf<MutableList<Reference>>()
-        for (reference in references.take(MAX_CHECKED_REFERENCES)) {
-            val sameSource = sources.firstOrNull { source ->
-                isSameSource(source.first().activity, reference.activity)
-            }
-            if (sameSource != null) sameSource += reference else sources += mutableListOf(reference)
+        val selected = references.take(MAX_CHECKED_REFERENCES)
+        val tracks = selected.map { it.activity.fine.packed }
+        val representatives = groupReferenceTracksForPlatform(tracks) ?: groupReferenceTracksKotlin(tracks)
+        val sources = linkedMapOf<Int, MutableList<Reference>>()
+        selected.forEachIndexed { index, reference ->
+            sources.getOrPut(representatives[index]) { mutableListOf() }.add(reference)
         }
-        val checked = sources.take(MAX_CHECKED_SOURCES)
+        val checked = sources.values.take(MAX_CHECKED_SOURCES)
         if (checked.size < 3) return emptySet()
 
         val agrees = Array(checked.size) { BooleanArray(checked.size) }
@@ -75,23 +73,5 @@ internal object AutoSyncReferenceConsistency {
     internal fun isSameSource(
         first: AutoSyncTimelineRetimer.PreparedActivity,
         second: AutoSyncTimelineRetimer.PreparedActivity,
-    ): Boolean = fineActivityOverlap(first, second) >= SAME_SOURCE_MIN_OVERLAP
-
-    /** Jaccard overlap of the 100 ms activity bins at zero offset. */
-    private fun fineActivityOverlap(
-        first: AutoSyncTimelineRetimer.PreparedActivity,
-        second: AutoSyncTimelineRetimer.PreparedActivity,
-    ): Double {
-        val a = first.fine.packed
-        val b = second.fine.packed
-        var intersection = 0
-        var union = 0
-        for (word in 0 until max(a.size, b.size)) {
-            val left = a.getOrElse(word) { 0L }
-            val right = b.getOrElse(word) { 0L }
-            intersection += (left and right).countOneBits()
-            union += (left or right).countOneBits()
-        }
-        return if (union == 0) 0.0 else intersection.toDouble() / union.toDouble()
-    }
+    ): Boolean = sameReferenceSource(first.fine.packed, second.fine.packed)
 }
