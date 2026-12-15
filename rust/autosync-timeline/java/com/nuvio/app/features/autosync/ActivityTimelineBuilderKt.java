@@ -11,4 +11,10 @@ public final class ActivityTimelineBuilderKt {
     public static List<String> activityTimelineForParity(String intervals, String scaleText, long binMs) {
         return rustanything.AutosyncTimelineNative.call_activityTimelineForParity(intervals, scaleText, binMs);
     }
+
+    /** The Rust port of `com.nuvio.app.features.autosync.ActivityTimelineBuilderKt.preparedUnitActivityForParity(String intervals)` (`ActivityTimelineBuilder.kt:92`). */
+    @SuppressWarnings("unchecked")
+    public static List<String> preparedUnitActivityForParity(String intervals) {
+        return rustanything.AutosyncTimelineNative.call_preparedUnitActivityForParity(intervals);
+    }
 }

@@ -7,3 +7,7 @@ internal expect fun buildActivityTimelineForPlatform(
     scale: Double,
     binMs: Long,
 ): ActivityTimeline?
+
+internal expect fun prepareUnitActivityForPlatform(
+    cues: List<SubtitleSyncCue>,
+): AutoSyncTimelineRetimer.PreparedActivity?

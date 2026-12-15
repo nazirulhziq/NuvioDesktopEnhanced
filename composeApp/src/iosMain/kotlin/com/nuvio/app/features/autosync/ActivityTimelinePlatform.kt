@@ -7,3 +7,7 @@ internal actual fun buildActivityTimelineForPlatform(
     scale: Double,
     binMs: Long,
 ): ActivityTimeline? = null
+
+internal actual fun prepareUnitActivityForPlatform(
+    cues: List<SubtitleSyncCue>,
+): AutoSyncTimelineRetimer.PreparedActivity? = null

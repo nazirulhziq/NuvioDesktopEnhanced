@@ -40,6 +40,27 @@
       "uses_instanceof": false,
       "native_return": "List<String>",
       "prototype": "com.nuvio.app.features.autosync.ActivityTimelineBuilderKt.activityTimelineForParity(String intervals, String scaleText, Long binMs)"
+    },
+    {
+      "uses_instanceof": false,
+      "returns": "string[]",
+      "is_generator": false,
+      "is_async": false,
+      "file": "ActivityTimelineBuilder.kt",
+      "params": [
+        {
+          "name": "intervals",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "native_return": "List<String>",
+      "prototype": "com.nuvio.app.features.autosync.ActivityTimelineBuilderKt.preparedUnitActivityForParity(String intervals)",
+      "type_params": [],
+      "name": "preparedUnitActivityForParity",
+      "line": 92
     }
   ],
   "classes": [],

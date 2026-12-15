@@ -118,6 +118,7 @@ internal object AutoSyncTimelineRetimer {
         cues: List<SubtitleSyncCue>,
     ): PreparedActivity? {
         if (cues.size < MIN_CUES) return null
+        prepareUnitActivityForPlatform(cues)?.let { return it }
         val coarse = buildActivityTimeline(cues, 1.0, ACTIVITY_COARSE_BIN_MS) ?: return null
         val fine = buildActivityTimeline(cues, 1.0, ACTIVITY_FINE_BIN_MS) ?: return null
         val starts = LongArray(cues.size) { index -> cues[index].startTimeMs.coerceAtLeast(0L) }

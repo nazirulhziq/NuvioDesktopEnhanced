@@ -39,6 +39,23 @@ public final class AutosyncTimelineNative {
         }
     }
 
+    private static native byte[] w_preparedUnitActivityForParity(byte[] args, String[] slot);
+
+    @SuppressWarnings("unchecked")
+    public static List<String> call_preparedUnitActivityForParity(String intervals) {
+        try {
+        RustAnythingWire.Writer w = new RustAnythingWire.Writer();
+        w.str(intervals);
+        String[] slot = RustAnythingError.slot();
+        byte[] out = w_preparedUnitActivityForParity(w.bytes(), slot);
+        RustAnythingError.check(slot);
+        RustAnythingWire.Reader r = new RustAnythingWire.Reader(out);
+        return r.list(() -> r.str());
+        } catch (RustAnythingError e) {
+            throw e.real();
+        }
+    }
+
 
     /** Calls the port of {@code name}; its answer is converted to {@code type}. */
     public static Object invoke(String name, Type type, Object... args) {

@@ -71,6 +71,10 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
                 port::activity_timeline_for_parity(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?)?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
+        "preparedUnitActivityForParity" => {
+            let out = port::prepared_unit_activity_for_parity(arg(args, 0)?)?;
+            Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
+        }
         _ => Err(format!("no function `{name}`")),
     }
 }
@@ -266,6 +270,43 @@ pub extern "system" fn Java_rustanything_AutosyncTimelineNative_w_1activityTimel
         let bin_ms: i64 = r.i64()?;
         let w = &mut wire::Writer::default();
         let out = &port::activity_timeline_for_parity(intervals, scale_text, bin_ms)?;
+        w.tag(1);
+        w.count(out.len());
+        for x0 in out.iter() {
+            w.string(x0);
+        }
+        Ok(std::mem::take(&mut w.0))
+    });
+    match result {
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Err(message) => {
+            report(&mut env, &slot, &message);
+            std::ptr::null_mut()
+        }
+    }
+}
+
+/// `com.nuvio.app.features.autosync.ActivityTimelineBuilderKt.preparedUnitActivityForParity(String intervals)`: binary wire.
+// SAFETY: the JNI symbol of `rustanything.AutosyncTimelineNative.w_preparedUnitActivityForParity`; nothing else defines it.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_rustanything_AutosyncTimelineNative_w_1preparedUnitActivityForParity<
+    'local,
+>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
+    let Ok(input) = env.convert_byte_array(&args) else {
+        return std::ptr::null_mut();
+    };
+    let result = run(|| {
+        let r = &mut wire::Reader::new(&input);
+        let intervals: String = r.string()?;
+        let w = &mut wire::Writer::default();
+        let out = &port::prepared_unit_activity_for_parity(intervals)?;
         w.tag(1);
         w.count(out.len());
         for x0 in out.iter() {

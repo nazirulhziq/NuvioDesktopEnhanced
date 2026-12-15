@@ -32,11 +32,15 @@ fn low_bits(count: u32) -> u64 {
 }
 
 fn build(intervals: &[[i64; 2]], scale: f64, bin_ms: i64) -> Option<Timeline> {
-    if !(0.94..=1.06).contains(&scale)
-        || intervals.is_empty()
-        || intervals.len() > MAX_CUES
-        || !(100..=86_400_000).contains(&bin_ms)
-    {
+    if !(100..=86_400_000).contains(&bin_ms) {
+        return None;
+    }
+    let (scaled, max_end) = scale_intervals(intervals, scale)?;
+    Some(build_bins(&scaled, max_end, bin_ms))
+}
+
+fn scale_intervals(intervals: &[[i64; 2]], scale: f64) -> Option<(Vec<[i64; 2]>, i64)> {
+    if !(0.94..=1.06).contains(&scale) || intervals.is_empty() || intervals.len() > MAX_CUES {
         return None;
     }
     let mut scaled = Vec::with_capacity(intervals.len());
@@ -52,17 +56,20 @@ fn build(intervals: &[[i64; 2]], scale: f64, bin_ms: i64) -> Option<Timeline> {
         if end > MAX_TIMELINE {
             return None;
         }
-        let first = (start / bin_ms) as usize;
-        let after = ((end + bin_ms - 1) / bin_ms) as usize;
-        scaled.push((first, after.max(first + 1)));
+        scaled.push([start, end]);
         max_end = max_end.max(end);
     }
+    Some((scaled, max_end))
+}
 
+fn build_bins(scaled: &[[i64; 2]], max_end: i64, bin_ms: i64) -> Timeline {
     let size = ((max_end + bin_ms) / bin_ms) as usize;
     let mut packed = vec![0i64; size.div_ceil(64)];
     let mut first = size;
     let mut last = 0;
-    for (start, after) in scaled {
+    for &[start, end] in scaled {
+        let start = (start / bin_ms) as usize;
+        let after = (((end + bin_ms - 1) / bin_ms) as usize).max(start + 1);
         let end = after - 1;
         first = first.min(start);
         last = last.max(end);
@@ -98,12 +105,12 @@ fn build(intervals: &[[i64; 2]], scale: f64, bin_ms: i64) -> Option<Timeline> {
             }
         }
     }
-    Some(Timeline {
+    Timeline {
         packed,
         prefix,
         first: first as i32,
         last: last as i32,
-    })
+    }
 }
 
 pub fn activity_timeline_for_parity(
@@ -127,22 +134,93 @@ pub fn activity_timeline_for_parity(
     let Some(timeline) = values.and_then(|data| build(&data, scale, bin_ms)) else {
         return Ok(Vec::new());
     };
-    Ok(vec![
+    Ok(serialized(timeline))
+}
+
+fn serialized(timeline: Timeline) -> Vec<String> {
+    fn joined<T: ToString>(values: &[T]) -> String {
+        values
+            .iter()
+            .map(ToString::to_string)
+            .collect::<Vec<_>>()
+            .join(",")
+    }
+    vec![
         timeline.first.to_string(),
         timeline.last.to_string(),
-        timeline
-            .packed
+        joined(&timeline.packed),
+        joined(&timeline.prefix),
+    ]
+}
+
+fn prepare(intervals: &[[i64; 2]]) -> Option<(Timeline, Timeline, Vec<i64>)> {
+    if intervals.len() < 4 {
+        return None;
+    }
+    let (scaled, max_end) = scale_intervals(intervals, 1.0)?;
+    let mut starts: Vec<i64> = scaled.iter().map(|range| range[0]).collect();
+    starts.sort_unstable();
+    Some((
+        build_bins(&scaled, max_end, 500),
+        build_bins(&scaled, max_end, 100),
+        starts,
+    ))
+}
+
+pub fn prepared_unit_activity_for_parity(intervals: String) -> Result<Vec<String>, String> {
+    if !(4..=2048).contains(&intervals.split(';').count()) {
+        return Ok(Vec::new());
+    }
+    let values: Option<Vec<[i64; 2]>> = intervals
+        .split(';')
+        .map(|entry| {
+            let (start, end) = entry.split_once(':')?;
+            Some([start.parse().ok()?, end.parse().ok()?])
+        })
+        .collect();
+    let Some((coarse, fine, starts)) = values.as_deref().and_then(prepare) else {
+        return Ok(Vec::new());
+    };
+    let mut output = serialized(coarse);
+    output.extend(serialized(fine));
+    output.push(
+        starts
             .iter()
             .map(ToString::to_string)
             .collect::<Vec<_>>()
             .join(","),
-        timeline
-            .prefix
-            .iter()
-            .map(ToString::to_string)
-            .collect::<Vec<_>>()
-            .join(","),
-    ])
+    );
+    Ok(output)
+}
+
+fn read_endpoints(env: &JNIEnv<'_>, endpoints: &JLongArray<'_>) -> Option<Vec<i64>> {
+    let length = env.get_array_length(endpoints).ok()? as usize;
+    if length == 0 || !length.is_multiple_of(2) || length / 2 > MAX_CUES {
+        return None;
+    }
+    let mut raw = vec![0i64; length];
+    env.get_long_array_region(endpoints, 0, &mut raw).ok()?;
+    Some(raw)
+}
+
+fn java_timeline<'local>(env: &mut JNIEnv<'local>, timeline: &Timeline) -> Option<JObject<'local>> {
+    let packed = env.new_long_array(timeline.packed.len() as i32).ok()?;
+    env.set_long_array_region(&packed, 0, &timeline.packed)
+        .ok()?;
+    let prefix = env.new_int_array(timeline.prefix.len() as i32).ok()?;
+    env.set_int_array_region(&prefix, 0, &timeline.prefix)
+        .ok()?;
+    env.new_object(
+        "com/nuvio/app/features/autosync/ActivityTimeline",
+        "([J[III)V",
+        &[
+            JValue::Object(&packed),
+            JValue::Object(&prefix),
+            JValue::Int(timeline.first),
+            JValue::Int(timeline.last),
+        ],
+    )
+    .ok()
 }
 
 #[expect(
@@ -161,35 +239,41 @@ pub extern "system" fn Java_com_nuvio_app_features_autosync_DesktopActivityTimel
     bin_ms: i64,
 ) -> jobject {
     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let length = env.get_array_length(&endpoints).ok()? as usize;
-        if length == 0 || !length.is_multiple_of(2) || length / 2 > MAX_CUES {
-            return None;
-        }
-        let mut raw = vec![0i64; length];
-        env.get_long_array_region(&endpoints, 0, &mut raw).ok()?;
-        let (pairs, remainder) = raw.as_chunks::<2>();
-        if !remainder.is_empty() {
-            return None;
-        }
-        let timeline = build(pairs, scale, bin_ms)?;
-        let packed = env.new_long_array(timeline.packed.len() as i32).ok()?;
-        env.set_long_array_region(&packed, 0, &timeline.packed)
-            .ok()?;
-        let prefix = env.new_int_array(timeline.prefix.len() as i32).ok()?;
-        env.set_int_array_region(&prefix, 0, &timeline.prefix)
-            .ok()?;
+        let raw = read_endpoints(&env, &endpoints)?;
+        let (pairs, _) = raw.as_chunks::<2>();
+        java_timeline(&mut env, &build(pairs, scale, bin_ms)?).map(JObject::into_raw)
+    }))
+    .ok()
+    .flatten()
+    .unwrap_or(std::ptr::null_mut())
+}
+
+#[expect(
+    unsafe_code,
+    reason = "The JVM resolves this exact native method symbol"
+)]
+// SAFETY: This is the unique JNI name and matches the JVM static native declaration.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_nuvio_app_features_autosync_DesktopActivityTimeline_prepareNative<
+    'local,
+>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    endpoints: JLongArray<'local>,
+) -> jobject {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let raw = read_endpoints(&env, &endpoints)?;
+        let (pairs, _) = raw.as_chunks::<2>();
+        let (coarse, fine, starts) = prepare(pairs)?;
+        let coarse = java_timeline(&mut env, &coarse)?;
+        let fine = java_timeline(&mut env, &fine)?;
+        let sorted = env.new_long_array(starts.len() as i32).ok()?;
+        env.set_long_array_region(&sorted, 0, &starts).ok()?;
         env.new_object(
-            "com/nuvio/app/features/autosync/ActivityTimeline",
-            "([J[III)V",
-            &[
-                JValue::Object(&packed),
-                JValue::Object(&prefix),
-                JValue::Int(timeline.first),
-                JValue::Int(timeline.last),
-            ],
-        )
-        .ok()
-        .map(JObject::into_raw)
+            "com/nuvio/app/features/autosync/AutoSyncTimelineRetimer$PreparedActivity",
+            "(Lcom/nuvio/app/features/autosync/ActivityTimeline;Lcom/nuvio/app/features/autosync/ActivityTimeline;[J)V",
+            &[JValue::Object(&coarse), JValue::Object(&fine), JValue::Object(&sorted)],
+        ).ok().map(JObject::into_raw)
     }))
     .ok()
     .flatten()
@@ -214,5 +298,15 @@ mod tests {
         assert_eq!(result.prefix, [0, 1, 2]);
         assert!(build(&[[MAX_TIMELINE, MAX_TIMELINE + 1]], 1.0, 100).is_none());
         assert!(build(&[[0, 10]], 1.2, 100).is_none());
+    }
+
+    #[test]
+    fn prepares_both_resolutions_and_keeps_duplicate_nonnegative_starts() {
+        let cues = [[6300, 6500], [-200, -100], [6300, 6400], [30, 80]];
+        let (coarse, fine, starts) = prepare(&cues).unwrap();
+        assert_eq!(starts, [0, 30, 6300, 6300]);
+        assert_eq!(coarse.prefix, build(&cues, 1.0, 500).unwrap().prefix);
+        assert_eq!(fine.prefix, build(&cues, 1.0, 100).unwrap().prefix);
+        assert!(prepare(&cues[..3]).is_none());
     }
 }

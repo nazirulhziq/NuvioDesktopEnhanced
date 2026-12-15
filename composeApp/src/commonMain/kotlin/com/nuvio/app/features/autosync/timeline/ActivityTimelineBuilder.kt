@@ -88,3 +88,18 @@ fun activityTimelineForParity(intervals: String, scaleText: String, binMs: Long)
     return listOf(timeline.firstActive.toString(), timeline.lastActive.toString(),
         timeline.packed.joinToString(","), timeline.prefix.joinToString(","))
 }
+
+fun preparedUnitActivityForParity(intervals: String): List<String> {
+    val rows = intervals.split(';')
+    if (rows.size !in 4..2_048) return emptyList()
+    val starts = LongArray(rows.size) { index ->
+        val start = rows[index].substringBefore(':').toLongOrNull() ?: return emptyList()
+        start.coerceAtLeast(0L)
+    }
+    val coarse = activityTimelineForParity(intervals, "1.0", 500)
+    if (coarse.isEmpty()) return emptyList()
+    val fine = activityTimelineForParity(intervals, "1.0", 100)
+    if (fine.isEmpty()) return emptyList()
+    starts.sort()
+    return coarse + fine + starts.joinToString(",")
+}
