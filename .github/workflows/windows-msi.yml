@@ -125,7 +125,7 @@ jobs:
           $dist = 'composeApp/build/compose/binaries/main/app/NuvioRustTest'
           if (!(Test-Path "$dist/NuvioRustTest.exe")) { throw 'Missing portable launcher' }
           rustup update stable --no-self-update
-          foreach ($crate in 'm3u-playlist','xmltv-entities','xmltv-guide','srt-cues','webvtt-cues','ass-cues','ttml-cues','autosync-coarse','autosync-cue-match','autosync-timeline','autosync-ranking','autosync-fine','autosync-cue-centers','autosync-local-shift','autosync-match-summary','autosync-delay-validation','autosync-timing-application','autosync-sampled-candidates','autosync-sampled-votes','autosync-text-boundaries','autosync-arrow-timing','autosync-reference-groups','autosync-ass-output') {
+          foreach ($crate in 'm3u-playlist','xmltv-entities','xmltv-guide','srt-cues','webvtt-cues','ass-cues','ttml-cues','autosync-coarse','autosync-cue-match','autosync-timeline','autosync-ranking','autosync-fine','autosync-cue-centers','autosync-local-shift','autosync-match-summary','autosync-delay-validation','autosync-timing-application','autosync-sampled-candidates','autosync-sampled-votes','autosync-text-boundaries','autosync-arrow-timing','autosync-reference-groups','autosync-ass-output','autosync-arrow-output') {
             cargo +stable build --locked --release --manifest-path "rust/$crate/Cargo.toml" --target-dir target
             if ($LASTEXITCODE) { throw "Failed to compile $crate" }
             $dll = $crate.Replace('-','_') + '.dll'
@@ -138,7 +138,7 @@ jobs:
         shell: pwsh
         run: |
           $dist = (Resolve-Path 'composeApp/build/compose/binaries/main/app/NuvioRustTest').Path
-          $nativeLibraries = @("app/srt_cues.dll", "app/webvtt_cues.dll", "app/ass_cues.dll", "app/ttml_cues.dll", "app/autosync_coarse.dll", "app/autosync_cue_match.dll", "app/autosync_timeline.dll", "app/autosync_ranking.dll", "app/autosync_fine.dll", "app/autosync_cue_centers.dll", "app/autosync_local_shift.dll", "app/autosync_match_summary.dll", "app/autosync_delay_validation.dll", "app/autosync_timing_application.dll", "app/autosync_sampled_candidates.dll", "app/autosync_sampled_votes.dll", "app/autosync_text_boundaries.dll", "app/autosync_arrow_timing.dll", "app/autosync_reference_groups.dll", "app/autosync_ass_output.dll") | ForEach-Object { Join-Path $dist $_ }
+          $nativeLibraries = @("app/srt_cues.dll", "app/webvtt_cues.dll", "app/ass_cues.dll", "app/ttml_cues.dll", "app/autosync_coarse.dll", "app/autosync_cue_match.dll", "app/autosync_timeline.dll", "app/autosync_ranking.dll", "app/autosync_fine.dll", "app/autosync_cue_centers.dll", "app/autosync_local_shift.dll", "app/autosync_match_summary.dll", "app/autosync_delay_validation.dll", "app/autosync_timing_application.dll", "app/autosync_sampled_candidates.dll", "app/autosync_sampled_votes.dll", "app/autosync_text_boundaries.dll", "app/autosync_arrow_timing.dll", "app/autosync_reference_groups.dll", "app/autosync_ass_output.dll", "app/autosync_arrow_output.dll") | ForEach-Object { Join-Path $dist $_ }
           foreach ($engine in 'Rust','Kotlin','fallback') {
             $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP "nuvio-parser-check-$engine"
             $options = @('--check-parsers')
@@ -155,7 +155,7 @@ jobs:
               $results
               $mode = if ($engine -eq 'Kotlin') { 'Kotlin' } else { 'Rust' }
               if ($engine -ne 'Kotlin') {
-                foreach ($format in 'SRT', 'WebVTT', 'ASS', 'TTML', 'CoarseAlignment', 'CoarseSweep', 'CueMatching', 'ActivityTimeline', 'UnitActivity', 'CoarseRanking', 'FineRefinement', 'CueMatchCenters', 'LocalShiftFilter', 'CueMatchSummary', 'DelaySegmentValidation', 'CueTimingApplication', 'StructuralCoverage', 'SampledCandidates', 'SampledVotes', 'TextBoundaries', 'ArrowTiming', 'AssTiming', 'ReferenceGroups', 'AssOutput') {
+                foreach ($format in 'SRT', 'WebVTT', 'ASS', 'TTML', 'CoarseAlignment', 'CoarseSweep', 'CueMatching', 'ActivityTimeline', 'UnitActivity', 'CoarseRanking', 'FineRefinement', 'CueMatchCenters', 'LocalShiftFilter', 'CueMatchSummary', 'DelaySegmentValidation', 'CueTimingApplication', 'StructuralCoverage', 'SampledCandidates', 'SampledVotes', 'TextBoundaries', 'ArrowTiming', 'AssTiming', 'ReferenceGroups', 'AssOutput', 'ArrowOutput') {
                   if (!($results -match " $format $engine ")) { throw "Missing $format $engine result" }
                 }
               }

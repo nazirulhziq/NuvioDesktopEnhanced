@@ -30,47 +30,35 @@ internal object AutoSyncSubtitleTextRetimer {
 
     /** SRT and WebVTT: every `start --> end` line, keeping cue settings after the end time. */
     private fun retimeTimingLines(text: String, mapper: AutoSyncTimelineTimeMapper): String? {
-        val lines = text.split('\n').toMutableList()
+        val lines by lazy(LazyThreadSafetyMode.NONE) { text.split('\n') }
         val spans = scanArrowTimingForPlatform(text) ?: scanArrowTimingKotlin(lines)
         if (spans.isEmpty()) return null
-        val entries = spans.map { span ->
-            TimingEntry(span, span.start.ms, span.end.ms.coerceAtLeast(span.start.ms + 1L))
-        }
 
-        val queries = LongArray(entries.size * 2) { index ->
-            val entry = entries[index / 2]
-            if (index % 2 == 0) entry.originalStartMs else entry.originalEndMs
+        val queries = LongArray(spans.size * 2) { index ->
+            val span = spans[index / 2]
+            if (index % 2 == 0) span.start.ms else span.end.ms.coerceAtLeast(span.start.ms + 1L)
         }
         val mapped = mapper.map(queries)
-        entries.forEachIndexed { index, entry ->
-            entry.startMs = mapped[index * 2]
-            entry.endMs = mapped[index * 2 + 1].coerceAtLeast(entry.startMs + 1L)
+        val edits = LongArray(spans.size * ARROW_REWRITE_FIELDS)
+        spans.forEachIndexed { index, span ->
+            val offset = index * ARROW_REWRITE_FIELDS
+            edits[offset] = span.line.toLong()
+            edits[offset + 1] = span.startFrom.toLong()
+            edits[offset + 2] = span.startTo.toLong()
+            edits[offset + 3] = span.endFrom.toLong()
+            edits[offset + 4] = span.endTo.toLong()
+            edits[offset + 5] = queries[index * 2 + 1]
+            edits[offset + 6] = mapped[index * 2]
+            edits[offset + 7] = mapped[index * 2 + 1]
+            edits[offset + 8] = arrowStyle(span.start)
+            edits[offset + 9] = arrowStyle(span.end)
+            edits[offset + 10] = queries[index * 2]
         }
-        clampIntroducedOverlaps(entries)
-
-        entries.forEach { entry ->
-            val span = entry.span
-            val line = lines[span.line]
-            lines[span.line] = line.substring(0, span.startFrom) +
-                formatLike(entry.startMs, span.start) +
-                line.substring(span.startTo, span.endFrom) +
-                formatLike(entry.endMs, span.end) +
-                line.substring(span.endTo)
-        }
-        return lines.joinToString("\n")
+        return rewriteArrowOutputForPlatform(text, edits) ?: rewriteArrowOutputKotlin(lines, edits)
     }
 
-    /** A retimed cue that now runs into the next one is cut at its start, as long as the source did not overlap. */
-    private fun clampIntroducedOverlaps(entries: List<TimingEntry>) {
-        for (index in 0 until entries.lastIndex) {
-            val current = entries[index]
-            val next = entries[index + 1]
-            if (current.originalEndMs > next.originalStartMs) continue
-            if (current.endMs > next.startMs && next.startMs > current.startMs) {
-                current.endMs = next.startMs
-            }
-        }
-    }
+    private fun arrowStyle(timestamp: AutoSyncTextTimestamp): Long =
+        (if (timestamp.hasHours) 1L else 0L) or (if (timestamp.separator == '.') 2L else 0L)
 
     /** ASS/SSA: the Start and End fields of each Dialogue line in [Events]. */
     private fun retimeAss(text: String, mapper: AutoSyncTimelineTimeMapper): String? {
@@ -93,24 +81,4 @@ internal object AutoSyncSubtitleTextRetimer {
         }
         return rewriteAssOutputForPlatform(text, edits) ?: rewriteAssOutputKotlin(text, edits)
     }
-
-    /** Keeps the decimal separator and includes hours when present or needed. */
-    private fun formatLike(ms: Long, original: AutoSyncTextTimestamp): String {
-        val hours = ms / 3_600_000L
-        val minutes = (ms / 60_000L) % 60L
-        val seconds = (ms / 1_000L) % 60L
-        val millis = ms % 1_000L
-        val clock = "${minutes.pad(2)}:${seconds.pad(2)}${original.separator}${millis.pad(3)}"
-        return if (original.hasHours || hours > 0L) "${hours.pad(2)}:$clock" else clock
-    }
-
-    private fun Long.pad(width: Int): String = toString().padStart(width, '0')
-
-    private class TimingEntry(
-        val span: ArrowTimingSpan,
-        val originalStartMs: Long,
-        val originalEndMs: Long,
-        var startMs: Long = 0,
-        var endMs: Long = 0,
-    )
 }
