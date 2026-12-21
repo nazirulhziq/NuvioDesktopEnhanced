@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/assoutput",
+  "unit": "AssOutput.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-ass-output",
+  "exports": [
+    {
+      "name": "assOutputForParity",
+      "file": "AssOutput.kt",
+      "line": 41,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "editText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<String>",
+      "prototype": "com.nuvio.app.features.autosync.AssOutputKt.assOutputForParity(String text, String editText)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

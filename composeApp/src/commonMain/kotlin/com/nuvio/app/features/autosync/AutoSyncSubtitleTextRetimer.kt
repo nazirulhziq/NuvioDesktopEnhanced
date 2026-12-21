@@ -12,7 +12,6 @@ internal object AutoSyncSubtitleTextRetimer {
     private val ttmlRegex = Regex("""<tt[\s>]""", RegexOption.IGNORE_CASE)
     private val assEventsHeaderRegex =
         Regex("""^[ \t]*\[Events\][ \t]*$""", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
-    private const val ASS_MIN_DURATION_MS = 10L
 
     fun retime(body: String, timeline: AutoSyncTimelineRetimeResult): String? {
         val text = body
@@ -82,30 +81,17 @@ internal object AutoSyncSubtitleTextRetimer {
             if (index % 2 == 0) entry.startMs else entry.endMs.coerceAtLeast(entry.startMs + 1L)
         }
         val mapped = mapper.map(queries)
-        return buildString(text.length) {
-            var cursor = 0
-            fun replace(from: Int, to: Int, time: Long) {
-                append(text, cursor, from)
-                append(formatAss(time))
-                cursor = to
-            }
-            entries.forEachIndexed { index, entry ->
-                val start = mapped[index * 2]
-                val end = mapped[index * 2 + 1].coerceAtLeast(start + ASS_MIN_DURATION_MS)
-                when {
-                    entry.startFrom == entry.endFrom -> replace(entry.endFrom, entry.endTo, end)
-                    entry.startFrom < entry.endFrom -> {
-                        replace(entry.startFrom, entry.startTo, start)
-                        replace(entry.endFrom, entry.endTo, end)
-                    }
-                    else -> {
-                        replace(entry.endFrom, entry.endTo, end)
-                        replace(entry.startFrom, entry.startTo, start)
-                    }
-                }
-            }
-            append(text, cursor, text.length)
+        val edits = LongArray(entries.size * ASS_REWRITE_FIELDS)
+        entries.forEachIndexed { index, entry ->
+            val offset = index * ASS_REWRITE_FIELDS
+            edits[offset] = entry.startFrom.toLong()
+            edits[offset + 1] = entry.startTo.toLong()
+            edits[offset + 2] = entry.endFrom.toLong()
+            edits[offset + 3] = entry.endTo.toLong()
+            edits[offset + 4] = mapped[index * 2]
+            edits[offset + 5] = mapped[index * 2 + 1]
         }
+        return rewriteAssOutputForPlatform(text, edits) ?: rewriteAssOutputKotlin(text, edits)
     }
 
     /** Keeps the decimal separator and includes hours when present or needed. */
@@ -116,13 +102,6 @@ internal object AutoSyncSubtitleTextRetimer {
         val millis = ms % 1_000L
         val clock = "${minutes.pad(2)}:${seconds.pad(2)}${original.separator}${millis.pad(3)}"
         return if (original.hasHours || hours > 0L) "${hours.pad(2)}:$clock" else clock
-    }
-
-    /** ASS time: `H:MM:SS.CC`, rounded to centiseconds. */
-    private fun formatAss(ms: Long): String {
-        val centis = (ms + 5L) / 10L
-        return "${centis / 360_000L}:${((centis / 6_000L) % 60L).pad(2)}:" +
-            "${((centis / 100L) % 60L).pad(2)}.${(centis % 100L).pad(2)}"
     }
 
     private fun Long.pad(width: Int): String = toString().padStart(width, '0')
