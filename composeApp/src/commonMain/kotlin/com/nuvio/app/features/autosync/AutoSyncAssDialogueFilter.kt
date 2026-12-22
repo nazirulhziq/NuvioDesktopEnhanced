@@ -18,22 +18,6 @@ import com.nuvio.app.features.player.SubtitleSyncCue
  */
 internal object AutoSyncAssDialogueFilter {
     private const val MIN_DIALOGUE_EVENTS = 20
-    private const val TYPESET_STYLE_RATIO = 0.5
-
-    private val nonDialogueName = Regex(
-        """(?:^|[^a-z])(?:signs?|songs?|lyrics?|karaoke|kara|kfx|fx|op|ed|opening|ending|insert|""" +
-            """romaji|kanji|title|eyecatch|preview|next|logo|credits?|staff|notes?|tl ?note|""" +
-            """typeset|ts|ruby|furigana|screen|text)(?:$|[^a-z])""",
-    )
-    private val dialogueName = Regex(
-        """(?:^|[^a-z])(?:default|main|dialog|dialogue|dial|italics?|flashback|thoughts?|""" +
-            """internal|narrat\w*|overlap|top|alt|sub|subs|subtitles?)(?:$|[^a-z])""",
-    )
-
-    // Override tags that place, animate, clip or draw text: typesetting, not dialogue.
-    private val typesetTag = Regex(
-        """\\(?:pos|move|org|i?clip)\s*\(|\\t\s*\(|\\p[1-9]|\\[kK][fo]?\d|\\fr[xyz]?-?\d|\\fa[xy]""",
-    )
 
     internal data class Style(val name: String, val alignment: Int?)
 
@@ -52,16 +36,11 @@ internal object AutoSyncAssDialogueFilter {
      */
     fun dialogueEvents(events: List<Event>, styles: List<Style>): List<Event> {
         if (events.size < MIN_DIALOGUE_EVENTS) return events
-        val stylesByName = styles.associateBy { it.name.lowercase() }
-        val eventsByStyle = events.groupBy { it.style.lowercase() }
-        val dialogueStyles = eventsByStyle
-            .filter { (style, styleEvents) ->
-                isDialogueStyle(style, stylesByName[style], styleEvents)
-            }
-            .keys
-        val dialogue = events.filter { event ->
-            event.style.lowercase() in dialogueStyles && isDialogueEvent(event)
-        }
+        val alignments = styles.associate { it.name.lowercase() to it.alignment }
+        val texts = events.map { it.rawText }
+        val typeset = markAssTypesetForPlatform(texts)
+            ?: BooleanArray(texts.size) { assTypesetForParity(texts[it]) }
+        val dialogue = selectAssDialogue(events, alignments, typeset, Event::style, Event::name, Event::effect)
         return if (dialogue.size < MIN_DIALOGUE_EVENTS) events else dialogue
     }
 
@@ -79,24 +58,4 @@ internal object AutoSyncAssDialogueFilter {
     ): List<SubtitleSyncCue> =
         filterIndexedAssDialogueForPlatform(cues, estimatedEndStartsMs)
             ?: filterIndexedAssDialogueKotlin(cues, { it.startTimeMs }, { it.endTimeMs }, { it.startTimeMs in estimatedEndStartsMs })
-
-    private fun isDialogueStyle(name: String, style: Style?, events: List<Event>): Boolean {
-        val namedDialogue = dialogueName.containsMatchIn(name)
-        if (!namedDialogue && nonDialogueName.containsMatchIn(name)) return false
-        // Numpad alignment: 4-6 is the middle row, where dialogue is not placed.
-        if (!namedDialogue && style?.alignment in 4..6) return false
-        val typeset = events.count { typesetTag.containsMatchIn(it.rawText) }
-        return typeset < events.size * TYPESET_STYLE_RATIO
-    }
-
-    private fun isDialogueEvent(event: Event): Boolean {
-        if (event.effect.isNotBlank()) return false
-        val actor = event.name.lowercase()
-        if (actor.isNotEmpty() && !dialogueName.containsMatchIn(actor) &&
-            nonDialogueName.containsMatchIn(actor)
-        ) {
-            return false
-        }
-        return !typesetTag.containsMatchIn(event.rawText)
-    }
 }

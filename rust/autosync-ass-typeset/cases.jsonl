@@ -1,0 +1,568 @@
+{"fn":"assTypesetForParity","args":["\ud83d\ude00tab\tseparated"],"ok":false}
+{"fn":"assTypesetForParity","args":["ns:key.path"],"ok":false}
+{"fn":"assTypesetForParity","args":["ab"],"ok":false}
+{"fn":"assTypesetForParity","args":["Hello World"],"ok":false}
+{"fn":"assTypesetForParity","args":["﻿bom"],"ok":false}
+{"fn":"assTypesetForParity","args":[""],"ok":false}
+{"fn":"assTypesetForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":["a.b.c"],"ok":false}
+{"fn":"assTypesetForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix日本語のテキスト"],"ok":false}
+{"fn":"assTypesetForParity","args":["日本語のテキストab"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\ude00"],"ok":false}
+{"fn":"assTypesetForParity","args":["  padded  "],"ok":false}
+{"fn":"assTypesetForParity","args":["İstanbul"],"ok":false}
+{"fn":"assTypesetForParity","args":[".leading"],"ok":false}
+{"fn":"assTypesetForParity","args":["ΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"assTypesetForParity","args":["HELLO日本語のテキスト"],"ok":false}
+{"fn":"assTypesetForParity","args":["a..ba:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["abc"],"ok":false}
+{"fn":"assTypesetForParity","args":["a\ud83d\ude00b\ud83d\ude00ca\ud83d\ude00b\ud83d\ude00c"],"ok":false}
+{"fn":"assTypesetForParity","args":["line1\nline2"],"ok":false}
+{"fn":"assTypesetForParity","args":["trailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["é"],"ok":false}
+{"fn":"assTypesetForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mixns:key.path"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparated"],"ok":false}
+{"fn":"assTypesetForParity","args":["日本語のテキストemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":[".leadingabc"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["日本語のテキスト"],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["straße"],"ok":false}
+{"fn":"assTypesetForParity","args":["HELLOabc"],"ok":false}
+{"fn":"assTypesetForParity","args":["line1\nline2ΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"assTypesetForParity","args":["ünïcödé"],"ok":false}
+{"fn":"assTypesetForParity","args":["  padded  a\ud83d\ude00b\ud83d\ude00c"],"ok":false}
+{"fn":"assTypesetForParity","args":["İstanbultrailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["HELLO"],"ok":false}
+{"fn":"assTypesetForParity","args":["a\ud83d\ude00b\ud83d\ude00c"],"ok":false}
+{"fn":"assTypesetForParity","args":["{name} has {count} items"],"ok":false}
+{"fn":"assTypesetForParity","args":["a.b.cline1\nline2"],"ok":false}
+{"fn":"assTypesetForParity","args":["ΣΊΣΥΦΟΣa\ud83d\ude00b\ud83d\ude00c"],"ok":false}
+{"fn":"assTypesetForParity","args":[".leading日本語のテキスト"],"ok":false}
+{"fn":"assTypesetForParity","args":["helloline1\nline2"],"ok":false}
+{"fn":"assTypesetForParity","args":["abcns:key.path"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.tskey_name-1"],"ok":false}
+{"fn":"assTypesetForParity","args":["a"],"ok":false}
+{"fn":"assTypesetForParity","args":[":"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\ude00ab"],"ok":false}
+{"fn":"assTypesetForParity","args":["abca.b.c"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.ts./x/**/*.json"],"ok":false}
+{"fn":"assTypesetForParity","args":["a..b"],"ok":false}
+{"fn":"assTypesetForParity","args":["  padded  é"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\ude00src/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["{name} has {count} itemstrailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:c.leading"],"ok":false}
+{"fn":"assTypesetForParity","args":["./x/**/*.json"],"ok":false}
+{"fn":"assTypesetForParity","args":["abab"],"ok":false}
+{"fn":"assTypesetForParity","args":["  padded  a"],"ok":false}
+{"fn":"assTypesetForParity","args":["hello world"],"ok":false}
+{"fn":"assTypesetForParity","args":["ns:key.pathΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"assTypesetForParity","args":["key_name-1"],"ok":false}
+{"fn":"assTypesetForParity","args":["straßeİstanbul"],"ok":false}
+{"fn":"assTypesetForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix./x/**/*.json"],"ok":false}
+{"fn":"assTypesetForParity","args":[".leadingİstanbul"],"ok":false}
+{"fn":"assTypesetForParity","args":["éa:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\ude00\ud83d\ude00"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparatedtrailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:cstraße"],"ok":false}
+{"fn":"assTypesetForParity","args":["{name} has {count} itemsab"],"ok":false}
+{"fn":"assTypesetForParity","args":["straßekey_name-1"],"ok":false}
+{"fn":"assTypesetForParity","args":["absrc/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["Hello Worldİstanbul"],"ok":false}
+{"fn":"assTypesetForParity","args":["İstanbul\ud83d\ude00"],"ok":false}
+{"fn":"assTypesetForParity","args":["key_name-1src/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["hello worldİstanbul"],"ok":false}
+{"fn":"assTypesetForParity","args":["İstanbulemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":["hellons:key.path"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparated:"],"ok":false}
+{"fn":"assTypesetForParity","args":["abemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:chello world"],"ok":false}
+{"fn":"assTypesetForParity","args":["日本語のテキストabc"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparated  padded  "],"ok":false}
+{"fn":"assTypesetForParity","args":["hello"],"ok":false}
+{"fn":"assTypesetForParity","args":["a  padded  "],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.tsabc"],"ok":false}
+{"fn":"assTypesetForParity","args":["a.b.cHELLO"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.tsemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":["﻿bomsrc/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["  padded  \ud83d\ude00"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparatedsrc/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["﻿bomtrailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["日本語のテキストünïcödé"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\ude00a"],"ok":false}
+{"fn":"assTypesetForParity","args":["﻿boma"],"ok":false}
+{"fn":"assTypesetForParity","args":["./x/**/*.json﻿bom"],"ok":false}
+{"fn":"assTypesetForParity","args":["  padded  key_name-1"],"ok":false}
+{"fn":"assTypesetForParity","args":["{name} has {count} itemsa"],"ok":false}
+{"fn":"assTypesetForParity","args":["hello./x/**/*.json"],"ok":false}
+{"fn":"assTypesetForParity","args":["./x/**/*.jsontrailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:csrc/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["HELLOünïcödé"],"ok":false}
+{"fn":"assTypesetForParity","args":["éHello World"],"ok":false}
+{"fn":"assTypesetForParity","args":["HELLOab"],"ok":false}
+{"fn":"assTypesetForParity","args":["abtab\tseparated"],"ok":false}
+{"fn":"assTypesetForParity","args":[":\ud83d\ude00"],"ok":false}
+{"fn":"assTypesetForParity","args":["trailing.hello"],"ok":false}
+{"fn":"assTypesetForParity","args":["aemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":["ΣΊΣΥΦΟΣ.leading"],"ok":false}
+{"fn":"assTypesetForParity","args":["a..b{name} has {count} items"],"ok":false}
+{"fn":"assTypesetForParity","args":["./x/**/*.jsonemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":[":.leading"],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:c\ud83d\ude00"],"ok":false}
+{"fn":"assTypesetForParity","args":["é日本語のテキスト"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparatedtab\tseparated"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.tsa:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":[".leadingab"],"ok":false}
+{"fn":"assTypesetForParity","args":["{name} has {count} items{name} has {count} items"],"ok":false}
+{"fn":"assTypesetForParity","args":[":ab"],"ok":false}
+{"fn":"assTypesetForParity","args":["ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\ude00a..b"],"ok":false}
+{"fn":"assTypesetForParity","args":["hello worldsrc/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["{name} has {count} itemshello world"],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:c:"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\ude00ünïcödé"],"ok":false}
+{"fn":"assTypesetForParity","args":["ünïcödéΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"assTypesetForParity","args":["line1\nline2hello"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparatedHello World"],"ok":false}
+{"fn":"assTypesetForParity","args":["ünïcödéa"],"ok":false}
+{"fn":"assTypesetForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mixtrailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["﻿bomHello World"],"ok":false}
+{"fn":"assTypesetForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix﻿bom"],"ok":false}
+{"fn":"assTypesetForParity","args":["key_name-1ab"],"ok":false}
+{"fn":"assTypesetForParity","args":["{name} has {count} itemsa:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:ca:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["a..btab\tseparated"],"ok":false}
+{"fn":"assTypesetForParity","args":["İstanbulabc"],"ok":false}
+{"fn":"assTypesetForParity","args":["﻿bom\ud83d\ude00"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.ts{name} has {count} items"],"ok":false}
+{"fn":"assTypesetForParity","args":["İstanbulsrc/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["HELLO﻿bom"],"ok":false}
+{"fn":"assTypesetForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mixhello"],"ok":false}
+{"fn":"assTypesetForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mixa:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["éünïcödé"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.tssrc/a/b.ts"],"ok":false}
+{"fn":"assTypesetForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mixİstanbul"],"ok":false}
+{"fn":"assTypesetForParity","args":["ab\ud83d\ude00"],"ok":false}
+{"fn":"assTypesetForParity","args":["hello worldΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparatedab"],"ok":false}
+{"fn":"assTypesetForParity","args":["Hello Worldé"],"ok":false}
+{"fn":"assTypesetForParity","args":["./x/**/*.json:"],"ok":false}
+{"fn":"assTypesetForParity","args":["a..bemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":["日本語のテキストa"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.tshello world"],"ok":false}
+{"fn":"assTypesetForParity","args":["ünïcödé{name} has {count} items"],"ok":false}
+{"fn":"assTypesetForParity","args":["abc:"],"ok":false}
+{"fn":"assTypesetForParity","args":["straßea.b.c"],"ok":false}
+{"fn":"assTypesetForParity","args":["Hello Worldline1\nline2"],"ok":false}
+{"fn":"assTypesetForParity","args":["./x/**/*.jsona.b.c"],"ok":false}
+{"fn":"assTypesetForParity","args":["straßeline1\nline2"],"ok":false}
+{"fn":"assTypesetForParity","args":["ünïcödéé"],"ok":false}
+{"fn":"assTypesetForParity","args":["İstanbulkey_name-1"],"ok":false}
+{"fn":"assTypesetForParity","args":["hellohello world"],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:c./x/**/*.json"],"ok":false}
+{"fn":"assTypesetForParity","args":["éΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"assTypesetForParity","args":["HELLO./x/**/*.json"],"ok":false}
+{"fn":"assTypesetForParity","args":["hello worlda.b.c"],"ok":false}
+{"fn":"assTypesetForParity","args":["trailing.a\ud83d\ude00b\ud83d\ude00c"],"ok":false}
+{"fn":"assTypesetForParity","args":["ΣΊΣΥΦΟΣstraße"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.tstrailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["key_name-1﻿bom"],"ok":false}
+{"fn":"assTypesetForParity","args":["a\ud83d\ude00b\ud83d\ude00cemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":["ns:key.patha"],"ok":false}
+{"fn":"assTypesetForParity","args":["./x/**/*.jsontab\tseparated"],"ok":false}
+{"fn":"assTypesetForParity","args":["hello world.leading"],"ok":false}
+{"fn":"assTypesetForParity","args":["Hello Worlda:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparated\ud83d\ude00"],"ok":false}
+{"fn":"assTypesetForParity","args":["﻿bom﻿bom"],"ok":false}
+{"fn":"assTypesetForParity","args":["tab\tseparatedΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"assTypesetForParity","args":["{name} has {count} itemshello"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\ude00  padded  "],"ok":false}
+{"fn":"assTypesetForParity","args":["HELLOtrailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["abcline1\nline2"],"ok":false}
+{"fn":"assTypesetForParity","args":[".leadinga:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["ab﻿bom"],"ok":false}
+{"fn":"assTypesetForParity","args":["a:b:c﻿bom"],"ok":false}
+{"fn":"assTypesetForParity","args":["İstanbulHello World"],"ok":false}
+{"fn":"assTypesetForParity","args":["éhello world"],"ok":false}
+{"fn":"assTypesetForParity","args":["key_name-1a:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["  padded  日本語のテキスト"],"ok":false}
+{"fn":"assTypesetForParity","args":["./x/**/*.jsonΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"assTypesetForParity","args":["a..bHELLO"],"ok":false}
+{"fn":"assTypesetForParity","args":[".leadinghello"],"ok":false}
+{"fn":"assTypesetForParity","args":["abc日本語のテキスト"],"ok":false}
+{"fn":"assTypesetForParity","args":[".leadingHELLO"],"ok":false}
+{"fn":"assTypesetForParity","args":["abca:b:c"],"ok":false}
+{"fn":"assTypesetForParity","args":["line1\nline2a"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\ude00emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"assTypesetForParity","args":["abctrailing."],"ok":false}
+{"fn":"assTypesetForParity","args":["aünïcödé"],"ok":false}
+{"fn":"assTypesetForParity","args":["a.b.ca.b.c"],"ok":false}
+{"fn":"assTypesetForParity","args":["src/a/b.tsa.b.c"],"ok":false}
+{"fn":"assTypesetForParity","args":["héllo wörld"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udc4d\ud83c\udffd thumbs"],"ok":false}
+{"fn":"assTypesetForParity","args":["日本語"],"ok":false}
+{"fn":"assTypesetForParity","args":["ılık ırmak"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":false}
+{"fn":"assTypesetForParity","args":["a b"],"ok":false}
+{"fn":"assTypesetForParity","args":["a\ud83d\ude00b"],"ok":false}
+{"fn":"assTypesetForParity","args":["a²b x½ y①"],"ok":false}
+{"fn":"assTypesetForParity","args":["aⅠb Ⅻ"],"ok":false}
+{"fn":"assTypesetForParity","args":["a\ud801\udc00b \ud835\udc00bc"],"ok":false}
+{"fn":"assTypesetForParity","args":["कि ٣٤"],"ok":false}
+{"fn":"assTypesetForParity","args":["Iı İi"],"ok":false}
+{"fn":"assTypesetForParity","args":["K K k"],"ok":false}
+{"fn":"assTypesetForParity","args":["ſ s S"],"ok":false}
+{"fn":"assTypesetForParity","args":["x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67"],"ok":false}
+{"fn":"assTypesetForParity","args":["a b c　d"],"ok":false}
+{"fn":"assTypesetForParity","args":["١٢٣ ٤٥"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud835\udfd8\ud835\udfd9 ²³"],"ok":false}
+{"fn":"assTypesetForParity","args":["snake_case foo-bar o'neil"],"ok":false}
+{"fn":"assTypesetForParity","args":["ǅungla Ǆ"],"ok":false}
+{"fn":"assTypesetForParity","args":["one\r\ntwo threefour"],"ok":false}
+{"fn":"assTypesetForParity","args":["café café"],"ok":false}
+{"fn":"assTypesetForParity","args":["ΣΑΣ σας ς"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pos} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\move} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\movefoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\org} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\orgfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clip} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\clipfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclip} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\iclipfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\tfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\p} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\pfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\k} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\K} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Kfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kf} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\kffoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Ko} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Kofoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr-2} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fr} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx-2} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frx} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frxfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry-2} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fry} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fryfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz-2} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frz} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frzfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax-2} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax } 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax\t} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax\u000b} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax } 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax١} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax)} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fax} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faxfoo(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay1} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay0} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay-2} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay } 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay\t} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay\u000b} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay } 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay١} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay)} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fay} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\fayfoo(} 中文"],"ok":true}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frw} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\frwfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZ} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\faZfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POS} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\POSfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posx} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\posxfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\N} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\Nfoo(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i1} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i0} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i-2} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i\t} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i\u000b} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i } 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i(} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i١} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i)} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\i} 中文"],"ok":false}
+{"fn":"assTypesetForParity","args":["\ud83d\udfe2{\\ifoo(} 中文"],"ok":false}
