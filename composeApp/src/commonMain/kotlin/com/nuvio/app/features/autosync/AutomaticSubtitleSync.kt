@@ -20,7 +20,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlin.math.abs
-import kotlin.math.exp
 import kotlin.math.roundToLong
 
 internal val autoSyncCpuDispatcher = Dispatchers.Default.limitedParallelism(2)
@@ -56,12 +55,6 @@ internal object AutomaticSubtitleSync {
     private const val ASYMMETRIC_CHECKPOINT_MAX_GROUP_COST = 0.20
     private const val ASYMMETRIC_CHECKPOINT_MIN_REFERENCE_RATIO = 1.15
     private const val ASYMMETRIC_CHECKPOINT_MAX_TARGET_SKIP_RUN = 2
-
-    // Scheduling-only reference pre-ranker. It never accepts/rejects a match.
-    private const val CHEAP_REFERENCE_SAMPLE_CUES = 24
-    private const val CHEAP_TARGET_SAMPLE_CUES = 32
-    private const val CHEAP_REFERENCE_OFFSET_CANDIDATES = 4
-    private const val CHEAP_REFERENCE_MATCH_TOLERANCE_MS = 1_800L
 
     private const val FALLBACK_CANDIDATE_POLL_MS = 250L
     private const val FALLBACK_CANDIDATE_WAIT_MS = 10_000L
@@ -1256,119 +1249,19 @@ internal object AutomaticSubtitleSync {
         return cueRatio * 0.60 + spanRatio * 0.32 + nonSdhBonus
     }
 
+    // Scheduling-only reference pre-ranker. It never accepts or rejects a match.
     private fun cheapReferenceAffinity(
         reference: List<SubtitleSyncCue>,
         target: List<SubtitleSyncCue>,
     ): Double {
         if (reference.size < 4 || target.size < 4) return 0.0
-
-        val referenceSample = evenlySampleCues(reference, CHEAP_REFERENCE_SAMPLE_CUES)
-        val targetSample = evenlySampleCues(target, CHEAP_TARGET_SAMPLE_CUES)
-        if (referenceSample.isEmpty() || targetSample.isEmpty()) return 0.0
-
-        val scales = mutableListOf(
-            1.0,
-            25.0 / 23.976,
-            23.976 / 25.0,
-            25.0 / 24.0,
-            24.0 / 25.0,
-            24.0 / 23.976,
-            23.976 / 24.0,
-        )
-
-        val referenceSpan = reference.last().startTimeMs - reference.first().startTimeMs
-        val targetSpan = target.last().startTimeMs - target.first().startTimeMs
-        if (referenceSpan > 0L && targetSpan > 0L) {
-            val observedScale = referenceSpan.toDouble() / targetSpan.toDouble()
-            if (
-                observedScale.isFinite() &&
-                observedScale in 0.94..1.06 &&
-                scales.none { abs(it - observedScale) < 0.00035 }
-            ) {
-                scales += observedScale
-            }
-        }
-
-        var bestScore = 0.0
-        for (scale in scales) {
-            val offsets = LinkedHashSet<Long>()
-
-            for (anchor in 0 until CHEAP_REFERENCE_OFFSET_CANDIDATES) {
-                val referenceIndex =
-                    (anchor.toLong() * referenceSample.lastIndex /
-                        (CHEAP_REFERENCE_OFFSET_CANDIDATES - 1)).toInt()
-                val targetIndex =
-                    (anchor.toLong() * targetSample.lastIndex /
-                        (CHEAP_REFERENCE_OFFSET_CANDIDATES - 1)).toInt()
-
-                offsets += referenceSample[referenceIndex].startTimeMs -
-                    (targetSample[targetIndex].startTimeMs.toDouble() * scale).roundToLong()
-            }
-
-            for (offsetMs in offsets) {
-                var hits = 0
-                var residualTotal = 0L
-
-                for (cue in targetSample) {
-                    val shiftedStart =
-                        (cue.startTimeMs.toDouble() * scale).roundToLong() + offsetMs
-                    val insertion = lowerBoundCueStart(reference, shiftedStart)
-
-                    var nearest = Long.MAX_VALUE
-                    if (insertion < reference.size) {
-                        nearest = abs(reference[insertion].startTimeMs - shiftedStart)
-                    }
-                    if (insertion > 0) {
-                        nearest = minOf(
-                            nearest,
-                            abs(reference[insertion - 1].startTimeMs - shiftedStart),
-                        )
-                    }
-
-                    if (nearest <= CHEAP_REFERENCE_MATCH_TOLERANCE_MS) {
-                        hits++
-                        residualTotal += nearest
-                    }
-                }
-
-                if (hits == 0) continue
-                val participation = hits.toDouble() / targetSample.size.toDouble()
-                val meanResidual = residualTotal.toDouble() / hits.toDouble()
-                val residualScore = exp(-meanResidual / 900.0)
-                val score = participation * 0.80 + residualScore * 0.20
-                if (score > bestScore) bestScore = score
-            }
-        }
-
-        return bestScore.coerceIn(0.0, 1.0)
-    }
-
-    private fun evenlySampleCues(
-        cues: List<SubtitleSyncCue>,
-        maxSamples: Int,
-    ): List<SubtitleSyncCue> {
-        if (cues.size <= maxSamples) return cues
-        if (maxSamples <= 1) return listOf(cues.first())
-
-        val lastIndex = cues.lastIndex
-        return (0 until maxSamples)
-            .map { sampleIndex ->
-                cues[(sampleIndex.toLong() * lastIndex / (maxSamples - 1)).toInt()]
-            }
-            .distinctBy { it.startTimeMs }
-    }
-
-    private fun lowerBoundCueStart(
-        cues: List<SubtitleSyncCue>,
-        timeMs: Long,
-    ): Int {
-        var low = 0
-        var high = cues.size
-        while (low < high) {
-            val middle = (low + high) ushr 1
-            if (cues[middle].startTimeMs < timeMs) low = middle + 1 else high = middle
-        }
-        return low
+        val referenceStarts = LongArray(reference.size)
+        val targetStarts = LongArray(target.size)
+        reference.forEachIndexed { index, cue -> referenceStarts[index] = cue.startTimeMs }
+        target.forEachIndexed { index, cue -> targetStarts[index] = cue.startTimeMs }
+        val evidence = referenceAffinityEvidenceForPlatform(referenceStarts, targetStarts)
+            ?: referenceAffinityEvidenceKotlin(referenceStarts, targetStarts)
+        return scoreReferenceAffinity(evidence)
     }
 
     private suspend fun loadSelectedSubtitle(

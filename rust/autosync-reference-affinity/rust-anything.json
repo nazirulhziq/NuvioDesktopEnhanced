@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/referenceaffinity",
+  "unit": "ReferenceAffinity.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-reference-affinity",
+  "exports": [
+    {
+      "name": "referenceAffinityForParity",
+      "file": "ReferenceAffinity.kt",
+      "line": 81,
+      "params": [
+        {
+          "name": "reference",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "target",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<Long>",
+      "prototype": "com.nuvio.app.features.autosync.ReferenceAffinityKt.referenceAffinityForParity(String reference, String target)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}
