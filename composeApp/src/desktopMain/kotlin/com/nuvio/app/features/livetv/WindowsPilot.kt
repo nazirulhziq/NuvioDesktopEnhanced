@@ -14,7 +14,7 @@ internal object WindowsPilot {
 
     fun configure(args: Array<String>) {
         if ("--kotlin" in args) engine = "Kotlin"
-        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt", "ass", "ttml", "autosync.coarse", "autosync.match", "autosync.timeline", "autosync.ranking", "autosync.fine", "autosync.centers", "autosync.localshift", "autosync.summary", "autosync.delayvalidation", "autosync.timing", "autosync.coverage", "autosync.sweep", "autosync.unitactivity", "autosync.sampledcandidates", "autosync.sampledvotes", "autosync.textboundaries", "autosync.arrowtiming", "autosync.asstiming", "autosync.referencegroups", "autosync.assoutput", "autosync.arrowoutput")) {
+        for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt", "ass", "ttml", "autosync.coarse", "autosync.match", "autosync.timeline", "autosync.ranking", "autosync.fine", "autosync.centers", "autosync.localshift", "autosync.summary", "autosync.delayvalidation", "autosync.timing", "autosync.coverage", "autosync.sweep", "autosync.unitactivity", "autosync.sampledcandidates", "autosync.sampledvotes", "autosync.textboundaries", "autosync.arrowtiming", "autosync.asstiming", "autosync.referencegroups", "autosync.assoutput", "autosync.arrowoutput", "autosync.indexedassdialogue")) {
             System.setProperty("nuvio.$key.rust", if (engine == "Rust") "on" else "off")
         }
     }
@@ -81,6 +81,7 @@ internal object WindowsPilot {
         com.nuvio.app.features.autosync.verifyReferenceGroupsPilot()
         com.nuvio.app.features.autosync.verifyAssOutputPilot()
         com.nuvio.app.features.autosync.verifyArrowOutputPilot()
+        com.nuvio.app.features.autosync.verifyIndexedAssDialoguePilot()
         com.nuvio.app.features.autosync.verifyCoarseRankingPilot()
         com.nuvio.app.features.autosync.verifyFineActivityPilot()
         com.nuvio.app.features.autosync.verifyCueMatchCentersPilot()

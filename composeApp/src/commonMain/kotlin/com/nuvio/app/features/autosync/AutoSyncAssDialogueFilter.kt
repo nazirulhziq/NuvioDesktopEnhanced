@@ -19,10 +19,6 @@ import com.nuvio.app.features.player.SubtitleSyncCue
 internal object AutoSyncAssDialogueFilter {
     private const val MIN_DIALOGUE_EVENTS = 20
     private const val TYPESET_STYLE_RATIO = 0.5
-    private const val MIN_DIALOGUE_DURATION_MS = 300L
-    private const val MAX_DIALOGUE_DURATION_MS = 12_000L
-    private const val BURST_WINDOW_MS = 1_000L
-    private const val BURST_MIN_STARTS = 5
 
     private val nonDialogueName = Regex(
         """(?:^|[^a-z])(?:signs?|songs?|lyrics?|karaoke|kara|kfx|fx|op|ed|opening|ending|insert|""" +
@@ -80,30 +76,9 @@ internal object AutoSyncAssDialogueFilter {
     fun indexedDialogueCues(
         cues: List<SubtitleSyncCue>,
         estimatedEndStartsMs: Set<Long>,
-    ): List<SubtitleSyncCue> {
-        if (cues.size < MIN_DIALOGUE_EVENTS) return cues
-        val sorted = cues.sortedBy { it.startTimeMs }
-        val starts = LongArray(sorted.size) { sorted[it].startTimeMs }
-        val dialogue = sorted.filterIndexed { index, cue ->
-            val durationMs = cue.endTimeMs - cue.startTimeMs
-            val explicit = cue.startTimeMs !in estimatedEndStartsMs
-            if (explicit && durationMs !in MIN_DIALOGUE_DURATION_MS..MAX_DIALOGUE_DURATION_MS) {
-                return@filterIndexed false
-            }
-            startsWithin(starts, index, BURST_WINDOW_MS) < BURST_MIN_STARTS
-        }
-        return if (dialogue.size < MIN_DIALOGUE_EVENTS) cues else dialogue
-    }
-
-    /** How many of the sorted [starts] lie within [radiusMs] of the one at [index], itself included. */
-    private fun startsWithin(starts: LongArray, index: Int, radiusMs: Long): Int {
-        val center = starts[index]
-        var first = index
-        while (first > 0 && center - starts[first - 1] <= radiusMs) first--
-        var last = index
-        while (last < starts.lastIndex && starts[last + 1] - center <= radiusMs) last++
-        return last - first + 1
-    }
+    ): List<SubtitleSyncCue> =
+        filterIndexedAssDialogueForPlatform(cues, estimatedEndStartsMs)
+            ?: filterIndexedAssDialogueKotlin(cues, { it.startTimeMs }, { it.endTimeMs }, { it.startTimeMs in estimatedEndStartsMs })
 
     private fun isDialogueStyle(name: String, style: Style?, events: List<Event>): Boolean {
         val namedDialogue = dialogueName.containsMatchIn(name)
