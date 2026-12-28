@@ -85,24 +85,13 @@ internal object AutoSyncTimelineRetimer {
     private const val GROUPED_REPLY_CONTEXT_GROUP_RADIUS = 2
     private const val GROUPED_REPLY_REFERENCE_NEIGHBOR_RADIUS = 2
 
-    internal fun normalizeExternalTimeline(
-        cues: List<SubtitleSyncCue>,
-    ): List<SubtitleSyncCue> {
-        if (cues.size < 2) return cues
-
-        val sorted = cues.sortedBy { it.startTimeMs }
-        val seen = HashSet<ExternalCueKey>()
-        val normalized = ArrayList<SubtitleSyncCue>(sorted.size)
-        for (cue in sorted) {
-            val key = ExternalCueKey(
-                startTimeMs = cue.startTimeMs,
-                endTimeMs = cue.endTimeMs,
-                text = cue.text,
-            )
-            if (seen.add(key)) normalized += cue
-        }
-        return normalized
-    }
+    internal fun normalizeExternalTimeline(cues: List<SubtitleSyncCue>): List<SubtitleSyncCue> =
+        normalizeExternalCuesForPlatform(cues) ?: normalizeExternalCuesKotlin(
+            cues,
+            SubtitleSyncCue::startTimeMs,
+            SubtitleSyncCue::endTimeMs,
+            SubtitleSyncCue::text,
+        )
 
     /**
      * SDH and over-segmented references (1.5x the target's cues or more) legitimately produce
@@ -984,12 +973,6 @@ internal object AutoSyncTimelineRetimer {
 
         return compatible.toDouble() / result.groups.size
     }
-
-    private data class ExternalCueKey(
-        val startTimeMs: Long,
-        val endTimeMs: Long,
-        val text: String,
-    )
 
     internal class PreparedActivity(
         val coarse: ActivityTimeline,
