@@ -30,12 +30,19 @@ internal object AutoSyncSubtitleCueParser {
         cancellationCheck?.invoke()
         val cleanedText = cleanText(text)
         cancellationCheck?.invoke()
-        return when (detectSubtitleFormat(sourceUrl, cleanedText)) {
+        val parsed = when (detectSubtitleFormat(sourceUrl, cleanedText)) {
             SubtitleFormatHint.WebVtt -> parseVtt(cleanedText, cancellationCheck)
             SubtitleFormatHint.Ass -> parseAss(cleanedText, cancellationCheck)
             SubtitleFormatHint.Ttml -> parseTtml(cleanedText, cancellationCheck)
             SubtitleFormatHint.Srt -> parseSrt(cleanedText, cancellationCheck)
         }
+        return normalizeParsedCueBatches(
+            parsed,
+            SubtitleSyncCue::text,
+            { cue, text -> cue.copy(text = text) },
+            cancellationCheck,
+            ::normalizeCueTextBatchForPlatform,
+        )
     }
 
     private fun cleanText(rawText: String): String =
@@ -95,7 +102,7 @@ internal object AutoSyncSubtitleCueParser {
             val (startTimeMs, endTimeMs) = parseStartEndTimeMs(timing) ?: continue
             if (endTimeMs - startTimeMs <= 0) continue
             val textLines = lines.drop(index + 1)
-            val cueText = normalizeCueText(textLines.joinToString("\n"))
+            val cueText = textLines.joinToString("\n")
             if (cueText.isBlank()) continue
             cues += SubtitleSyncCue(startTimeMs = startTimeMs, endTimeMs = endTimeMs, text = cueText)
         }
@@ -159,10 +166,7 @@ internal object AutoSyncSubtitleCueParser {
                 textParts += lines[i].trim()
                 i++
             }
-            val cueText = normalizeCueText(textParts.joinToString("\n"))
-            if (cueText.isNotBlank()) {
-                cues += SubtitleSyncCue(startTimeMs = startTimeMs, endTimeMs = endTimeMs, text = cueText)
-            }
+            cues += SubtitleSyncCue(startTimeMs = startTimeMs, endTimeMs = endTimeMs, text = textParts.joinToString("\n"))
             cursor = i + 1
         }
 
@@ -215,19 +219,13 @@ internal object AutoSyncSubtitleCueParser {
         }
         cancellationCheck?.invoke()
         return AutoSyncAssDialogueFilter.dialogueEvents(events, styles)
-            .mapNotNull { event ->
-                val body = normalizeCueText(
-                    event.rawText
-                        .replace(assOverrideBlockRegex, "")
-                        .replace("\\N", "\n")
-                        .replace("\\n", "\n")
-                        .replace("\\h", " ")
-                )
-                if (body.isBlank()) {
-                    null
-                } else {
-                    SubtitleSyncCue(startTimeMs = event.startTimeMs, endTimeMs = event.endTimeMs, text = body)
-                }
+            .map { event ->
+                val body = event.rawText
+                    .replace(assOverrideBlockRegex, "")
+                    .replace("\\N", "\n")
+                    .replace("\\n", "\n")
+                    .replace("\\h", " ")
+                SubtitleSyncCue(startTimeMs = event.startTimeMs, endTimeMs = event.endTimeMs, text = body)
             }
             .sortedBy { it.startTimeMs }
     }
@@ -302,11 +300,9 @@ internal object AutoSyncSubtitleCueParser {
                 val start = parseTtmlTimestamp(startRaw, frameRate) ?: return@mapNotNull null
                 val end = endRaw?.let { parseTtmlTimestamp(it, frameRate) } ?: (start + 3000L)
                 if (end - start <= 0) return@mapNotNull null
-                val body = normalizeCueText(
-                    match.groupValues[2]
-                        .replace(Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE), "\n")
-                )
-                if (body.isBlank()) null else SubtitleSyncCue(startTimeMs = start, endTimeMs = end, text = body)
+                val body = match.groupValues[2]
+                    .replace(Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE), "\n")
+                SubtitleSyncCue(startTimeMs = start, endTimeMs = end, text = body)
             }
             .toList()
         cancellationCheck?.invoke()
@@ -441,19 +437,4 @@ internal object AutoSyncSubtitleCueParser {
             ?.groupValues
             ?.getOrNull(1)
             ?.takeIf { it.isNotBlank() }
-
-    private fun normalizeCueText(text: String): String {
-        return text
-            .replace(Regex("""<(?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?>"""), "")
-            .replace(Regex("""</?[a-zA-Z0-9._-]+(?: [^>]*)?>"""), "")
-            .replace("&nbsp;", " ")
-            .replace("&amp;", "&")
-            .replace("&lt;", "<")
-            .replace("&gt;", ">")
-            .replace("&quot;", "\"")
-            .lines()
-            .map { it.replace(Regex("""[ \t]+"""), " ").trim() }
-            .filter { it.isNotBlank() }
-            .joinToString("\n")
-    }
 }
