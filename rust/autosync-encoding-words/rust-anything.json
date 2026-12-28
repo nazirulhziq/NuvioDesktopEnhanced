@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/encodingwords",
+  "unit": "SubtitleEncodingWords.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-encoding-words",
+  "exports": [
+    {
+      "name": "subtitleEncodingWordsForParity",
+      "file": "SubtitleEncodingWords.kt",
+      "line": 27,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "letters",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<Integer>",
+      "prototype": "com.nuvio.app.features.autosync.SubtitleEncodingWordsKt.subtitleEncodingWordsForParity(String text, String letters)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

@@ -114,16 +114,8 @@ internal object SubtitleCharsetDetector {
             return text
         }
 
-        val words = text.split("\\s+".toRegex()).filter { it.length >= 2 && it.any { c -> c.isLetter() } }
-        if (words.isEmpty()) return text
-
-        // In true double-encoded Hebrew text, dialogue words consist almost exclusively of Latin-1 characters in \u00E0..\u00FA
-        val mojibakeWordsCount = words.count { word ->
-            word.all { c -> (c in '\u00E0'..'\u00FA') || c in "<i></i>-.,!?:'\"<>/\\_()" }
-        }
-
-        val threshold = if (isHebrewHint) 5 else 10
-        if (mojibakeWordsCount >= threshold && (mojibakeWordsCount * 2 >= words.size)) {
+        val counts = countSubtitleEncodingWordsForPlatform(text) ?: countSubtitleEncodingWordsKotlin(text)
+        if (shouldTrySubtitleEncodingRepair(counts, isHebrewHint)) {
             try {
                 // Ensure text can be encoded to Windows-1252 cleanly without unmappable replacement characters
                 val encoding = win1252Encoding

@@ -1,0 +1,372 @@
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[".leading","﻿bom"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a:b:c","line1\nline2"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":.leading",":"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["Hello World","src/a/b.ts"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["key_name-1","İstanbulİstanbul"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["src/a/b.tsΣΊΣΥΦΟΣ",":"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello","key_name-1"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["{name} has {count} items","ünïcödéünïcödé"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[".leading","tab\tseparated"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["é","é"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["","a\ud83d\ude00b\ud83d\ude00c"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[".leading","key_name-1"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["Hello Worldé","ns:key.path"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["  padded  ","ab"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["é","straße"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a..b","abc"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\ude00","{name} has {count} items"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語のテキスト","{name} has {count} items"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix",".leading"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["key_name-1a..b","tab\tseparated"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ünïcödé","a..b"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["trailing.","Hello World"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["﻿bom","  padded  "],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[".leading","ünïcödé"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["é","Hello World"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["line1\nline2hello world","ünïcödé"],"ok":[3,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["Hello World","a.b.c"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["line1\nline2","ns:key.path"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["key_name-1","line1\nline2"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ab","abİstanbul"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ns:key.path","trailing."],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[".leading","D"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["﻿","﻿bom"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße","日本語のテキストstraße"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["HELLO","line1\nline2"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["abc","key_name-1"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","hello world"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["Hello Worldünïcödé",".leadinghello"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ΣΊΣΥΦΟΣ","a"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix./x/**/*.json","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[3,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["  padded  {name} has {count} items","{name} has {count} items"],"ok":[5,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["trailing.","straßeİstanbul"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ΣΊΣΥΦΟΣ","  padded  "],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["İstanbul","\ud83d\ude00"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello world","tab\tseparated"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a..b","a..b"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","Hello World"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße","a:b:c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["src/a/b.ts","trailing."],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["{name} has {count} ite","{name} has {count} items"],"ok":[4,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello world","{name} has {count} itemsabc"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00ca.b.c",":日本語のテキスト"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a.b.c",":"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ns:key.path","é"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["  padded  ","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello world","straße"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a:b:c","c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["key_name-1","ünïcödé"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße","hello"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ns:key.pathtab\tseparated","a\ud83d\ude00b\ud83d\ude00c"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["{name} has {count} items","./x/**/*.json"],"ok":[4,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","日本語のテキスト"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a","hello world"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["HELLO","E"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":emoji \ud83d\udc4d\ud83c\udffd mix","a\ud83d\ude00b\ud83d\ude00c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ünïcödé","é"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["  padded  "," "],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["i \ud83d\udc4d","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語のテキスト","a:b:c"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00chello","a"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":","straße"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["é","key_name-1"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello world","rld"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello","a"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße","abcé"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":ΣΊΣΥΦΟΣ","é"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["abc","a.b.c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["﻿bom","om"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ΣΊΣΥΦΟΣ","line1\nline2ns:key.path"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":","hello"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["aemoji \ud83d\udc4d\ud83c\udffd mix","key_name-1"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["tab\tseparated","a"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["Hello World","ns:key.path"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["src/a/b.ts","Hello World"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["  padded  ","a:b:c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße  padded  ","ünïcödé"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a:b:c",":"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語のテキスト","語のテ"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["abtab\tseparated","a.b.c"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":",":"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a..b","a"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","ΣΊΣΥΦΟΣ日本語のテキスト"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["İstanbul","  padded  ﻿bom"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["trailing.","a:b:c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a..b","tab\tseparated{name} has {count} items"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["é",".leading"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["Hello Worldhello world","a..b"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\ude00","a\ud83d\ude00b\ud83d\ude00c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["abc","a:b:c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["line1\nline2ns:key.path","hello"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["y_na","key_name-1"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ΣΊΣΥΦΟΣ日本語のテキスト","ト"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["key_name-1","1"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["line1\nline2","straße"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["tab\tseparatedline1\nline2","\ud83d\ude00"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["src/a/b.ts",":"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語のテキストé","trailing."],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ünïcödé","key_name-1"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a.b.c","HELLOa:b:c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["tab\tseparated","epa"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["{name} has {count} items","a:b:c"],"ok":[3,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["tab\tseparated日本語のテキスト","separated日本語のテ"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["y_nam","key_name-1"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello world","日本語のテキスト"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße","./x/**/*.json"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語のテキストhello","he"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["İstanbul","B"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello worlda..b","a.b.c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ab","line1\nline2"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["İstanbul","{name} has {count} items"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["key_name-1","ame"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語のテキスト  padded  ","abc"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","﻿bom"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["abc","HELLO"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["","é"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ns:key.path","e"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["é","ünïcödé"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","key_name-1"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["trailing.","il"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a:b:cé","ünïcödé"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語のテキスト","﻿bom"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a.b.c","."],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello world","LD"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json\ud83d\ude00","src/a/b.ts"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße","HELLO"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["line1\nline2ΣΊΣΥΦΟΣ","ab"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[".leadingstraße","dingstraß"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\ude00","é"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["﻿bomhello world","\ud83d\ude00"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語のテキスト:","キ"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello","{name} has {count} itemsé"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a:b:c",""],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["trailing.:","./x/**/*.json"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["trailing.","hello world{name} has {count} items"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":","a..b"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["added  ","  padded  "],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["HELLO","HELLO"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00c",""],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\ude00straße","﻿bom"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello","ns:key.path"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","mi"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["line1\nline2","trailing."],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a","ab"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["é","tab\tseparated"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["{name} has {count} items",".leading日本語のテキスト"],"ok":[4,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello{name} has {count} items","key_name-1"],"ok":[4,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello","日本語のテキスト"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["é","́"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["abc","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00","a\ud83d\ude00b\ud83d\ude00c"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["﻿bom","a.b.c{name} has {count} items"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["key_name-1","ΣΊΣΥΦΟΣ日本語のテキスト"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語のテキスト","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a","é"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["abc","\ud83d\ude00"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["  p","  padded  "],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ns:key.pathhello","HELLO"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["tab\tseparated","ns:key.path"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße","ße"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["key_name-1","日本語のテキスト"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a..b","a..ba"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\ude00","src/a/b.ts"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello:","hello world"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["Hello World","日本語のテキスト"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["trailing.straße","a..b"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":","hello world"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["m","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["tab\tseparated","\ud83d\ude00"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["src/a/b.ts","﻿bom"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[":","src/a/b.ts"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a","a"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["abc",".leading"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["line1\nline2é","hello world"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a.b.cHello World","ab"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ns:key.pathline1\nline2","aabc"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["","abca"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["abc","ünïcödé"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a.b.cHELLO","{name} has {count} items"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße","{name} has {count} items"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[".leading","é"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ab","ab"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","emoji \ud83d\udc4d\ud83c\udffd mixünïcödé"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a","  padded  "],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ΣΊΣΥΦΟΣhello",".leading"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["﻿bom",".leading\ud83d\ude00"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ab","B"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["héllo wörld","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\udc4d\ud83c\udffd thumbs","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["日本語","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["é","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["İstanbul","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["straße","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ılık ırmak","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a b","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ΣΊΣΥΦΟΣ","ΣΊΣΥΦΟΣ"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud83d\ude00b","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["﻿bom","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a²b x½ y①","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["aⅠb Ⅻ","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\ud801\udc00b \ud835\udc00bc","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["कि ٣٤","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["Iı İi","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["K K k","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ſ s S","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a b c　d","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["١٢٣ ٤٥","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud835\udfd8\ud835\udfd9 ²³","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["snake_case foo-bar o'neil","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ǅungla Ǆ","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["one\r\ntwo threefour","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["café café","ΣΊΣΥΦΟΣ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ΣΑΣ σας ς","ΣΊΣΥΦΟΣ"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","héllo wörld"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","日本語"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json",""],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","é"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","İstanbul"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","straße"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","ılık ırmak"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","a b"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","a\ud83d\ude00b"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","﻿bom"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","a²b x½ y①"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","aⅠb Ⅻ"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","a\ud801\udc00b \ud835\udc00bc"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","कि ٣٤"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","Iı İi"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","K K k"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","ſ s S"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","a b c　d"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","١٢٣ ٤٥"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","\ud835\udfd8\ud835\udfd9 ²³"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","snake_case foo-bar o'neil"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","ǅungla Ǆ"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","one\r\ntwo threefour"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","café café"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["./x/**/*.json","ΣΑΣ σας ς"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ö÷ù\u000bíí\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[2,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["中文\u000c\ud83d\udfe2\rhello ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[2,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[" \ra 123 <i>àö</i> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["<ii> aaa éàú שלום\t<ii>\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["à foo ЖЖ\tfoo\nà\u000bfoo\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[6,4]}
+{"fn":"subtitleEncodingWordsForParity","args":["àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[6,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[4,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["שלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[6,4]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["à—ê\rii ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[9,5]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[8,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[4,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[10,6]}
+{"fn":"subtitleEncodingWordsForParity","args":["ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo à foo ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo à foo ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[11,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["íí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[13,9]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n\ud83d\udfe2\u000bhello\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[11,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c123\r<i>àö</i> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,5]}
+{"fn":"subtitleEncodingWordsForParity","args":["aaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú שלום <ii> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[13,7]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo à\tfoo\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[13,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[16,11]}
+{"fn":"subtitleEncodingWordsForParity","args":["中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[15,3]}
+{"fn":"subtitleEncodingWordsForParity","args":[" \ta\n123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[6,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[16,10]}
+{"fn":"subtitleEncodingWordsForParity","args":["","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ii\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[1,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["àáâ\r中文 ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[2,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["<i>àö</i>   a ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[2,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["שלום <ii> aaa\téàú\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[2,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo à\tfoo\nЖЖ\u000bfoo\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[4,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[6,4]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[5,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[2,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["éàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[6,4]}
+{"fn":"subtitleEncodingWordsForParity","args":["ЖЖ\rfoo à foo ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["íí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[8,5]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\udfe2 hello àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["a 123\t<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[5,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[10,6]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[10,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí à—ê\tii\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[12,8]}
+{"fn":"subtitleEncodingWordsForParity","args":["中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[11,2]}
+{"fn":"subtitleEncodingWordsForParity","args":[" \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c \ra ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[4,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[12,7]}
+{"fn":"subtitleEncodingWordsForParity","args":["à foo ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo à foo ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo à foo ЖЖ\tfoo\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[12,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[16,10]}
+{"fn":"subtitleEncodingWordsForParity","args":["àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[15,4]}
+{"fn":"subtitleEncodingWordsForParity","args":["<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[9,6]}
+{"fn":"subtitleEncodingWordsForParity","args":["שלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[15,9]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[16,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["123 <i>àö</i> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["éàú שלום\t<ii>\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[2,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["ЖЖ\tfoo\nà\u000bfoo\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["íí\nà—ê\u000bii\u000cö÷ù\ríí ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[5,4]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[4,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["aaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[5,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[6,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,4]}
+{"fn":"subtitleEncodingWordsForParity","args":["中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,1]}
+{"fn":"subtitleEncodingWordsForParity","args":[" \ta\n123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[9,6]}
+{"fn":"subtitleEncodingWordsForParity","args":["à\u000bfoo\u000cЖЖ\rfoo à foo ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo à foo ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[9,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[11,8]}
+{"fn":"subtitleEncodingWordsForParity","args":["àáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n\ud83d\udfe2\u000bhello\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[10,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c123\r<i>àö</i> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,5]}
+{"fn":"subtitleEncodingWordsForParity","args":["שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú שלום <ii> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[11,6]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo à\tfoo\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[12,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[16,11]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[14,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i> ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[6,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["éàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[14,9]}
+{"fn":"subtitleEncodingWordsForParity","args":["ЖЖ\rfoo à foo ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo à foo ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo à foo ЖЖ\tfoo\nà\u000bfoo\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[15,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["íí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[19,13]}
+{"fn":"subtitleEncodingWordsForParity","args":["","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["a ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["aaa\téàú\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[2,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo\nЖЖ\u000bfoo\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ö÷ù\u000bíí\u000cà—ê\rii ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[4,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["中文\u000c\ud83d\udfe2\rhello àáâ 中文 ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,0]}
+{"fn":"subtitleEncodingWordsForParity","args":[" \ra 123 <i>àö</i>  \ta\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[5,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["à foo ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[5,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,4]}
+{"fn":"subtitleEncodingWordsForParity","args":["àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[4,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["שלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[8,5]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[8,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["à—ê\rii ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí à—ê\tii\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[10,6]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[10,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c \ra ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[4,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú שלום\t<ii>\naaa\u000béàú\u000cשלום\r<ii> aaa éàú ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[11,6]}
+{"fn":"subtitleEncodingWordsForParity","args":["ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo à foo ЖЖ\tfoo\nà\u000bfoo\u000cЖЖ\rfoo à foo ЖЖ\tfoo\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[12,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["íí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000cö÷ù\ríí à—ê ii ö÷ù\tíí\nà—ê\u000bii\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[15,10]}
+{"fn":"subtitleEncodingWordsForParity","args":["\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 \ud83d\udfe2 hello àáâ\t中文\n\ud83d\udfe2\u000bhello\u000càáâ\r中文 ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[13,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["a\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a 123\t<i>àö</i>\n \u000ba\u000c123\r<i>àö</i>   a ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[8,5]}
+{"fn":"subtitleEncodingWordsForParity","args":["aaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000caaa\réàú שלום <ii> aaa\téàú\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[14,8]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ЖЖ foo à\tfoo\nЖЖ\u000bfoo\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[15,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[18,12]}
+{"fn":"subtitleEncodingWordsForParity","args":["中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[16,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[0,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["<ii>\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[1,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["à\u000bfoo\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[1,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["ii\u000cö÷ù\ríí ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,3]}
+{"fn":"subtitleEncodingWordsForParity","args":["àáâ\r中文 \ud83d\udfe2 hello ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["<i>àö</i>   a 123\t<i>àö</i>\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["שלום <ii> aaa\téàú\nשלום\u000b<ii>\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,2]}
+{"fn":"subtitleEncodingWordsForParity","args":["foo à\tfoo\nЖЖ\u000bfoo\u000cà\rfoo ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[5,0]}
+{"fn":"subtitleEncodingWordsForParity","args":["à—ê\tii\nö÷ù\u000bíí\u000cà—ê\rii ö÷ù íí ","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[7,4]}
+{"fn":"subtitleEncodingWordsForParity","args":["hello\nàáâ\u000b中文\u000c\ud83d\udfe2\rhello àáâ 中文 \ud83d\udfe2\thello\n","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[6,1]}
+{"fn":"subtitleEncodingWordsForParity","args":["123\u000b<i>àö</i>\u000c \ra 123 <i>àö</i>  \ta\n123\u000b<i>àö</i>\u000c","abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàáâãäåæçèéêëìíîïðñòóôõöøùúЖ文א"],"ok":[3,2]}
