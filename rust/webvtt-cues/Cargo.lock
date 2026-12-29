@@ -12,6 +12,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "autosync-cue-text"
+version = "0.1.0"
+dependencies = [
+ "jni",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "bytes"
 version = "1.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -234,6 +243,7 @@ dependencies = [
 name = "srt-cues"
 version = "0.1.0"
 dependencies = [
+ "autosync-cue-text",
  "jni",
  "regex",
  "serde",

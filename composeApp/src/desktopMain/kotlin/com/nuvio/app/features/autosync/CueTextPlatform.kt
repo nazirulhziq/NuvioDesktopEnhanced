@@ -3,7 +3,7 @@ package com.nuvio.app.features.autosync
 import com.nuvio.app.features.livetv.WindowsPilot
 
 internal actual fun normalizeCueTextBatchForPlatform(texts: List<String>): List<String>? {
-    if (texts.size !in 32..128 || System.getProperty("nuvio.autosync.cuetext.rust") != "on") return null
+    if (texts.size !in 32..MAX_CUE_TEXT_BATCH_SIZE || System.getProperty("nuvio.autosync.cuetext.rust") != "on") return null
     return DesktopCueText.normalize(texts)
 }
 

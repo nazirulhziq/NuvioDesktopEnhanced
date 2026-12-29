@@ -1,5 +1,8 @@
 package com.nuvio.app.features.autosync
 
+internal const val MAX_CUE_TEXT_BATCH_CHARS = 4_000_000
+internal const val MAX_CUE_TEXT_BATCH_SIZE = 128
+
 private val inlineTimestamp = Regex("""<(?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?>""")
 private val formattingTag = Regex("""</?[a-zA-Z0-9._-]+(?: [^>]*)?>""")
 private val horizontalSpace = Regex("""[ \t]+""")
@@ -34,7 +37,7 @@ internal fun <Cue> normalizeParsedCueBatches(
     cancellationCheck: (() -> Unit)?,
     native: (List<String>) -> List<String>?,
 ): List<Cue> = buildList(cues.size) {
-    for (batch in cues.chunked(128)) {
+    for (batch in cues.chunked(MAX_CUE_TEXT_BATCH_SIZE)) {
         cancellationCheck?.invoke()
         val texts = batch.map(rawText)
         val normalized = native(texts) ?: normalizeCueTextBatchKotlin(texts)
@@ -50,7 +53,7 @@ internal fun cueTextBatchBoundaries(texts: List<String>): IntArray? {
     val ends = IntArray(texts.size)
     var length = 0
     texts.forEachIndexed { index, text ->
-        if (text.length > 4_000_000 - length) return null
+        if (text.length > MAX_CUE_TEXT_BATCH_CHARS - length) return null
         length += text.length
         ends[index] = length
     }

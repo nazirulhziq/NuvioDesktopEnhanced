@@ -10,16 +10,7 @@ use std::sync::LazyLock;
 
 static BLOCKS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\n[ \t\n\x0B\x0C\r]*\n").unwrap());
 static LINES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\r\n|\r|\n").unwrap());
-static TIMESTAMP: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"\A(?:([0-9]+):)?([0-9]{1,2}):([0-9]{2})(?:[.,]([0-9]+))?\z").unwrap()
-});
 static INDEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A\p{Nd}+\z").unwrap());
-static TIME_TAG: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"<(?:[0-9]+:)?[0-9]{1,2}:[0-9]{2}(?:[.,][0-9]+)?>").unwrap());
-static MARKUP: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"</?[a-zA-Z0-9._-]+(?: [^>]*)?>").unwrap());
-static SPACE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[ \t]+").unwrap());
-
 struct Cue {
     start: i64,
     end: i64,
@@ -40,16 +31,42 @@ pub fn parse_time(value: &str) -> Option<i64> {
 }
 
 pub fn parse_timestamp(value: &str) -> Option<i64> {
-    let groups = TIMESTAMP.captures(trim(value))?;
-    let hours = groups
-        .get(1)
-        .and_then(|m| m.as_str().parse::<i64>().ok())
-        .unwrap_or(0);
-    let minutes = groups[2].parse::<i64>().ok()?;
-    let seconds = groups[3].parse::<i64>().ok()?;
-    let fraction = groups.get(4).map_or("", |m| m.as_str());
-    let width = fraction.len().min(3);
-    let millis = fraction[..width].parse::<i64>().unwrap_or(0) * 10_i64.pow((3 - width) as u32);
+    let mut fields = trim(value).split(':');
+    let first = fields.next()?;
+    let second = fields.next()?;
+    let (hours, minutes, seconds) = if let Some(third) = fields.next() {
+        if fields.next().is_some() || first.is_empty() || !first.bytes().all(|b| b.is_ascii_digit())
+        {
+            return None;
+        }
+        (first.parse::<i64>().unwrap_or(0), second, third)
+    } else {
+        (0, first, second)
+    };
+    if !(1..=2).contains(&minutes.len()) || !minutes.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let [tens, ones, tail @ ..] = seconds.as_bytes() else {
+        return None;
+    };
+    if !tens.is_ascii_digit() || !ones.is_ascii_digit() {
+        return None;
+    }
+    let millis = match tail {
+        [] => 0,
+        [b'.' | b',', fraction @ ..]
+            if !fraction.is_empty() && fraction.iter().all(u8::is_ascii_digit) =>
+        {
+            let mut millis = 0;
+            for (index, &digit) in fraction.iter().take(3).enumerate() {
+                millis += i64::from(digit - b'0') * [100, 10, 1][index];
+            }
+            millis
+        }
+        _ => return None,
+    };
+    let minutes = minutes.parse::<i64>().ok()?;
+    let seconds = i64::from(*tens - b'0') * 10 + i64::from(*ones - b'0');
     Some(
         hours
             .wrapping_mul(3600)
@@ -60,37 +77,19 @@ pub fn parse_timestamp(value: &str) -> Option<i64> {
 }
 
 pub fn normalize_text(text: &str) -> String {
-    let without_time_tags = TIME_TAG.replace_all(text, "");
-    let cleaned = MARKUP
-        .replace_all(&without_time_tags, "")
-        .replace("&nbsp;", " ")
-        .replace("&amp;", "&")
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&quot;", "\"");
-    let mut result = String::new();
-    for line in LINES.split(&cleaned) {
-        let compressed = SPACE.replace_all(line, " ");
-        let line = trim(&compressed);
-        if !line.is_empty() {
-            if !result.is_empty() {
-                result.push('\n');
-            }
-            result.push_str(line);
-        }
-    }
-    result
+    autosync_cue_text::port::normalize_subtitle_text(text)
 }
 
 fn parse(text: &str) -> impl Iterator<Item = Cue> + '_ {
     BLOCKS.split(text).filter_map(|block| {
         let mut lines = LINES.split(block).map(trim).filter(|line| !line.is_empty());
         let first = lines.next()?;
-        let timing = if INDEX.is_match(first) && first.chars().all(|ch| ch.len_utf16() == 1) {
-            lines.next()?
+        let numeric_index = if first.is_ascii() {
+            first.bytes().all(|byte| byte.is_ascii_digit())
         } else {
-            first
+            INDEX.is_match(first) && first.chars().all(|ch| ch.len_utf16() == 1)
         };
+        let timing = if numeric_index { lines.next()? } else { first };
         let mut times = timing.split("-->");
         let start = parse_time(times.next()?)?;
         let end = parse_time(times.next()?)?;

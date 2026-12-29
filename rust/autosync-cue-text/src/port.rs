@@ -145,11 +145,14 @@ fn kotlin_space(unit: u16) -> bool {
 }
 
 fn append_text(text: &[u16], output: &mut Vec<u16>) {
-    let no_timestamps = strip_tags(text, skip_timestamp);
-    let no_markup = strip_tags(&no_timestamps, skip_markup);
-    let decoded = decode_entities(&no_markup);
+    let no_markup = text
+        .contains(&LT)
+        .then(|| strip_tags(&strip_tags(text, skip_timestamp), skip_markup));
+    let text = no_markup.as_deref().unwrap_or(text);
+    let decoded = text.contains(&AMP).then(|| decode_entities(text));
+    let text = decoded.as_deref().unwrap_or(text);
     let first_cue_unit = output.len();
-    for line in decoded.split(|&unit| matches!(unit, 10 | 13)) {
+    for line in text.split(|&unit| matches!(unit, 10 | 13)) {
         let Some(first) = line.iter().position(|&unit| !kotlin_space(unit)) else {
             continue;
         };
@@ -171,11 +174,15 @@ fn append_text(text: &[u16], output: &mut Vec<u16>) {
     }
 }
 
-pub fn cue_text_for_parity(text: String) -> Result<String, String> {
+pub fn normalize_subtitle_text(text: &str) -> String {
     let input: Vec<_> = text.encode_utf16().collect();
     let mut output = Vec::new();
     append_text(&input, &mut output);
-    Ok(String::from_utf16_lossy(&output))
+    String::from_utf16_lossy(&output)
+}
+
+pub fn cue_text_for_parity(text: String) -> Result<String, String> {
+    Ok(normalize_subtitle_text(&text))
 }
 
 fn normalize_batch(text: &[u16], input_ends: &[i32]) -> Option<(Vec<u16>, Vec<i32>)> {

@@ -5,8 +5,7 @@ import kotlin.math.max
 
 /**
  * AutoSync's subtitle cue parser (SRT, WebVTT, ASS/SSA and TTML), with cooperative cancellation
- * for long files. Nuvio's own [com.nuvio.app.features.player.PlayerSubtitleCueParser] only
- * reads SRT and WebVTT, so AutoSync keeps this one to itself and leaves Nuvio's untouched.
+ * for long files. SRT and WebVTT share the desktop Rust parser when it is available.
  */
 internal object AutoSyncSubtitleCueParser {
     private val timestampRegex = Regex("""(?:(\d+):)?(\d{1,2}):(\d{2})([.,](\d+))?""")
@@ -30,7 +29,15 @@ internal object AutoSyncSubtitleCueParser {
         cancellationCheck?.invoke()
         val cleanedText = cleanText(text)
         cancellationCheck?.invoke()
-        val parsed = when (detectSubtitleFormat(sourceUrl, cleanedText)) {
+        val format = detectSubtitleFormat(sourceUrl, cleanedText)
+        if (format == SubtitleFormatHint.Srt || format == SubtitleFormatHint.WebVtt) {
+            parseArrowSubtitleForPlatform(
+                cleanedText,
+                webVtt = format == SubtitleFormatHint.WebVtt,
+                cancellationCheck,
+            )?.let { return it }
+        }
+        val parsed = when (format) {
             SubtitleFormatHint.WebVtt -> parseVtt(cleanedText, cancellationCheck)
             SubtitleFormatHint.Ass -> parseAss(cleanedText, cancellationCheck)
             SubtitleFormatHint.Ttml -> parseTtml(cleanedText, cancellationCheck)
