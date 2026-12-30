@@ -750,6 +750,33 @@ internal object EmbeddedSubtitleTimelineLoader {
             ?: parseMatroskaTimestampScaleKotlin(infoElement)
 
     private fun parseSubtitleTracks(tracksElement: ByteArray): List<MatroskaSubtitleTrack> {
+        val rows = readMatroskaTrackRowsForPlatform(tracksElement)
+        if (rows != null) {
+            return buildList {
+                for (index in rows.indices step MATROSKA_SUBTITLE_TRACK_ROW_WIDTH) {
+                    fun stringAt(field: Int): String? {
+                        val start = rows[index + field]
+                        if (start == -1) return null
+                        return tracksElement.decodeToString(start, start + rows[index + field + 1]).trimEnd('\u0000')
+                    }
+
+                    val flags = rows[index + 1]
+                    add(MatroskaSubtitleTrack(
+                        number = rows[index],
+                        name = stringAt(2),
+                        language = stringAt(4),
+                        languageIetf = stringAt(6),
+                        codecId = stringAt(8),
+                        isDefault = flags and 1 != 0,
+                        forced = flags and 2 != 0,
+                        hearingImpaired = flags and 4 != 0,
+                        visualImpaired = flags and 8 != 0,
+                        textDescriptions = flags and 16 != 0,
+                        commentary = flags and 32 != 0,
+                    ))
+                }
+            }
+        }
         val root = readElement(tracksElement, 0, tracksElement.size) ?: return emptyList()
         if (root.id != ID_TRACKS) return emptyList()
         val rootEnd = root.endWithin(tracksElement.size) ?: return emptyList()

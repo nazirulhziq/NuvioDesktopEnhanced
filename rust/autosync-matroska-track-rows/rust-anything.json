@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/matroskatrackrows",
+  "unit": "MatroskaTrackRows.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-matroska-track-rows",
+  "exports": [
+    {
+      "name": "matroskaTrackRowsForParity",
+      "file": "MatroskaTrackRows.kt",
+      "line": 80,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "ignored",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<Integer>",
+      "prototype": "com.nuvio.app.features.autosync.MatroskaTrackRowsKt.matroskaTrackRowsForParity(String raw, String ignored)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}
