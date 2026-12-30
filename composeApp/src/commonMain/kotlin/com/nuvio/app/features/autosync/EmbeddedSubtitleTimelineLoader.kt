@@ -66,12 +66,8 @@ internal object EmbeddedSubtitleTimelineLoader {
     private const val ID_CLUSTER = 0x1F43B675L
 
     // SeekHead.
-    private const val ID_SEEK = 0x4DBBL
-    private const val ID_SEEK_ID = 0x53ABL
-    private const val ID_SEEK_POSITION = 0x53ACL
 
     // Info.
-    private const val ID_TIMESTAMP_SCALE = 0x2AD7B1L
 
     // Tracks.
     private const val ID_TRACK_ENTRY = 0xAEL
@@ -742,43 +738,16 @@ internal object EmbeddedSubtitleTimelineLoader {
     }
 
     private fun parseSeekHead(seekHeadElement: ByteArray): Map<Long, Long> {
-        val root = readElement(seekHeadElement, 0, seekHeadElement.size) ?: return emptyMap()
-        if (root.id != ID_SEEK_HEAD) return emptyMap()
-        val rootEnd = root.endWithin(seekHeadElement.size) ?: return emptyMap()
-        val result = mutableMapOf<Long, Long>()
-
-        forEachChild(seekHeadElement, root.dataStart, rootEnd) { seek ->
-            if (seek.id != ID_SEEK) return@forEachChild
-            val seekEnd = seek.endWithin(rootEnd) ?: return@forEachChild
-            var targetId: Long? = null
-            var position: Long? = null
-            forEachChild(seekHeadElement, seek.dataStart, seekEnd) { child ->
-                when (child.id) {
-                    ID_SEEK_ID -> targetId = readBinaryId(seekHeadElement, child)
-                    ID_SEEK_POSITION -> position = readUnsigned(seekHeadElement, child)
-                }
-            }
-            val id = targetId
-            val relativePosition = position
-            if (id != null && relativePosition != null) {
-                result.autoSyncPutIfAbsent(id, relativePosition)
-            }
+        val pairs = readMatroskaHeaderIndexForPlatform(seekHeadElement, seek = true)
+            ?: return parseMatroskaSeekHeadKotlin(seekHeadElement)
+        return buildMap {
+            for (index in pairs.indices step 2) put(pairs[index], pairs[index + 1])
         }
-        return result
     }
 
-    private fun parseTimestampScaleNs(infoElement: ByteArray): Long {
-        val root = readElement(infoElement, 0, infoElement.size) ?: return DEFAULT_TIMESTAMP_SCALE_NS
-        if (root.id != ID_INFO) return DEFAULT_TIMESTAMP_SCALE_NS
-        val rootEnd = root.endWithin(infoElement.size) ?: return DEFAULT_TIMESTAMP_SCALE_NS
-        var scale = DEFAULT_TIMESTAMP_SCALE_NS
-        forEachChild(infoElement, root.dataStart, rootEnd) { child ->
-            if (child.id == ID_TIMESTAMP_SCALE) {
-                readUnsigned(infoElement, child)?.takeIf { it > 0L }?.let { scale = it }
-            }
-        }
-        return scale
-    }
+    private fun parseTimestampScaleNs(infoElement: ByteArray): Long =
+        readMatroskaHeaderIndexForPlatform(infoElement, seek = false)?.singleOrNull()
+            ?: parseMatroskaTimestampScaleKotlin(infoElement)
 
     private fun parseSubtitleTracks(tracksElement: ByteArray): List<MatroskaSubtitleTrack> {
         val root = readElement(tracksElement, 0, tracksElement.size) ?: return emptyList()
@@ -1228,18 +1197,6 @@ internal object EmbeddedSubtitleTimelineLoader {
         return ByteArray(length) { index ->
             ((id shr ((length - index - 1) * 8)) and 0xFF).toByte()
         }
-    }
-
-    private fun readBinaryId(bytes: ByteArray, element: EbmlElement): Long? {
-        val size = element.size ?: return null
-        if (size !in 1L..4L) return null
-        val end = element.dataStart + size.toInt()
-        if (end > bytes.size) return null
-        var value = 0L
-        for (index in element.dataStart until end) {
-            value = (value shl 8) or (bytes[index].toLong() and 0xFFL)
-        }
-        return value
     }
 
     private fun readUtf8(bytes: ByteArray, element: EbmlElement): String? {
