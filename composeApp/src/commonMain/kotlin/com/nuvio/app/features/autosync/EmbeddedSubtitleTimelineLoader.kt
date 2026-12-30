@@ -1157,3 +1157,13 @@ internal object EmbeddedSubtitleTimelineLoader {
     )
 
 }
+
+internal data class IndexedEmbeddedTimeline(
+    val tracks: List<ReferenceTrack>,
+    val source: String,
+    val bytesDownloaded: Long,
+    val rangeRequests: Int,
+    val loadMs: Long,
+    val skipLiveFallbackWait: Boolean = false,
+    val noSubtitleTracks: Boolean = false,
+)
