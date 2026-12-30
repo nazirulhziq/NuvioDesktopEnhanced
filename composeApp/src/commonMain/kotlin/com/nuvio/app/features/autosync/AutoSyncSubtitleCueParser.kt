@@ -180,51 +180,13 @@ internal object AutoSyncSubtitleCueParser {
         return cues
     }
 
-    private val defaultAssFormatFields = listOf(
-        "Layer",
-        "Start",
-        "End",
-        "Style",
-        "Name",
-        "MarginL",
-        "MarginR",
-        "MarginV",
-        "Effect",
-        "Text",
-    )
-
     /** Dialogue only ([AutoSyncAssDialogueFilter]): signs, karaoke and titles differ between releases. */
     private fun parseAss(
         text: String,
         cancellationCheck: (() -> Unit)? = null,
     ): List<SubtitleSyncCue> {
-        var section = ""
-        var formatFields: List<String>? = null
-        var styleFormatFields: List<String>? = null
-        var cancellationCounter = 0
-        val styles = mutableListOf<AutoSyncAssDialogueFilter.Style>()
-        val events = mutableListOf<AutoSyncAssDialogueFilter.Event>()
-
-        for (rawLine in text.lines()) {
-            checkCancellation(cancellationCounter++, cancellationCheck)
-            val line = rawLine.trim()
-            when {
-                line.startsWith("[") && line.endsWith("]") -> section = line.lowercase()
-                section == "[events]" && line.startsWith("Format:", ignoreCase = true) ->
-                    formatFields = parseAssFormat(line)
-                section == "[events]" && line.startsWith("Dialogue:", ignoreCase = true) ->
-                    parseAssDialogue(line.substringAfter(':'), formatFields)?.let { events += it }
-                section.contains("styles") && line.startsWith("Format:", ignoreCase = true) ->
-                    styleFormatFields = parseAssFormat(line)
-                section.contains("styles") && line.startsWith("Style:", ignoreCase = true) ->
-                    parseAssStyle(
-                        payload = line.substringAfter(':'),
-                        formatFields = styleFormatFields,
-                        legacySsa = section == "[v4 styles]",
-                    )?.let { styles += it }
-            }
-        }
-        cancellationCheck?.invoke()
+        val (styles, events) = scanAutoSyncAssForPlatform(text, cancellationCheck)
+            ?: scanAutoSyncAssKotlin(text, cancellationCheck)
         return AutoSyncAssDialogueFilter.dialogueEvents(events, styles)
             .map { event ->
                 val body = event.rawText
@@ -235,58 +197,6 @@ internal object AutoSyncSubtitleCueParser {
                 SubtitleSyncCue(startTimeMs = event.startTimeMs, endTimeMs = event.endTimeMs, text = body)
             }
             .sortedBy { it.startTimeMs }
-    }
-
-    private fun parseAssFormat(line: String): List<String> =
-        line.substringAfter(':')
-            .split(',')
-            .map { it.trim() }
-
-    private fun parseAssStyle(
-        payload: String,
-        formatFields: List<String>?,
-        legacySsa: Boolean,
-    ): AutoSyncAssDialogueFilter.Style? {
-        val fields = formatFields.orEmpty()
-        val parts = payload.split(',').map { it.trim() }
-        val nameIndex = fields.indexOfField("Name").takeIf { it >= 0 } ?: 0
-        val alignmentIndex = fields.indexOfField("Alignment")
-        val name = parts.getOrNull(nameIndex)?.takeIf { it.isNotEmpty() } ?: return null
-        val alignment = parts.getOrNull(alignmentIndex)?.toIntOrNull()
-        // SSA v4 numbers alignment 1-3 bottom, 5-7 top, 9-11 middle; ASS uses the numpad.
-        val numpadAlignment = when {
-            alignment == null || !legacySsa -> alignment
-            alignment in 5..7 -> alignment + 2
-            alignment in 9..11 -> alignment - 5
-            else -> alignment
-        }
-        return AutoSyncAssDialogueFilter.Style(name = name, alignment = numpadAlignment)
-    }
-
-    private fun parseAssDialogue(payload: String, formatFields: List<String>?): AutoSyncAssDialogueFilter.Event? {
-        val fields = formatFields.orEmpty()
-        val parts = payload
-            .split(',', limit = fields.ifEmpty { defaultAssFormatFields }.size)
-            .map { it.trim() }
-        val startIndex = fields.indexOfField("Start").takeIf { it >= 0 } ?: 1
-        val endIndex = fields.indexOfField("End").takeIf { it >= 0 } ?: 2
-        val styleIndex = fields.indexOfField("Style").takeIf { it >= 0 } ?: 3
-        val nameIndex = fields.indexOfField("Name").takeIf { it >= 0 } ?: 4
-        val effectIndex = fields.indexOfField("Effect").takeIf { it >= 0 } ?: 8
-        val textIndex = fields.indexOfField("Text").takeIf { it >= 0 } ?: 9
-
-        if (parts.size <= startIndex || parts.size <= textIndex) return null
-        val start = parseTimestampMs(parts[startIndex]) ?: return null
-        val end = parts.getOrNull(endIndex)?.let { parseTimestampMs(it) } ?: (start + 3000L)
-        if (end - start <= 0) return null
-        return AutoSyncAssDialogueFilter.Event(
-            startTimeMs = start,
-            endTimeMs = end,
-            style = parts.getOrNull(styleIndex).orEmpty(),
-            name = parts.getOrNull(nameIndex).orEmpty(),
-            effect = parts.getOrNull(effectIndex).orEmpty(),
-            rawText = parts[textIndex],
-        )
     }
 
     private fun parseTtml(
@@ -434,9 +344,6 @@ internal object AutoSyncSubtitleCueParser {
             cancellationCheck()
         }
     }
-
-    private fun List<String>.indexOfField(name: String): Int =
-        indexOfFirst { it.equals(name, ignoreCase = true) }
 
     private fun String.attributeValue(name: String): String? =
         Regex("""\b${Regex.escape(name)}\s*=\s*["']([^"']+)["']""", RegexOption.IGNORE_CASE)

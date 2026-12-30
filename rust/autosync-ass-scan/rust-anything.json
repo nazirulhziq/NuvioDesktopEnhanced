@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/assscan",
+  "unit": "AutoSyncAssScan.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-ass-scan",
+  "exports": [
+    {
+      "name": "autoSyncAssScanForParity",
+      "file": "AutoSyncAssScan.kt",
+      "line": 148,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "ignored",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<String>",
+      "prototype": "com.nuvio.app.features.autosync.AutoSyncAssScanKt.autoSyncAssScanForParity(String raw, String ignored)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

@@ -1,0 +1,417 @@
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["abc","AB"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[".leading","DI"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["src/a/b.ts","SRC/A/B."],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["rld","éhello world"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a.b.c","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello world","a"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["tab\tseparated","\tseparat"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["Hello World","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["日本語のテキスト","HELLO"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["straße","./x/**/*.jsonemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["éhello world","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["\ud83d\ude00","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["﻿bom\ud83d\ude00","m"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["helloa","./x/**/*.jsonhello world"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["straße","a..b"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["trailing.a","g"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["","a:b:c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["./x/**/*.jsoné",".JSON"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","src/a/b.ts"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello",":"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a","ab"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["aHELLO","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["﻿bomkey_name-1","  padded  "],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2",".leadingΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["aba.b.c","a..b"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["  padded  ","  padded  ./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[":",":"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[":","a:b:c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a:b:c","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["  padded  ","abc"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["  padded  ","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["s","src/a/b.ts"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["straße","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ünïcödéline1\nline2","line1\nline2"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a.b.c","HELLO"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a","İstanbul"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ünïcödéns:key.path","ünïcödé"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["trailing.","é"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["abc  padded  "," P"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["tab\tseparatedünïcödé","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["日本語のテキスト","hello"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a\ud83d\ude00b\ud83d\ude00c","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["./x/**/*.json","/**/*.J"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ns:key.path","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello","ns:key.path"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ünïcödé",".leading"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["tab\tseparated","tab\tsepa"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ünïcödé","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["é","a\ud83d\ude00b\ud83d\ude00c  padded  "],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["abc","é"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a","a"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["Hello Worldab","LLO"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a\ud83d\ude00b\ud83d\ude00ca..b","Hello World"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","a"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ns:key.path","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ünïcödé","﻿bom"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["  padded  ","src/a/b.ts"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["trailing.","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ns:key.path","abctrailing."],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ab","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["straße","  padded  "],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["  padded  ","a:b:c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["aünïcödé","  padded  "],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["key_name-1","  padded  "],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello worldhello world","el"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["﻿bom","HELLOa..b"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["","éa..b"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ns:key.path","h"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a..b","ab"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["語のテキス","a:b:c日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["﻿bom","trailing."],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["İstanbul","ünïcödé"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ΣΊΣΥΦΟΣa..b","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["\ud83d\ude00","ünïcödé"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a:b:c",":"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["HELLO  padded  ","İstanbula..b"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["dé","ünïcödé"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["Hello World","ns:key.path"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[":","Hello World"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a..b","a"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["é","src/a/b.ts"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","hello world"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["\ud83d\ude00","ab"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello world","hello world"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["./x/**/*.json","line1\nline2a.b.c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a.b.c","a\ud83d\ude00b\ud83d\ude00c  padded  "],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ab","src/a/b.ts"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ab","ns:key.path"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["","  padded  a"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ünïcödé","ünïcödé{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["./x/**/*.json","./x"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ng.","trailing."],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["./x/**/*.json","a:b:c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["́","é"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[".leading","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ünïcödé","a:b:c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["é","́"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[":","İstanbulünïcödé"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a.b.c","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["é","src/a/b.tsΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["HELLO","EL"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix"," mix"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["abcstraße","e"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["  padded  ","d"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["Hello World","İstanbul"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["abc","﻿bom"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[":","İstanbul"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["","﻿bom"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["  padded  ","hello"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["c",":abc"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["trailing.","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a..b","é"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["_name-1{name} has {count} it","key_name-1{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a..b","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["日本語のテキスト","é"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ns:key.path","s:"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["INE1\n","line1\nline2"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["tab\tseparated","a:b:c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a","trailing."],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a\ud83d\ude00b\ud83d\ude00c","b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["./x/**/*.json","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["t","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a..b","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ns:key.patha.b.c","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["key_name-1","ns:key.pathline1\nline2"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["aba:b:c","b:c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["","ab"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["のテ","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["﻿bom","Hello World"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["{name} has {count} items","abc"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["",""],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["İstanbul","HELLO"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[" HAS {COUNT}","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello world","é"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[":","ünïcödéns:key.path"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["abc","a"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["1","key_name-1"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["","hello world"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["tab\tseparated","AB\tSE"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["﻿bom","bo"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a..b","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["key_name-1","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["HELLO","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a\ud83d\ude00b\ud83d\ude00c","line1\nline2"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["./x/**/*.jsonstraße","abc"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[".leading","  padded  "],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["b","a..b"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ünïcödé"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a:b:c","ésrc/a/b.ts"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello world","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ns:key.path","﻿boma"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a:b:c","hello world"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a..b","."],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["Hello World","HELLO\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello","lo"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","1\nlin"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a.b.c","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ab","trailing."],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["İstanbul",".leading"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["Hello World","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["İstanbul",":"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["src/a/b.tsabc","a:b:c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a","hello"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["  padded  ab","a.b.c.leading"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello","LLO"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["Hello Worldtrailing.","a.b.c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2emoji \ud83d\udc4d\ud83c\udffd mix","a.b.ctrailing."],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["abc",".leading"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["KEY_NA","key_name-1"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["key_name-1","abc"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["./x/**/*.json","a..b"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","a\ud83d\ude00b\ud83d\ude00chello"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["src/a/b.ts","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","é"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["abc","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello world","trailing.trailing."],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["tab\tseparated","separ"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ΣΊΣΥΦΟΣ","trailing.hello world"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ünïcödé",""],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["tab\tseparated","Hello Worldhello"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["HELLOstraße","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["{name} has {count} items","é"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["./x/**/*.json","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["b",":ab"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["pad","  padded  "],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["straß","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["hello world","abc"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ünïcödé","ns:key.path"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["","Hello World"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a..bHELLO","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a","Hello World"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["key_name-1{name} has {count} items","HELLO"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":[".leading","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["L","hello world"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["héllo wörld","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["\ud83d\udc4d\ud83c\udffd thumbs","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["日本語","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["é","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["İstanbul","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["straße","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ılık ırmak","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a b","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ΣΊΣΥΦΟΣ","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a\ud83d\ude00b","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["﻿bom","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a²b x½ y①","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["aⅠb Ⅻ","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a\ud801\udc00b \ud835\udc00bc","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["कि ٣٤","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["Iı İi","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["K K k","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ſ s S","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["a b c　d","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["١٢٣ ٤٥","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["\ud835\udfd8\ud835\udfd9 ²³","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["snake_case foo-bar o'neil","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ǅungla Ǆ","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["one\r\ntwo threefour","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["café café","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["ΣΑΣ σας ς","straße"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","héllo wörld"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","日本語"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2",""],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","İstanbul"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","ılık ırmak"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","a b"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","a\ud83d\ude00b"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","﻿bom"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","a²b x½ y①"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","aⅠb Ⅻ"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","a\ud801\udc00b \ud835\udc00bc"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","कि ٣٤"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","Iı İi"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","K K k"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","ſ s S"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","a b c　d"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","١٢٣ ٤٥"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","\ud835\udfd8\ud835\udfd9 ²³"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","snake_case foo-bar o'neil"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","ǅungla Ǆ"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","one\r\ntwo threefour"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","café café"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["line1\nline2","ΣΑΣ σας ς"],"ok":[]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 0\n[Events]\nFormat: Start, End, Text\nDialogue: 0:02:03.45, INVALID, hello,world\nComment: carry me",""],"ok":["style","Default","0","event","123450","126450","","","","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 1, Sign\r\n[Events]\r\nDialogue: 0,02:04,123456,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","1","event","124000","127000","0:04:45.35","Sign","0","fx,{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 2\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","500","3500","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 3\n[Events]\nDialogue: 0,0:00:08,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","","event","8000","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 4\r\n[Events]\r\nDialogue: 0,05:70.0,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","4","event","370000","373000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 5, ſ\r[Events]\rDialogue: 0,45:14,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","5"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 6\n[Events]\nDialogue: 0,2:1:00.34,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","7260340","7263340","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 7\r\n[Events]\r\nFormat: Start, End, Text\nDialogue: 01:00, 0:04:45.35, {\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","","event","60000","285350","","","","{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 8\r[Events]\rDialogue: 0,broken,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","8"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 9, 日本語\n[Events]\nDialogue: 0,0:02:03.45,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","4","event","123450","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 10\r\n[Events]\r\nDialogue: 0,02:04,123456,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","124000","127000","INVALID","ı","0","fx,a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 11\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","","event","500","285350","ſ","n","fx","hello"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 12\n[Events]\nDialogue: 0,0:00:08,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","12","event","8000","11000","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 0, Sign\r\n[Events]\r\nDialogue: 0,05:70.0,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","0"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 1\r[Events]\rFormat: Start, End, Text\nDialogue: 45:14, INVALID, Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","2714000","2717000","","","","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 2\n[Events]\nDialogue: 0,2:1:00.34,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 3\r\n[Events]\r\nDialogue: 0,01:00,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","3","event","60000","63000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 4, ſ\r[Events]\rDialogue: 0,broken,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","4"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 5\n[Events]\nDialogue: 0,0:02:03.45,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","123450","126450","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 6\r\n[Events]\r\nDialogue: 0,02:04,123456,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","","event","124000","127000","0:04:45.35","Sign","0","fx,{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 7\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","7","event","500","3500","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 8, 日本語\n[Events]\nFormat: Start, End, Text\nDialogue: 0:00:08, 0:04:45.35, \nComment: carry me",""],"ok":["style","日本語","8","event","8000","285350","","","",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 9\r\n[Events]\r\nDialogue: 0,05:70.0,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","370000","373000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 10\r[Events]\rDialogue: 0,45:14,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 11\n[Events]\nDialogue: 0,2:1:00.34,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","6","event","7260340","7263340","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 12, Sign\r\n[Events]\r\nDialogue: 0,01:00,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","12","event","60000","285350","Sign","n","fx","{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 0\r[Events]\rDialogue: 0,broken,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 1\n[Events]\nDialogue: 0,0:02:03.45,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","","event","123450","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 2\r\n[Events]\r\nFormat: Start, End, Text\nDialogue: 02:04,123456, INVALID, a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","2","event","124000","127000","","","","INVALID, a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 3, ſ\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","3","event","500","285350","ſ","n","fx","hello"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 4\n[Events]\nDialogue: 0,0:00:08,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","8000","11000","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 5\r\n[Events]\r\nDialogue: 0,05:70.0,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 6\r[Events]\rDialogue: 0,45:14,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","6","event","2714000","2717000","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 7, 日本語\n[Events]\nDialogue: 0,2:1:00.34,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","9"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 8\r\n[Events]\r\nDialogue: 0,01:00,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","60000","63000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 9\r[Events]\rFormat: Start, End, Text\nDialogue: broken, 0:04:45.35,   hello\rComment: carry me",""],"ok":["style","ſ",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 10\n[Events]\nDialogue: 0,0:02:03.45,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","5","event","123450","126450","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 11, Sign\r\n[Events]\r\nDialogue: 0,02:04,123456,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","11","event","124000","127000","0:04:45.35","Sign","0","fx,{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 12\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","500","3500","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 0\n[Events]\nDialogue: 0,0:00:08,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","","event","8000","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 1\r\n[Events]\r\nDialogue: 0,05:70.0,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","1","event","370000","373000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 2, ſ\r[Events]\rDialogue: 0,45:14,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","2"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 3\n[Events]\nFormat: Start, End, Text\nDialogue: 2:1:00.34, INVALID, hello,world\nComment: carry me",""],"ok":["style","Default","","event","7260340","7263340","","","","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 4\r\n[Events]\r\nDialogue: 0,01:00,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","","event","60000","285350","Sign","n","fx","{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 5\r[Events]\rDialogue: 0,broken,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","5"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 6, 日本語\n[Events]\nDialogue: 0,0:02:03.45,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","8","event","123450","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 7\r\n[Events]\r\nDialogue: 0,02:04,123456,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","124000","127000","INVALID","ı","0","fx,a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 8\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","","event","500","285350","ſ","n","fx","hello"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 9\n[Events]\nDialogue: 0,0:00:08,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","4","event","8000","11000","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 10, Sign\r\n[Events]\r\nFormat: Start, End, Text\nDialogue: 05:70.0, 0:04:45.35, {\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","10"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 11\r[Events]\rDialogue: 0,45:14,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","2714000","2717000","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 12\n[Events]\nDialogue: 0,2:1:00.34,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 0\r\n[Events]\r\nDialogue: 0,01:00,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","0","event","60000","63000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 1, ſ\r[Events]\rDialogue: 0,broken,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","1"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 2\n[Events]\nDialogue: 0,0:02:03.45,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","123450","126450","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 3\r\n[Events]\r\nDialogue: 0,02:04,123456,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","","event","124000","127000","0:04:45.35","Sign","0","fx,{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 4\r[Events]\rFormat: Start, End, Text\nDialogue: 123456789123456789123456:00:00.5, INVALID, Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","4","event","500","3500","","","","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 5, 日本語\n[Events]\nDialogue: 0,0:00:08,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","7","event","8000","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 6\r\n[Events]\r\nDialogue: 0,05:70.0,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","370000","373000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 7\r[Events]\rDialogue: 0,45:14,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 8\n[Events]\nDialogue: 0,2:1:00.34,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","8","event","7260340","7263340","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 9, Sign\r\n[Events]\r\nDialogue: 0,01:00,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","9","event","60000","285350","Sign","n","fx","{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 10\r[Events]\rDialogue: 0,broken,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 11\n[Events]\nFormat: Start, End, Text\nDialogue: 0:02:03.45, 0:04:45.35, \nComment: carry me",""],"ok":["style","日本語","","event","123450","285350","","","",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 12\r\n[Events]\r\nDialogue: 0,02:04,123456,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","12","event","124000","127000","INVALID","ı","0","fx,a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 0, ſ\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","0","event","500","285350","ſ","n","fx","hello"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 1\n[Events]\nDialogue: 0,0:00:08,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","8000","11000","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 2\r\n[Events]\r\nDialogue: 0,05:70.0,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 3\r[Events]\rDialogue: 0,45:14,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","3","event","2714000","2717000","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 4, 日本語\n[Events]\nDialogue: 0,2:1:00.34,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","4"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 5\r\n[Events]\r\nFormat: Start, End, Text\nDialogue: 01:00, INVALID, a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","60000","63000","","","","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 6\r[Events]\rDialogue: 0,broken,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 7\n[Events]\nDialogue: 0,0:02:03.45,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","9","event","123450","126450","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 8, Sign\r\n[Events]\r\nDialogue: 0,02:04,123456,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","8","event","124000","127000","0:04:45.35","Sign","0","fx,{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 9\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","500","3500","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 10\n[Events]\nDialogue: 0,0:00:08,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","","event","8000","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 11\r\n[Events]\r\nDialogue: 0,05:70.0,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","11","event","370000","373000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 12, ſ\r[Events]\rFormat: Start, End, Text\nDialogue: 45:14, 0:04:45.35,   hello\rComment: carry me",""],"ok":["style","ſ","12"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 0\n[Events]\nDialogue: 0,2:1:00.34,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","7260340","7263340","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 1\r\n[Events]\r\nDialogue: 0,01:00,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","","event","60000","285350","Sign","n","fx","{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 2\r[Events]\rDialogue: 0,broken,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","2"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 3, 日本語\n[Events]\nDialogue: 0,0:02:03.45,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","3","event","123450","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 4\r\n[Events]\r\nDialogue: 0,02:04,123456,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","124000","127000","INVALID","ı","0","fx,a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 5\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","","event","500","285350","ſ","n","fx","hello"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 6\n[Events]\nFormat: Start, End, Text\nDialogue: 0:00:08, INVALID, hello,world\nComment: carry me",""],"ok":["style","Default","8","event","8000","11000","","","","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 7, Sign\r\n[Events]\r\nDialogue: 0,05:70.0,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","7"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 8\r[Events]\rDialogue: 0,45:14,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","2714000","2717000","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 9\n[Events]\nDialogue: 0,2:1:00.34,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 10\r\n[Events]\r\nDialogue: 0,01:00,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","10","event","60000","63000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 11, ſ\r[Events]\rDialogue: 0,broken,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","11"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 12\n[Events]\nDialogue: 0,0:02:03.45,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","123450","126450","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 0\r\n[Events]\r\nFormat: Start, End, Text\nDialogue: 02:04,123456, 0:04:45.35, {\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","","event","124000","127000","","","","0:04:45.35, {\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 1\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","1","event","500","3500","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 2, 日本語\n[Events]\nDialogue: 0,0:00:08,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","2","event","8000","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 3\r\n[Events]\r\nDialogue: 0,05:70.0,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","370000","373000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 4\r[Events]\rDialogue: 0,45:14,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 5\n[Events]\nDialogue: 0,2:1:00.34,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","7","event","7260340","7263340","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 6, Sign\r\n[Events]\r\nDialogue: 0,01:00,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","6","event","60000","285350","Sign","n","fx","{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 7\r[Events]\rFormat: Start, End, Text\nDialogue: broken, INVALID, Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 8\n[Events]\nDialogue: 0,0:02:03.45,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","","event","123450","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 9\r\n[Events]\r\nDialogue: 0,02:04,123456,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","9","event","124000","127000","INVALID","ı","0","fx,a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 10, ſ\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","10","event","500","285350","ſ","n","fx","hello"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 11\n[Events]\nDialogue: 0,0:00:08,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","8000","11000","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 12\r\n[Events]\r\nDialogue: 0,05:70.0,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 0\r[Events]\rDialogue: 0,45:14,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","0","event","2714000","2717000","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 1, 日本語\n[Events]\nFormat: Start, End, Text\nDialogue: 2:1:00.34, 0:04:45.35, \nComment: carry me",""],"ok":["style","日本語","1"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 2\r\n[Events]\r\nDialogue: 0,01:00,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","60000","63000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 3\r[Events]\rDialogue: 0,broken,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 4\n[Events]\nDialogue: 0,0:02:03.45,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","4","event","123450","126450","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 5, Sign\r\n[Events]\r\nDialogue: 0,02:04,123456,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","5","event","124000","127000","0:04:45.35","Sign","0","fx,{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 6\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","500","3500","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 7\n[Events]\nDialogue: 0,0:00:08,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","","event","8000","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 8\r\n[Events]\r\nFormat: Start, End, Text\nDialogue: 05:70.0, INVALID, a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","8","event","370000","373000","","","","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 9, ſ\r[Events]\rDialogue: 0,45:14,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","9"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 10\n[Events]\nDialogue: 0,2:1:00.34,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","7260340","7263340","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 11\r\n[Events]\r\nDialogue: 0,01:00,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","","event","60000","285350","Sign","n","fx","{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 12\r[Events]\rDialogue: 0,broken,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","12"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 0, 日本語\n[Events]\nDialogue: 0,0:02:03.45,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","0","event","123450","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 1\r\n[Events]\r\nDialogue: 0,02:04,123456,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","124000","127000","INVALID","ı","0","fx,a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 2\r[Events]\rFormat: Start, End, Text\nDialogue: 123456789123456789123456:00:00.5, 0:04:45.35,   hello\rComment: carry me",""],"ok":["style","ſ","","event","500","285350","","","","hello"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 3\n[Events]\nDialogue: 0,0:00:08,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","3","event","8000","11000","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 4, Sign\r\n[Events]\r\nDialogue: 0,05:70.0,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","4"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 5\r[Events]\rDialogue: 0,45:14,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","2714000","2717000","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 6\n[Events]\nDialogue: 0,2:1:00.34,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 7\r\n[Events]\r\nDialogue: 0,01:00,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","7","event","60000","63000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 8, ſ\r[Events]\rDialogue: 0,broken,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","8"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 9\n[Events]\nFormat: Start, End, Text\nDialogue: 0:02:03.45, INVALID, hello,world\nComment: carry me",""],"ok":["style","Default","","event","123450","126450","","","","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 10\r\n[Events]\r\nDialogue: 0,02:04,123456,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","","event","124000","127000","0:04:45.35","Sign","0","fx,{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 11\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","11","event","500","3500","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 12, 日本語\n[Events]\nDialogue: 0,0:00:08,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","12","event","8000","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 0\r\n[Events]\r\nDialogue: 0,05:70.0,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","370000","373000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 1\r[Events]\rDialogue: 0,45:14,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 2\n[Events]\nDialogue: 0,2:1:00.34,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","2","event","7260340","7263340","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 3, Sign\r\n[Events]\r\nFormat: Start, End, Text\nDialogue: 01:00, 0:04:45.35, {\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","3","event","60000","285350","","","","{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 4\r[Events]\rDialogue: 0,broken,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 5\n[Events]\nDialogue: 0,0:02:03.45,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","","event","123450","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 6\r\n[Events]\r\nDialogue: 0,02:04,123456,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","6","event","124000","127000","INVALID","ı","0","fx,a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 7, ſ\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","7","event","500","285350","ſ","n","fx","hello"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 8\n[Events]\nDialogue: 0,0:00:08,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","8000","11000","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 9\r\n[Events]\r\nDialogue: 0,05:70.0,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 10\r[Events]\rFormat: Start, End, Text\nDialogue: 45:14, INVALID, Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","10","event","2714000","2717000","","","","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 11, 日本語\n[Events]\nDialogue: 0,2:1:00.34,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","6"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 12\r\n[Events]\r\nDialogue: 0,01:00,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","60000","63000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 0\r[Events]\rDialogue: 0,broken,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 1\n[Events]\nDialogue: 0,0:02:03.45,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","1","event","123450","126450","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 2, Sign\r\n[Events]\r\nDialogue: 0,02:04,123456,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","2","event","124000","127000","0:04:45.35","Sign","0","fx,{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 3\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","500","3500","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 4\n[Events]\nFormat: Start, End, Text\nDialogue: 0:00:08, 0:04:45.35, \nComment: carry me",""],"ok":["style","日本語","","event","8000","285350","","","",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 5\r\n[Events]\r\nDialogue: 0,05:70.0,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","5","event","370000","373000","ı","n","fx","a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Alignment, Name\rStyle: 6, ſ\r[Events]\rDialogue: 0,45:14,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","6"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: Default, 7\n[Events]\nDialogue: 0,2:1:00.34,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","","event","7260340","7263340","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: Sign, 8\r\n[Events]\r\nDialogue: 0,01:00,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","","event","60000","285350","Sign","n","fx","{\\pos(15,20)}文字"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\rFormat: Name, Alignment\rStyle: Bottom — English, 9\r[Events]\rDialogue: 0,broken,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","9"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Alignment, Name\nStyle: 10, 日本語\n[Events]\nDialogue: 0,0:02:03.45,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語","5","event","123450","285350","日本語","n","fx",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\n\r\nStyle: ı, 11\r\n[Events]\r\nFormat: Start, End, Text\nDialogue: 02:04,123456, INVALID, a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","","event","124000","127000","","","","INVALID, a <i>b</i>"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: ſ, 12\r[Events]\rDialogue: 0,123456789123456789123456:00:00.5,0:04:45.35,ſ,n,0,0,0,fx,  hello\rComment: carry me",""],"ok":["style","ſ","","event","500","285350","ſ","n","fx","hello"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\nFormat: Name, Alignment\nStyle: Default, 0\n[Events]\nDialogue: 0,0:00:08,INVALID,Default,n,0,0,0,fx,hello,world\nComment: carry me",""],"ok":["style","Default","0","event","8000","11000","Default","n","fx","hello,world"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Alignment, Name\r\nStyle: 1, Sign\r\n[Events]\r\nDialogue: 0,05:70.0,0:04:45.35,Sign,n,0,0,0,fx,{\\pos(15,20)}文字\r\nComment: carry me",""],"ok":["style","Sign","1"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\rStyle: Bottom — English, 2\r[Events]\rDialogue: 0,45:14,INVALID,Bottom — English,n,0,0,0,fx,Dum\\Nwords\\h\rComment: carry me",""],"ok":["style","Bottom — English","","event","2714000","2717000","Bottom — English","n","fx","Dum\\Nwords\\h"]}
+{"fn":"autoSyncAssScanForParity","args":["[V4 Styles]\n\nStyle: 日本語, 3\n[Events]\nDialogue: 0,2:1:00.34,0:04:45.35,日本語,n,0,0,0,fx,\nComment: carry me",""],"ok":["style","日本語",""]}
+{"fn":"autoSyncAssScanForParity","args":["[V4+ Styles]\r\nFormat: Name, Alignment\r\nStyle: ı, 4\r\n[Events]\r\nDialogue: 0,01:00,INVALID,ı,n,0,0,0,fx,a <i>b</i>\r\nComment: carry me",""],"ok":["style","ı","4","event","60000","63000","ı","n","fx","a <i>b</i>"]}
