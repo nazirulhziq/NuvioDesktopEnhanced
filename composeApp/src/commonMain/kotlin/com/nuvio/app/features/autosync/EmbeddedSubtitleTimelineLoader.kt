@@ -1258,17 +1258,13 @@ internal object EmbeddedSubtitleTimelineLoader {
     }
 
     private fun findElementIdOffsets(bytes: ByteArray, id: Long): List<Int> {
-        val idBytes = elementIdBytes(id)
-        if (idBytes.isEmpty() || bytes.size < idBytes.size) return emptyList()
-        val result = mutableListOf<Int>()
-        outer@ for (index in 0..bytes.size - idBytes.size) {
-            for (offset in idBytes.indices) {
-                if (bytes[index + offset] != idBytes[offset]) continue@outer
-            }
+        val marker = elementIdBytes(id)
+        val candidates = findMatroskaMarkerOffsetsForPlatform(bytes, marker)
+            ?: findMatroskaMarkerOffsetsKotlin(bytes, marker)
+        return candidates.filter { index ->
             val parsed = readElement(bytes, index, bytes.size)
-            if (parsed?.id == id && parsed.size != null) result += index
+            parsed?.id == id && parsed.size != null
         }
-        return result
     }
 
     private fun elementIdBytes(id: Long): ByteArray {
