@@ -1215,14 +1215,22 @@ internal object AutomaticSubtitleSync {
                     suitability = referenceSuitabilityScore(track, target),
                 )
             }
-            .sortedWith(
-                compareByDescending<RankedReferenceCandidate> {
-                    if (it.track.key == preferredReferenceKey) 1 else 0
-                }.thenByDescending { it.cheapAffinity }
-                    .thenByDescending { it.suitability }
-                    .thenBy { isSdhReferenceTrack(it.track) }
-                    .thenBy { it.track.key },
-            )
+            .let { candidates ->
+                val ordered = orderReferenceRowsForPlatform(candidates.size) { index ->
+                    val row = candidates[index]
+                    ReferenceRankRow(
+                        row.track.key == preferredReferenceKey, row.cheapAffinity, row.suitability,
+                        isSdhReferenceTrack(row.track), row.track.key,
+                    )
+                }
+                ordered?.map(candidates::get) ?: candidates.sortedWith(
+                    compareByDescending<RankedReferenceCandidate> { it.track.key == preferredReferenceKey }
+                        .thenByDescending { it.cheapAffinity }
+                        .thenByDescending { it.suitability }
+                        .thenBy { isSdhReferenceTrack(it.track) }
+                        .thenBy { it.track.key },
+                )
+            }
 
     private fun referenceCueRatio(
         track: ReferenceTrack,
@@ -1571,13 +1579,21 @@ internal object AutomaticSubtitleSync {
         )
     }
 
-    private fun orderReferenceProfiles(profiles: List<ReferenceProfile>): List<ReferenceProfile> =
-        profiles.sortedWith(
+    private fun orderReferenceProfiles(profiles: List<ReferenceProfile>): List<ReferenceProfile> {
+        val picked = orderReferenceRowsForPlatform(profiles.size) { index ->
+            val profile = profiles[index]
+            ReferenceRankRow(
+                profile.fullDialogue, profile.rankingScore, 0.0,
+                isSdhReferenceTrack(profile.track), profile.track.key,
+            )
+        }
+        return picked?.map(profiles::get) ?: profiles.sortedWith(
             compareByDescending<ReferenceProfile> { it.fullDialogue }
                 .thenByDescending { it.rankingScore }
                 .thenBy { isSdhReferenceTrack(it.track) }
                 .thenBy { it.track.key },
         )
+    }
 
     private fun isForcedReferenceTrack(track: ReferenceTrack): Boolean {
         if ((track.selectionFlags and AutoSyncTrackFlags.SELECTION_FLAG_FORCED) != 0) return true
@@ -1621,6 +1637,7 @@ internal object AutomaticSubtitleSync {
 
     private fun deduplicateReferenceCues(cues: List<SubtitleSyncCue>): List<SubtitleSyncCue> {
         if (cues.size < 2) return cues
+        deduplicateReferenceCuesForPlatform(cues, ::normalizedCueText)?.let { return it }
         val sorted = cues.sortedBy { it.startTimeMs }
         val out = ArrayList<SubtitleSyncCue>(sorted.size)
         for (cue in sorted) {
