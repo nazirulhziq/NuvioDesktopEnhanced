@@ -14,6 +14,7 @@ internal object WindowsPilot {
 
     fun configure(args: Array<String>) {
         if ("--kotlin" in args) engine = "Kotlin"
+        System.setProperty("nuvio.autosync.mp4edits.rust", if (engine == "Rust" && "--rust-mp4-edits" in args) "on" else "off")
         for (key in listOf("m3u", "xmltv", "xmltv.guide", "srt", "vtt", "ass", "ttml", "autosync.coarse", "autosync.match", "autosync.timeline", "autosync.ranking", "autosync.fine", "autosync.centers", "autosync.localshift", "autosync.summary", "autosync.delayvalidation", "autosync.timing", "autosync.coverage", "autosync.sweep", "autosync.unitactivity", "autosync.sampledcandidates", "autosync.sampledvotes", "autosync.textboundaries", "autosync.arrowtiming", "autosync.asstiming", "autosync.referencegroups", "autosync.assoutput", "autosync.arrowoutput", "autosync.indexedassdialogue", "autosync.referenceaffinity", "autosync.asstypeset", "autosync.externalcueorder", "autosync.encodingwords", "autosync.cuetext", "autosync.arrowparser", "autosync.matroskamarker", "autosync.matroskacuerows", "autosync.mp4samplewalk")) {
             System.setProperty("nuvio.$key.rust", if (engine == "Rust") "on" else "off")
         }
@@ -91,6 +92,7 @@ internal object WindowsPilot {
         com.nuvio.app.features.autosync.verifyMatroskaMarkerPilot()
         com.nuvio.app.features.autosync.verifyMatroskaCueRowsPilot()
         com.nuvio.app.features.autosync.verifyMp4SampleWalkPilot()
+        com.nuvio.app.features.autosync.verifyMp4SubtitleEditsPilot()
         com.nuvio.app.features.autosync.verifyCoarseRankingPilot()
         com.nuvio.app.features.autosync.verifyFineActivityPilot()
         com.nuvio.app.features.autosync.verifyCueMatchCentersPilot()

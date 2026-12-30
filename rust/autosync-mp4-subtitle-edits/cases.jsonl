@@ -1,0 +1,419 @@
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["hello","./x/**/*.jsonİstanbul"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[":tab\tseparated","tab\tseparateda"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a..b","hello world"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a:","a:b:c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["abc","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","a:b:cHELLO"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["﻿bom{name} has {count} items","İstanbul"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["İstanbul","ANB"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ünïcödéHello World","Hello World"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c","\ud83d\ude00ns:key.path"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ΣΊΣΥΦΟΣ","ΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["\ud83d\ude00","ünïcödé"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[".leading","ab"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[":",":"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["straße","ünïcödé"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1","abc"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["{name} has {count} items","{name} has {count} items"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ab","a"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["./x/**/*.json","ON"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a:b:c",":B"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a:b:c","src/a/b.ts"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[" ","  padded  "],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1","src/a/b.ts"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["src/a/b.tsline1\nline2","/B.TS"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello Worldtab\tseparated","{name} has {count} itemsHello World"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["HELLO","src/a/b.ts﻿bom"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["-","﻿bomkey_name-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c","abc"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[".leading","ns:key.path"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["src/a/b.tsemoji \ud83d\udc4d\ud83c\udffd mix","é"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["é","Hello World"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ed",":tab\tseparated"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["line1\nline2﻿bom","m"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c日本語のテキスト","日本語のテキストa\ud83d\ude00b\ud83d\ude00c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c","."],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00ckey_name-1","tab\tseparated"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[":","trailing."],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c","{name} has {count} items"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["c","a.b.c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","straße"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["in","trailing."],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello World","tab\tseparated"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1","A"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["\ud83d\ude00日本語のテキスト","line1\nline2"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["İstanbul","Hello World:"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ne","line1\nline2"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["src/a/b.ts","S"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a..b","  padded  tab\tseparated"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a:b:c",""],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[".leading","straße"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ünïcödé","ns:key.path"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["C","a\ud83d\ude00b\ud83d\ude00c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ab","b"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ünïcödé","tab\tseparated"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a..bhello world","A.."],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello Worlda..b","a.."],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["straße{name} has {count} items","a:b:c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["straße","src/a/b.ts"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["﻿bom","bom"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["\ud83d\ude00","a  padded  "],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["HELLO","./x/**/*.jsonhello world"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello World","L"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["C","abca"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["src/a/b.ts",""],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["﻿bom","aΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["é","Hello Worldtab\tseparated"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1key_name-1","y_n"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ünïcödéa..b","trailing."],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ab","ab"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["parateda","tab\tseparatedabc"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["src/a/b.ts","a:b:c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a..b","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["abc","abc"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["日本語のテキスト","a\ud83d\ude00b\ud83d\ude00c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1","./x/**/*.json"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ns:key.path"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a..bab","ba"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a:b:c","A"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["İstanbul","abc"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a..b","ab"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ΣΊΣΥΦΟΣ","Ο"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["é","a..b.leading"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a..b","a\ud83d\ude00b\ud83d\ude00ctrailing."],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["e","é"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00ca.b.c","c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["\ud83d\ude00","a:b:c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["tab\tseparated","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["日本語のテキスト","hello"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c","﻿bom"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["trailing.","straße\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ΟΣ","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00ca.b.c","hello world"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a","{name} has {count} items"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ns:key.path","hello{name} has {count} items"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["tab\tseparated","line1\nline2"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["HELLOİstanbul","HELLO"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["  padded  ",":"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["om","﻿boma"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ab","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a","HELLO"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["src/a/b.tsa\ud83d\ude00b\ud83d\ude00c","hello world"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["aline1\nline2","line2"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["{name} has {count} items","./x/**/*.json"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["","日本語のテキスト"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["abc","trailing.  padded  "],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["l","hello"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ΣΊΣΥΦΟΣ",""],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["./x/**/*.json","hello world"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["İstanbul","Hello World"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["日本語のテキスト./x/**/*.json","key_name-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["éé","é"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[".leadingHello World","hello"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ΣΊΣΥΦΟΣ","İstanbul"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["line1\nline2","key_name-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["İstanbul","./x/**/*.json"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c\ud83d\ude00","ünïcödéemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["  padded  ","a"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[".leading","key_name-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello WorldHello World","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["trailing.ns:key.path","iling.ns:key"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["hello worlda..b","HELLO"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["日本語のテキスト","  padded  "],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["COUNT} ITEM","{name} has {count} items"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["HELLO","line1\nline2"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["﻿bom","a..b"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["E","line1\nline2"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["./x/**/*.json","hello"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c","ünïcödé"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ünïcödé","a\ud83d\ude00b\ud83d\ude00ckey_name-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["  padded  ","ünïcödéünïcödé"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["tab\tseparated","A"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["﻿bom","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["tab\tseparated","abca:b:c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["straßea","a"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c","./x/**/*.json"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["abc{name} has {count} items","a..b"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["","Hello World"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["abc","HELLO"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["{name} has {count} itemsé",":"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a",".leading"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["hello world","a.b.c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["src/a/b.ts:","ab"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["{name} has {count} items","{c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["./x/**/*.json","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello World","straße"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1","a.b.c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello World","hello"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello World\ud83d\ude00","a..b"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["O","﻿bom"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a","hello world"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ΣΊΣΥΦΟΣ","ΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["./x/**/*.json","a.leading"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["hello world","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a","a"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["s","ns:key.path"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["\ud83d\ude00","\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a..b"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["hello world","lo "],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello World","a.b.c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[".leading","trailing."],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["straße","a\ud83d\ude00b\ud83d\ude00c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["","hello"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ΣΊΣΥΦΟΣ","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1straße","emoji \ud83d\udc4d\ud83c\udffd mixa.b.c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1emoji \ud83d\udc4d\ud83c\udffd mix","emoji"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["line1\nline2","Hello World"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["e","straße"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["hello world","d"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ΣΊΣΥΦΟΣ","src/a/b.ts"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["İstanbulkey_name-1","straße"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a{name} has {count} items","a{name} has {count} ite"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1key_name-1","ame-"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","b\ud83d\ude00c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["trailing.","abline1\nline2"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["",".leading"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["Hello World","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["abca.b.c","tab\tseparated"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["hello","ΣΊΣΥΦΟΣline1\nline2"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a.b.c","ns:key.pathHello World"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[".leading",".leading"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["abc",".leading"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["","a..babc"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[":","ab"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["abca..b","ns:key.path"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["日本語のテキスト","ünïcödéabc"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a..bΣΊΣΥΦΟΣ","ab"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1.leading","trailing."],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ünïcödé","a:b:c"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["tab\tseparated","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":[".leadingemoji \ud83d\udc4d\ud83c\udffd mix","NGEMOJI "],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["\ud83d\ude00","Hello World"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["key_name-1","İstanbul日本語のテキスト"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a:b:c","{name} has {count} items"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["straße","raße"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["é{name} has {count} items","s"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["héllo wörld","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["\ud83d\udc4d\ud83c\udffd thumbs","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["日本語","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["é","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["İstanbul","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["straße","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ılık ırmak","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a b","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["ΣΊΣΥΦΟΣ","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["﻿bom","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a²b x½ y①","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["aⅠb Ⅻ","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud801\udc00b \ud835\udc00bc","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["कि ٣٤","b\ud83d\ude00"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","héllo wörld"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","日本語"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c",""],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","é"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","İstanbul"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","straße"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","ılık ırmak"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a b"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","ΣΊΣΥΦΟΣ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a\ud83d\ude00b"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","﻿bom"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a²b x½ y①"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","aⅠb Ⅻ"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a\ud801\udc00b \ud835\udc00bc"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["a\ud83d\ude00b\ud83d\ude00c","कि ٣٤"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,1000,1000,0"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0","1000,90000,1000,1,0,1000"],"ok":[0,-11111,23]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1","2000,600,1000,1,3000,-1,9000,1200"],"ok":[12000000,2666667,24]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1","3000,7,1000,1,1100,0,2800,3000"],"ok":[3900000,0,23,-141757142,25]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0","4000,0,1000,1,25000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0","5000,1000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1","6000,90000,1000,1,0,-1"],"ok":[66677,11,23,11122,24,22233,25,33344,26,44455,27,55566,28]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0","7000,600,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0","8000,7,1000,0"],"ok":[1142857142,0,23,142857142,24,285714285,25,428571428,26,571428571,27,714285714,28,857142857,29,1000000000,30]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1","9000,0,1000,1,0,1000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1","10000,1000,1000,1,3000,-1,9000,1200"],"ok":[12000000,1800000,24,3800000,25,4800000,26,5800000,27,5800000,28,7800000,29,8800000,30,9800000,31,9800000,32]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0","11000,90000,1000,1,1100,0,2800,3000"],"ok":[3900000,11111,24,22222,25,33333,26,44444,27,55555,28,66666,29,77777,30,88888,31,100000,32,111111,33,1077778,24,1088889,25,1100000,26,1111111,27,1122222,28,1133333,29,1144444,30,1155555,31,1166666,32,1177777,33]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1","12000,600,1000,1,25000,0"],"ok":[25000000,0,23,1666666,24,3333333,25,5000000,26,6666666,27,8333333,28,10000000,29,11666666,30,13333333,31,15000000,32,16666666,33,18333333,34]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0","13000,7,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1","14000,0,1000,1,0,-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1,6000,29,1,7000,30,1,8000,31,1,8000,32,1,10000,33,1,11000,34,1,12000,35,1,12000,36,1,14000,37,1","15000,1000,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0","16000,90000,1000,0"],"ok":[177777,0,23,11111,24,22222,25,33333,26,44444,27,55555,28,66666,29,77777,30,88888,31,100000,32,111111,33,122222,34,133333,35,144444,36,155555,37,166666,38]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0","17000,600,1000,1,0,1000"],"ok":[26666666,-1666666,23,0,24,1666666,25,3333333,26,5000000,27,6666666,28,8333333,29,10000000,30,11666666,31,13333333,32,15000000,33,16666666,34,18333333,35,20000000,36,21666666,37,23333333,38,25000000,39]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1,14000,37,1,15000,38,1,16000,39,1,17000,40,1","18000,7,1000,1,3000,-1,9000,1200"],"ok":[12000000,-25571428,24]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,0,1000,1,1100,0,2800,3000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0","1000,1000,1000,1,25000,0"],"ok":[25000000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1","2000,90000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0","3000,600,1000,1,0,-1"],"ok":[5001666,1666,23,1668333,24,3335000,25]}
+{"fn":"mp4SubtitleEditsForParity","args":["9223372036854774807,23,0,9223372036854774808,24,1,9223372036854774809,25,0,9223372036854774810,26,0","4000,7,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1","5000,0,1000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1","6000,1000,1000,1,0,1000"],"ok":[5000000,-1000000,23,-1000000,24,1000000,25,2000000,26,3000000,27,3000000,28]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0","7000,90000,1000,1,3000,-1,9000,1200"],"ok":[12000000,2997778,24,3008888,25,3020000,26,3031111,27,3042222,28,3053333,29]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1","8000,600,1000,1,1100,0,2800,3000"],"ok":[3900000,0,23,1100000,26,2766666,27]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0","9000,7,1000,1,25000,0"],"ok":[25000000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1","10000,0,1000,1,1300,-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1,6000,29,1,7000,30,1,8000,31,1,8000,32,1,10000,33,1","11000,1000,1000,1,0,-1"],"ok":[11001000,1000,23,1000,24,2001000,25,3001000,26,4001000,27,4001000,28,6001000,29,7001000,30,8001000,31,8001000,32,10001000,33]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0","12000,90000,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0","13000,600,1000,0"],"ok":[21666666,0,23,1666666,24,3333333,25,5000000,26,6666666,27,8333333,28,10000000,29,11666666,30,13333333,31,15000000,32,16666666,33,18333333,34,20000000,35]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1","14000,7,1000,1,0,1000"],"ok":[1857142857,-142857142,23,0,24,142857142,25,285714285,26,428571428,27,571428571,28,714285714,29,857142857,30,1000000000,31,1142857142,32,1285714285,33,1428571428,34,1571428571,35,1714285714,36]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0","15000,0,1000,1,3000,-1,9000,1200"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1,10000,33,0,11000,34,0,12000,35,0,12000,36,1,14000,37,0,15000,38,0","16000,1000,1000,1,1100,0,2800,3000"],"ok":[3900000,0,24,-1900000,24,100000,25,1100000,26,2100000,27,2100000,28]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1,14000,37,1,15000,38,1,16000,39,1","17000,90000,1000,1,25000,0"],"ok":[25000000,0,23,11111,24,22222,25,33333,26,44444,27,55555,28,66666,29,77777,30,88888,31,100000,32,111111,33,122222,34,133333,35,144444,36,155555,37,166666,38,177777,39]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0,17000,40,1","18000,600,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,7,1000,1,0,-1"],"ok":[142857]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1","1000,0,1000,1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1","2000,1000,1000,0"],"ok":[2000000,0,23,0,24]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0","3000,90000,1000,1,0,1000"],"ok":[22222,-11111,23,0,24,11111,25]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1","4000,600,1000,1,3000,-1,9000,1200"],"ok":[12000000,2666667,24,4333333,25,6000000,26]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0","5000,7,1000,1,1100,0,2800,3000"],"ok":[3900000,-284614285,24,-141757142,25,1100000,26]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1","6000,0,1000,1,25000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1,6000,29,1","7000,1000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["9223372036854774807,23,0,9223372036854774808,24,1,9223372036854774809,25,0,9223372036854774810,26,0,9223372036854774811,27,0,9223372036854774812,28,1,9223372036854774813,29,0,9223372036854774814,30,0","8000,90000,1000,1,0,-1"],"ok":[88900,9223372036854775807,23,9223372036854775807,24,9223372036854775807,25,9223372036854775807,26,9223372036854775807,27,9223372036854775807,28,9223372036854775807,29,9223372036854775807,30]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0","9000,600,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1","10000,7,1000,0"],"ok":[1428571428,0,23,142857142,24,285714285,25,428571428,26,571428571,27,714285714,28,857142857,29,1000000000,30,1142857142,31,1285714285,32]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0","11000,0,1000,1,0,1000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1,10000,33,0,11000,34,0","12000,1000,1000,1,3000,-1,9000,1200"],"ok":[12000000,1800000,24,3800000,25,4800000,26,5800000,27,5800000,28,7800000,29,8800000,30,9800000,31,9800000,32,11800000,33]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1","13000,90000,1000,1,1100,0,2800,3000"],"ok":[3900000,0,23,11111,24,22222,25,33333,26,44444,27,55555,28,66666,29,77777,30,88888,31,100000,32,111111,33,122222,34,133333,35,1100000,26,1111111,27,1122222,28,1133333,29,1144444,30,1155555,31,1166666,32,1177777,33,1188888,34,1200000,35]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1","14000,600,1000,1,25000,0"],"ok":[25000000,1666666,24,3333333,25,5000000,26,6666666,27,8333333,28,10000000,29,11666666,30,13333333,31,15000000,32,16666666,33,18333333,34,20000000,35,21666666,36]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0","15000,7,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1,14000,37,1,15000,38,1","16000,0,1000,1,0,-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1,10000,33,0,11000,34,0,12000,35,0,12000,36,1,14000,37,0,15000,38,0,16000,39,0","17000,1000,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0,17000,40,1","18000,90000,1000,0"],"ok":[200000,0,23,11111,24,22222,25,33333,26,44444,27,55555,28,66666,29,77777,30,88888,31,100000,32,111111,33,122222,34,133333,35,144444,36,155555,37,166666,38,177777,39,188888,40]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,600,1000,1,0,1000"],"ok":[-1666666]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0","1000,7,1000,1,3000,-1,9000,1200"],"ok":[12000000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1","2000,0,1000,1,1100,0,2800,3000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1","3000,1000,1000,1,25000,0"],"ok":[25000000,0,23,0,24,2000000,25]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0","4000,90000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0","5000,600,1000,1,0,-1"],"ok":[8335000,1666,23,1668333,24,3335000,25,5001666,26,6668333,27]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1","6000,7,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0","7000,0,1000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0","8000,1000,1000,1,0,1000"],"ok":[7000000,-1000000,23,-1000000,24,1000000,25,2000000,26,3000000,27,3000000,28,5000000,29,6000000,30]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1","9000,90000,1000,1,3000,-1,9000,1200"],"ok":[12000000,2997778,24,3008888,25,3020000,26,3031111,27,3042222,28,3053333,29,3064444,30,3075555,31]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1","10000,600,1000,1,1100,0,2800,3000"],"ok":[3900000,-2233333,24,-566666,25,1100000,26,2766666,27]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0","11000,7,1000,1,25000,0"],"ok":[25000000]}
+{"fn":"mp4SubtitleEditsForParity","args":["9223372036854774807,23,1,9223372036854774808,24,1,9223372036854774809,25,1,9223372036854774810,26,1,9223372036854774811,27,1,9223372036854774812,28,1,9223372036854774813,29,1,9223372036854774814,30,1,9223372036854774815,31,1,9223372036854774816,32,1,9223372036854774817,33,1,9223372036854774818,34,1","12000,0,1000,1,1300,-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1,10000,33,0,11000,34,0,12000,35,0","13000,1000,1000,1,0,-1"],"ok":[13001000,1000,23,1000,24,2001000,25,3001000,26,4001000,27,4001000,28,6001000,29,7001000,30,8001000,31,8001000,32,10001000,33,11001000,34,12001000,35]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1","14000,90000,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1,14000,37,1","15000,600,1000,0"],"ok":[25000000,0,23,1666666,24,3333333,25,5000000,26,6666666,27,8333333,28,10000000,29,11666666,30,13333333,31,15000000,32,16666666,33,18333333,34,20000000,35,21666666,36,23333333,37]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0","16000,7,1000,1,0,1000"],"ok":[2142857142,-142857142,23,0,24,142857142,25,285714285,26,428571428,27,571428571,28,714285714,29,857142857,30,1000000000,31,1142857142,32,1285714285,33,1428571428,34,1571428571,35,1714285714,36,1857142857,37,2000000000,38]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0","17000,0,1000,1,3000,-1,9000,1200"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1,6000,29,1,7000,30,1,8000,31,1,8000,32,1,10000,33,1,11000,34,1,12000,35,1,12000,36,1,14000,37,1,15000,38,1,16000,39,1,16000,40,1","18000,1000,1000,1,1100,0,2800,3000"],"ok":[3900000,0,23,0,24,1100000,26,2100000,27,2100000,28]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,90000,1000,1,25000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0","1000,600,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1","2000,7,1000,1,0,-1"],"ok":[285857142,142857,23,143000000,24]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0","3000,0,1000,1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0","4000,1000,1000,0"],"ok":[4000000,0,23,0,24,2000000,25,3000000,26]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1","5000,90000,1000,1,0,1000"],"ok":[44444,-11111,23,0,24,11111,25,22222,26,33333,27]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1","6000,600,1000,1,3000,-1,9000,1200"],"ok":[12000000,2666667,24,4333333,25,6000000,26,7666666,27,9333333,28]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0","7000,7,1000,1,1100,0,2800,3000"],"ok":[3900000,-284614285,24,-141757142,25,1100000,26]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1","8000,0,1000,1,25000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0","9000,1000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1","10000,90000,1000,1,0,-1"],"ok":[111122,11,23,11122,24,22233,25,33344,26,44455,27,55566,28,66677,29,77788,30,88900,31,100011,32]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1","11000,600,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0","12000,7,1000,0"],"ok":[1714285714,0,23,142857142,24,285714285,25,428571428,26,571428571,27,714285714,28,857142857,29,1000000000,30,1142857142,31,1285714285,32,1428571428,33,1571428571,34]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0","13000,0,1000,1,0,1000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1,6000,29,1,7000,30,1,8000,31,1,8000,32,1,10000,33,1,11000,34,1,12000,35,1,12000,36,1","14000,1000,1000,1,3000,-1,9000,1200"],"ok":[12000000,1800000,24,3800000,25,4800000,26,5800000,27,5800000,28,7800000,29,8800000,30,9800000,31,9800000,32,11800000,33]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0","15000,90000,1000,1,1100,0,2800,3000"],"ok":[3900000,11111,24,22222,25,33333,26,44444,27,55555,28,66666,29,77777,30,88888,31,100000,32,111111,33,122222,34,133333,35,144444,36,155555,37,1077778,24,1088889,25,1100000,26,1111111,27,1122222,28,1133333,29,1144444,30,1155555,31,1166666,32,1177777,33,1188888,34,1200000,35,1211111,36,1222222,37]}
+{"fn":"mp4SubtitleEditsForParity","args":["9223372036854774807,23,0,9223372036854774808,24,1,9223372036854774809,25,0,9223372036854774810,26,0,9223372036854774811,27,0,9223372036854774812,28,1,9223372036854774813,29,0,9223372036854774814,30,0,9223372036854774815,31,0,9223372036854774816,32,1,9223372036854774817,33,0,9223372036854774818,34,0,9223372036854774819,35,0,9223372036854774820,36,1,9223372036854774821,37,0,9223372036854774822,38,0","16000,600,1000,1,25000,0"],"ok":[25000000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1,14000,37,1,15000,38,1,16000,39,1","17000,7,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0,17000,40,1","18000,0,1000,1,0,-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,1000,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1","1000,90000,1000,0"],"ok":[11111,0,23]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1","2000,600,1000,1,0,1000"],"ok":[1666666,-1666666,23,0,24]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0","3000,7,1000,1,3000,-1,9000,1200"],"ok":[12000000,-25571428,24]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1","4000,0,1000,1,1100,0,2800,3000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0","5000,1000,1000,1,25000,0"],"ok":[25000000,0,24,2000000,25,3000000,26,4000000,27]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1","6000,90000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1","7000,600,1000,1,0,-1"],"ok":[11668333,1666,23,1668333,24,3335000,25,5001666,26,6668333,27,8335000,28,10001666,29]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0","8000,7,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0","9000,0,1000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1,6000,29,1,7000,30,1,8000,31,1,8000,32,1","10000,1000,1000,1,0,1000"],"ok":[9000000,-1000000,23,-1000000,24,1000000,25,2000000,26,3000000,27,3000000,28,5000000,29,6000000,30,7000000,31,7000000,32]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0","11000,90000,1000,1,3000,-1,9000,1200"],"ok":[12000000,2997778,24,3008888,25,3020000,26,3031111,27,3042222,28,3053333,29,3064444,30,3075555,31,3086666,32,3097777,33]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0","12000,600,1000,1,1100,0,2800,3000"],"ok":[3900000,-2233333,24,-566666,25,1100000,26,2766666,27]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1","13000,7,1000,1,25000,0"],"ok":[25000000,0,23]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1","14000,0,1000,1,1300,-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1,10000,33,0,11000,34,0,12000,35,0,12000,36,1,14000,37,0","15000,1000,1000,1,0,-1"],"ok":[15001000,1000,23,1000,24,2001000,25,3001000,26,4001000,27,4001000,28,6001000,29,7001000,30,8001000,31,8001000,32,10001000,33,11001000,34,12001000,35,12001000,36,14001000,37]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1,14000,37,1,15000,38,1","16000,90000,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0","17000,600,1000,0"],"ok":[28333333,0,23,1666666,24,3333333,25,5000000,26,6666666,27,8333333,28,10000000,29,11666666,30,13333333,31,15000000,32,16666666,33,18333333,34,20000000,35,21666666,36,23333333,37,25000000,38,26666666,39]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0,17000,40,1","18000,7,1000,1,0,1000"],"ok":[2428571428,-142857142,23,0,24,142857142,25,285714285,26,428571428,27,571428571,28,714285714,29,857142857,30,1000000000,31,1142857142,32,1285714285,33,1428571428,34,1571428571,35,1714285714,36,1857142857,37,2000000000,38,2142857142,39,2285714285,40]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,0,1000,1,3000,-1,9000,1200"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["9223372036854774807,23,0","1000,1000,1000,1,1100,0,2800,3000"],"ok":[3900000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1","2000,90000,1000,1,25000,0"],"ok":[25000000,11111,24]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1","3000,600,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0","4000,7,1000,1,0,-1"],"ok":[571571428,142857,23,143000000,24,285857142,25,428714285,26]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0","5000,0,1000,1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1","6000,1000,1000,0"],"ok":[6000000,0,23,0,24,2000000,25,3000000,26,4000000,27,4000000,28]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0","7000,90000,1000,1,0,1000"],"ok":[66666,-11111,23,0,24,11111,25,22222,26,33333,27,44444,28,55555,29]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0","8000,600,1000,1,3000,-1,9000,1200"],"ok":[12000000,2666667,24,4333333,25,6000000,26,7666666,27,9333333,28,11000000,29]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1","9000,7,1000,1,1100,0,2800,3000"],"ok":[3900000,0,23,1100000,26]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1","10000,0,1000,1,25000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1,10000,33,0","11000,1000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1","12000,90000,1000,1,0,-1"],"ok":[133344,11,23,11122,24,22233,25,33344,26,44455,27,55566,28,66677,29,77788,30,88900,31,100011,32,111122,33,122233,34]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0","13000,600,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1","14000,7,1000,0"],"ok":[2000000000,0,23,142857142,24,285714285,25,428571428,26,571428571,27,714285714,28,857142857,29,1000000000,30,1142857142,31,1285714285,32,1428571428,33,1571428571,34,1714285714,35,1857142857,36]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1,14000,37,1","15000,0,1000,1,0,1000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1,10000,33,0,11000,34,0,12000,35,0,12000,36,1,14000,37,0,15000,38,0","16000,1000,1000,1,3000,-1,9000,1200"],"ok":[12000000,1800000,24,3800000,25,4800000,26,5800000,27,5800000,28,7800000,29,8800000,30,9800000,31,9800000,32,11800000,33]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0","17000,90000,1000,1,1100,0,2800,3000"],"ok":[3900000,11111,24,22222,25,33333,26,44444,27,55555,28,66666,29,77777,30,88888,31,100000,32,111111,33,122222,34,133333,35,144444,36,155555,37,166666,38,177777,39,1077778,24,1088889,25,1100000,26,1111111,27,1122222,28,1133333,29,1144444,30,1155555,31,1166666,32,1177777,33,1188888,34,1200000,35,1211111,36,1222222,37,1233333,38,1244444,39]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1,14000,37,1,15000,38,1,16000,39,1,17000,40,1","18000,600,1000,1,25000,0"],"ok":[25000000,0,23,1666666,24,3333333,25,5000000,26,6666666,27,8333333,28,10000000,29,11666666,30,13333333,31,15000000,32,16666666,33,18333333,34,20000000,35,21666666,36,23333333,37,25000000,38]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,7,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0","1000,0,1000,1,0,-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1","2000,1000,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0","3000,90000,1000,0"],"ok":[33333,0,23,11111,24,22222,25]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0","4000,600,1000,1,0,1000"],"ok":[5000000,-1666666,23,0,24,1666666,25,3333333,26]}
+{"fn":"mp4SubtitleEditsForParity","args":["9223372036854774807,23,1,9223372036854774808,24,1,9223372036854774809,25,1,9223372036854774810,26,1,9223372036854774811,27,1","5000,7,1000,1,3000,-1,9000,1200"],"ok":[12000000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1","6000,0,1000,1,1100,0,2800,3000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0","7000,1000,1000,1,25000,0"],"ok":[25000000,0,24,2000000,25,3000000,26,4000000,27,4000000,28,6000000,29]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1","8000,90000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0","9000,600,1000,1,0,-1"],"ok":[15001666,1666,23,1668333,24,3335000,25,5001666,26,6668333,27,8335000,28,10001666,29,11668333,30,13335000,31]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1","10000,7,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1","11000,0,1000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1,10000,33,0,11000,34,0","12000,1000,1000,1,0,1000"],"ok":[11000000,-1000000,23,-1000000,24,1000000,25,2000000,26,3000000,27,3000000,28,5000000,29,6000000,30,7000000,31,7000000,32,9000000,33,10000000,34]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0","13000,90000,1000,1,3000,-1,9000,1200"],"ok":[12000000,2997778,24,3008888,25,3020000,26,3031111,27,3042222,28,3053333,29,3064444,30,3075555,31,3086666,32,3097777,33,3108888,34,3120000,35]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1","14000,600,1000,1,1100,0,2800,3000"],"ok":[3900000,0,23,1100000,26,2766666,27]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0","15000,7,1000,1,25000,0"],"ok":[25000000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0","16000,0,1000,1,1300,-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1,6000,29,1,7000,30,1,8000,31,1,8000,32,1,10000,33,1,11000,34,1,12000,35,1,12000,36,1,14000,37,1,15000,38,1,16000,39,1","17000,1000,1000,1,0,-1"],"ok":[17001000,1000,23,1000,24,2001000,25,3001000,26,4001000,27,4001000,28,6001000,29,7001000,30,8001000,31,8001000,32,10001000,33,11001000,34,12001000,35,12001000,36,14001000,37,15001000,38,16001000,39]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0,17000,40,1","18000,90000,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,600,1000,0"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1","1000,7,1000,1,0,1000"],"ok":[0,-142857142,23]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1","2000,0,1000,1,3000,-1,9000,1200"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0","3000,1000,1000,1,1100,0,2800,3000"],"ok":[3900000,0,24,-1900000,24,100000,25]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1","4000,90000,1000,1,25000,0"],"ok":[25000000,0,23,11111,24,22222,25,33333,26]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0","5000,600,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1","6000,7,1000,1,0,-1"],"ok":[857285714,142857,23,143000000,24,285857142,25,428714285,26,571571428,27,714428571,28]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1","7000,0,1000,1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0","8000,1000,1000,0"],"ok":[8000000,0,23,0,24,2000000,25,3000000,26,4000000,27,4000000,28,6000000,29,7000000,30]}
+{"fn":"mp4SubtitleEditsForParity","args":["9223372036854774807,23,0,9223372036854774808,24,1,9223372036854774809,25,0,9223372036854774810,26,0,9223372036854774811,27,0,9223372036854774812,28,1,9223372036854774813,29,0,9223372036854774814,30,0,9223372036854774815,31,0","9000,90000,1000,1,0,1000"],"ok":[88888,9223372036854775807,23,9223372036854775807,24,9223372036854775807,25,9223372036854775807,26,9223372036854775807,27,9223372036854775807,28,9223372036854775807,29,9223372036854775807,30,9223372036854775807,31]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1","10000,600,1000,1,3000,-1,9000,1200"],"ok":[12000000,2666667,24,4333333,25,6000000,26,7666666,27,9333333,28,11000000,29]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0","11000,7,1000,1,1100,0,2800,3000"],"ok":[3900000,-284614285,24,-141757142,25,1100000,26]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0","12000,0,1000,1,25000,0"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1,6000,29,1,7000,30,1,8000,31,1,8000,32,1,10000,33,1,11000,34,1,12000,35,1","13000,1000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1","14000,90000,1000,1,0,-1"],"ok":[155566,11,23,11122,24,22233,25,33344,26,44455,27,55566,28,66677,29,77788,30,88900,31,100011,32,111122,33,122233,34,133344,35,144455,36]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0","15000,600,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1,12000,35,1,13000,36,1,14000,37,1,15000,38,1","16000,7,1000,0"],"ok":[2285714285,0,23,142857142,24,285714285,25,428571428,26,571428571,27,714285714,28,857142857,29,1000000000,30,1142857142,31,1285714285,32,1428571428,33,1571428571,34,1714285714,35,1857142857,36,2000000000,37,2142857142,38]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0,11000,34,0,12000,35,0,13000,36,1,14000,37,0,15000,38,0,16000,39,0","17000,0,1000,1,0,1000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0,4000,27,0,4000,28,1,6000,29,0,7000,30,0,8000,31,0,8000,32,1,10000,33,0,11000,34,0,12000,35,0,12000,36,1,14000,37,0,15000,38,0,16000,39,0,16000,40,1","18000,1000,1000,1,3000,-1,9000,1200"],"ok":[12000000,1800000,24,3800000,25,4800000,26,5800000,27,5800000,28,7800000,29,8800000,30,9800000,31,9800000,32,11800000,33]}
+{"fn":"mp4SubtitleEditsForParity","args":["","0,90000,1000,1,1100,0,2800,3000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0","1000,600,1000,1,25000,0"],"ok":[25000000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1","2000,7,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1","3000,0,1000,1,0,-1"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,0,24,1,2000,25,0,3000,26,0","4000,1000,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0","5000,90000,1000,0"],"ok":[55555,0,23,11111,24,22222,25,33333,26,44444,27]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1","6000,600,1000,1,0,1000"],"ok":[8333333,-1666666,23,0,24,1666666,25,3333333,26,5000000,27,6666666,28]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0","7000,7,1000,1,3000,-1,9000,1200"],"ok":[12000000,-25571428,24]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0","8000,0,1000,1,1100,0,2800,3000"],"ok":[-9223372036854775808]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,0,24,1,2000,25,1,3000,26,1,4000,27,1,4000,28,1,6000,29,1,7000,30,1,8000,31,1","9000,1000,1000,1,25000,0"],"ok":[25000000,0,23,0,24,2000000,25,3000000,26,4000000,27,4000000,28,6000000,29,7000000,30,8000000,31]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1","10000,90000,1000,1,1300,-1"],"ok":[1300000]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,0,1000,24,1,2000,25,0,3000,26,0,4000,27,0,5000,28,1,6000,29,0,7000,30,0,8000,31,0,9000,32,1,10000,33,0","11000,600,1000,1,0,-1"],"ok":[18335000,1666,23,1668333,24,3335000,25,5001666,26,6668333,27,8335000,28,10001666,29,11668333,30,13335000,31,15001666,32,16668333,33]}
+{"fn":"mp4SubtitleEditsForParity","args":["0,23,1,1000,24,1,2000,25,1,3000,26,1,4000,27,1,5000,28,1,6000,29,1,7000,30,1,8000,31,1,9000,32,1,10000,33,1,11000,34,1","12000,7,1000,1"],"ok":[0]}
+{"fn":"mp4SubtitleEditsForParity","args":["9223372036854774807,23,0,9223372036854774808,24,1,9223372036854774809,25,0,9223372036854774810,26,0,9223372036854774811,27,0,9223372036854774812,28,1,9223372036854774813,29,0,9223372036854774814,30,0,9223372036854774815,31,0,9223372036854774816,32,1,9223372036854774817,33,0,9223372036854774818,34,0,9223372036854774819,35,0","13000,0,1000,0"],"ok":[-9223372036854775808]}

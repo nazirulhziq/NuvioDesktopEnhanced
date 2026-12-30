@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/mp4subtitleedits",
+  "unit": "Mp4SubtitleEdits.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-mp4-subtitle-edits",
+  "exports": [
+    {
+      "name": "mp4SubtitleEditsForParity",
+      "file": "Mp4SubtitleEdits.kt",
+      "line": 171,
+      "params": [
+        {
+          "name": "samples",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "configuration",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<Long>",
+      "prototype": "com.nuvio.app.features.autosync.Mp4SubtitleEditsKt.mp4SubtitleEditsForParity(String samples, String configuration)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}
