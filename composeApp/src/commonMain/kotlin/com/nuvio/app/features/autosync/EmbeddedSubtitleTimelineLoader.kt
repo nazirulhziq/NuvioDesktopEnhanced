@@ -89,13 +89,6 @@ internal object EmbeddedSubtitleTimelineLoader {
     private const val ID_CODEC_ID = 0x86L
     private const val TRACK_TYPE_SUBTITLE = 17L
 
-    // Cues.
-    private const val ID_CUE_POINT = 0xBBL
-    private const val ID_CUE_TIME = 0xB3L
-    private const val ID_CUE_TRACK_POSITIONS = 0xB7L
-    private const val ID_CUE_TRACK = 0xF7L
-    private const val ID_CUE_DURATION = 0xB2L
-
     private val cacheLock = SynchronizedObject()
     private val cache = AutoSyncLruCache<String, CachedLoadResult>(MAX_CACHE_ENTRIES)
     private val inFlight = mutableMapOf<String, CompletableDeferred<IndexedEmbeddedTimeline?>>()
@@ -852,53 +845,15 @@ internal object EmbeddedSubtitleTimelineLoader {
         subtitleTracks: List<MatroskaSubtitleTrack>,
         timestampScaleNs: Long,
     ): Map<Int, IndexedSubtitleTimeline> {
-        val root = readElement(cuesElement, 0, cuesElement.size) ?: return emptyMap()
-        if (root.id != ID_CUES) return emptyMap()
-        val rootEnd = root.endWithin(cuesElement.size) ?: return emptyMap()
-        val subtitleTrackNumbers = subtitleTracks.mapTo(mutableSetOf()) { it.number }
-        val pendingByTrack = subtitleTrackNumbers.associateWith { mutableListOf<PendingIndexedCue>() }
-            .toMutableMap()
-
-        forEachChild(cuesElement, root.dataStart, rootEnd) { cuePoint ->
-            if (cuePoint.id != ID_CUE_POINT) return@forEachChild
-            val pointEnd = cuePoint.endWithin(rootEnd) ?: return@forEachChild
-            var cueTimeTicks: Long? = null
-            val positions = mutableListOf<CueTrackPosition>()
-
-            forEachChild(cuesElement, cuePoint.dataStart, pointEnd) { child ->
-                when (child.id) {
-                    ID_CUE_TIME -> cueTimeTicks = readUnsigned(cuesElement, child)
-                    ID_CUE_TRACK_POSITIONS -> {
-                        val positionEnd = child.endWithin(pointEnd)
-                        if (positionEnd != null) {
-                            var trackNumber: Int? = null
-                            var durationTicks: Long? = null
-                            forEachChild(cuesElement, child.dataStart, positionEnd) { positionChild ->
-                                when (positionChild.id) {
-                                    ID_CUE_TRACK -> trackNumber = readUnsigned(cuesElement, positionChild)?.toInt()
-                                    ID_CUE_DURATION -> durationTicks = readUnsigned(cuesElement, positionChild)
-                                }
-                            }
-                            trackNumber?.let { positions += CueTrackPosition(it, durationTicks) }
-                        }
-                    }
-                }
-            }
-
-            val timeTicks = cueTimeTicks ?: return@forEachChild
-            val startMs = ticksToMs(timeTicks, timestampScaleNs) ?: return@forEachChild
-            positions.forEach { position ->
-                if (position.trackNumber !in subtitleTrackNumbers) return@forEach
-                val durationMs = position.durationTicks
-                    ?.let { ticksToMs(it, timestampScaleNs) }
-                    ?.takeIf { it > 0L }
-                pendingByTrack[position.trackNumber]?.add(
-                    PendingIndexedCue(
-                        startTimeMs = startMs,
-                        explicitDurationMs = durationMs,
-                    ),
-                )
-            }
+        val trackNumbers = subtitleTracks.map { it.number }.distinct().toIntArray()
+        val rows = decodeMatroskaCueRowsForPlatform(cuesElement, trackNumbers)
+            ?: decodeMatroskaCueRowsKotlin(cuesElement, trackNumbers)
+            ?: return emptyMap()
+        val pendingByTrack = trackNumbers.asIterable().associateWith { mutableListOf<PendingIndexedCue>() }
+        for (index in rows.indices step 3) {
+            val startMs = ticksToMs(rows[index + 1], timestampScaleNs) ?: continue
+            val durationMs = ticksToMs(rows[index + 2], timestampScaleNs)?.takeIf { it > 0L }
+            pendingByTrack[rows[index].toInt()]?.add(PendingIndexedCue(startMs, durationMs))
         }
 
         val tracksByNumber = subtitleTracks.associateBy { it.number }
@@ -1275,77 +1230,6 @@ internal object EmbeddedSubtitleTimelineLoader {
         }
     }
 
-    private fun forEachChild(
-        bytes: ByteArray,
-        start: Int,
-        endExclusive: Int,
-        action: (EbmlElement) -> Unit,
-    ) {
-        var position = start
-        var count = 0
-        while (position < endExclusive && count++ < 1_000_000) {
-            val child = readElement(bytes, position, endExclusive) ?: break
-            val end = child.endWithin(endExclusive) ?: break
-            action(child)
-            if (end <= position) break
-            position = end
-        }
-    }
-
-    private fun readElement(bytes: ByteArray, offset: Int, limit: Int): EbmlElement? {
-        if (offset < 0 || offset >= limit || limit > bytes.size) return null
-        val idLength = vintLength(bytes[offset].toInt() and 0xFF) ?: return null
-        if (idLength > 4 || offset + idLength >= limit) return null
-
-        var id = 0L
-        for (index in 0 until idLength) {
-            id = (id shl 8) or (bytes[offset + index].toLong() and 0xFFL)
-        }
-
-        val sizeOffset = offset + idLength
-        val sizeLength = vintLength(bytes[sizeOffset].toInt() and 0xFF) ?: return null
-        if (sizeLength > 8 || sizeOffset + sizeLength > limit) return null
-        val markerMask = 1 shl (8 - sizeLength)
-        var sizeValue = (bytes[sizeOffset].toInt() and (markerMask - 1)).toLong()
-        for (index in 1 until sizeLength) {
-            sizeValue = (sizeValue shl 8) or (bytes[sizeOffset + index].toLong() and 0xFFL)
-        }
-        val unknownValue = (1L shl (7 * sizeLength)) - 1L
-        val size = if (sizeValue == unknownValue) null else sizeValue
-        val dataStart = sizeOffset + sizeLength
-        return EbmlElement(
-            id = id,
-            size = size,
-            headerStart = offset,
-            dataStart = dataStart,
-            headerSize = dataStart - offset,
-        )
-    }
-
-    private fun vintLength(firstByte: Int): Int? {
-        if (firstByte == 0) return null
-        var mask = 0x80
-        var length = 1
-        while ((firstByte and mask) == 0) {
-            mask = mask ushr 1
-            length++
-            if (length > 8) return null
-        }
-        return length
-    }
-
-    private fun readUnsigned(bytes: ByteArray, element: EbmlElement): Long? {
-        val size = element.size ?: return null
-        if (size !in 1L..8L) return null
-        val end = element.dataStart + size.toInt()
-        if (end > bytes.size) return null
-        var value = 0L
-        for (index in element.dataStart until end) {
-            value = (value shl 8) or (bytes[index].toLong() and 0xFFL)
-        }
-        return value
-    }
-
     private fun readBinaryId(bytes: ByteArray, element: EbmlElement): Long? {
         val size = element.size ?: return null
         if (size !in 1L..4L) return null
@@ -1421,22 +1305,6 @@ internal object EmbeddedSubtitleTimelineLoader {
         val initialBytes: ByteArray,
     )
 
-    private data class EbmlElement(
-        val id: Long,
-        val size: Long?,
-        val headerStart: Int,
-        val dataStart: Int,
-        val headerSize: Int,
-    ) {
-        fun endWithin(limit: Int): Int? {
-            val contentSize = size ?: return null
-            if (contentSize < 0L || contentSize > Int.MAX_VALUE) return null
-            val end = dataStart.toLong() + contentSize
-            if (end > limit.toLong()) return null
-            return end.toInt()
-        }
-    }
-
     private data class MatroskaSubtitleTrack(
         val number: Int,
         val name: String?,
@@ -1449,11 +1317,6 @@ internal object EmbeddedSubtitleTimelineLoader {
         val visualImpaired: Boolean,
         val textDescriptions: Boolean,
         val commentary: Boolean,
-    )
-
-    private data class CueTrackPosition(
-        val trackNumber: Int,
-        val durationTicks: Long?,
     )
 
     private data class PendingIndexedCue(
