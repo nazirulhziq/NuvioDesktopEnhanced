@@ -1,0 +1,585 @@
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["hello","src/a/b.ts"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["2","line1\nline2abc"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["src/a/b.ts","b.t"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ünïcödé","﻿bom"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["src/a/b.ts","trailing."],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["straße","a.b.c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["line1\nline2é","tab\tseparated"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["aa.b.c","key_name-1"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","straße"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["{name} has {count} items","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[".leadingHello World","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ΣΊΣΥΦΟΣ","{name} has {count} items"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ΣΊΣΥΦΟΣ","line1\nline2"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["World","Hello World"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["","a"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["tab\tseparated","ΣΊΣΥΦΟΣhello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["straße",":ns:key.path"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["hello world","﻿bom"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["abc","{name} has {count} itemsns:key.path"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["abc","a\ud83d\ude00b\ud83d\ude00cHello World"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["tab\tseparated","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["abc","ünïcödé"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["{name} has {count} items","./x/**/*.jsona..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["straßea.b.c","ünïcödé"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["","日本語のテキスト"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a..b","ab"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["c","abc"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a:b:cHello World",":Hello World"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["{name} has {count} items","  padded  "],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ΣΊΣΥΦΟΣ","ΣΥΦ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["日本語のテキスト","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a..ba",":HELLO"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ea",".leading"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["iling.","trailing."],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a\ud83d\ude00b\ud83d\ude00c","src/a/b.ts"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","İstanbula\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a","İstanbul"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["é","é"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ab","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["line1\nline2Hello World","é"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a","a"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["AME","key_name-1"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["./x/**/*.json","\ud83d\ude00"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["lo","hello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["é","HELLO"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["İstanbul",":"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["./x/**/*.json","a\ud83d\ude00b\ud83d\ude00cΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ünïcödé","trailing."],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["﻿bom","o"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","JI \ud83d\udc4d\ud83c\udffd MI"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a.b.c","HELLOünïcödé"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["hello","ünïcödé"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["hello","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["./x/**/*.json","straße"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ß","abstraße"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["line1\nline2straße","RA"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ΣΊΣΥΦΟΣ","ns:key.pathHELLO"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["./x/**/*.json","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["*/*.js","./x/**/*.json"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a","{name} has {count} items"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["","src/a/b.ts"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["é","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["tab\tseparated","D"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["  padded  ","﻿bom"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["trailing.","g."],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["﻿bom","  padded  "],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["p","ns:key.path"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a:b:c","c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["trailing.","ab"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["{name} has {count} items","ab"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["nïc","ünïcödé"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","é"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["İstanbul","ns:key.path"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["straße","ab"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["b:c","a:b:c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["İstanbul","{name} has {count} items"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ünïcödéünïcödé","HELLO"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[".b.","a.b.c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a:b:c","tab\tseparated"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[":",":"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ab",":"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","./x/**/*.json"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","\ud83d\ude00"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["aße","straße"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a.b.c","a.b.c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a\ud83d\ude00b\ud83d\ude00c","helloa.b.c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["item","{name} has {count} items"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["key_name-1","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ANBU","İstanbul"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["straße","a"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a..b","\ud83d\ude00"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["HELLO","  padded  "],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["HELLO","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["line1\nline2﻿bom","Hello World"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[":","日本語のテキストline1\nline2"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["straße.leading","trailing."],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["tab\tseparated","./x/**/*.json"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["İstanbul","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ünïcödéstraße","cödéstraß"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["key_name-1","straße"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["./x/**/*.json  padded  ","İstanbul"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["hello","hello world"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["trailing.","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a:b:c","İstanbul"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a..b","b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a.b.c","A."],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["g",".leading"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a\ud83d\ude00b\ud83d\ude00cns:key.path",".leading"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["tab\tseparated","éa:b:c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["日本語のテキスト","  padded  src/a/b.ts"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[":","﻿bom"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["line1\nline2","e2"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a","﻿bom"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["key_name-1﻿bom","E-"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["﻿bom","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a.b.c","\ud83d\ude00"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["abc",".leading  padded  "],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["é","./x/**/*.json"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["PA","ns:key.path"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["é","Hello World"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ab","HELLO"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a.b.c","c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["trailing.","a"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["é","hello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","Hello World"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["{name} has {count} items","src/a/b.ts{name} has {count} items"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["日本語のテキスト","スト"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["./x/**/*.json","a:b:c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["日本語のテキスト","本語のテ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ns:key.path","h"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ünïcödé","hello world"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["src/a/b.ts","Hello Worldline1\nline2"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ld","hello world"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a\ud83d\ude00b\ud83d\ude00c","c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a:b:c",":"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ΣΊΣΥΦΟΣ","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["abc","trailing."],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["src/a/b.ts","Hello World.leading"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["﻿bom","Hello World"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["é","straße"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["src/a/b.tsa..b","hello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["hello world","straße"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["İstanbul","İ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["  padded  ",".leadingab"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ba\ud83d\ude00","aba\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["  padded  ","hello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[":./x/**/*.json","﻿bom"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["tab\tseparated","tab\tseparated"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["aİstanbul","Aİ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["Hello World","abc"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ","HELLO"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a..b","a.b.c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["Hello World","ab"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["hello","ab"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a\ud83d\ude00b\ud83d\ude00c","line1\nline2hello world"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["abc","日本語のテキスト"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["HELLOİstanbul","helloemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a.b.cemoji \ud83d\udc4d\ud83c\udffd mix","﻿bom"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["İstanbulİstanbul","Hello Worldhello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ab","ab"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a","hello world"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["﻿boma","Hello World"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[".leading","n"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a..b","a"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["{name} has {count} items","./x/**/*.json"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a","key_name-1"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["trailing.","abc"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a:b:c","ünïcödé"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["key_name-1","﻿bom"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[":a\ud83d\ude00b\ud83d\ude00c",":a"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["A","ab"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["./x/**/*","./x/**/*.jsonemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["abc","HELLOhello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["trailing.","abtab\tseparated"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a:b:ctab\tseparated",".leading"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ΣΊΣΥΦΟΣ","İstanbulhello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[".leading","﻿bom{name} has {count} items"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["abtab\tseparated","abtab\tseparated"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a","HELLO"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["hello worldtab\tseparated","ar"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["tab\tseparateda\ud83d\ude00b\ud83d\ude00c","abc"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["  padded  abc","src/a/b.ts"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ab","a"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mixabc","a:b:ca.b.c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ns:key.path","at"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":[".leading","{name} has {count} itemshello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["日本","日本語のテキスト"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["line1\nline2","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["é","a:b:c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["Hello World\ud83d\ude00","HELLO"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ns:key.pathünïcödé",".leadinga:b:c"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["key_name-1","hello world"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["key_name-1","é"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["trailing.",":"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ab","hello"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["﻿bom","a"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["./x/**/*.json","hello world"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["héllo wörld","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\udc4d\ud83c\udffd thumbs","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["日本語","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["é","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["İstanbul","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["straße","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["ılık ırmak","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a b","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a\ud83d\ude00b","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a²b x½ y①","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["aⅠb Ⅻ","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["a\ud801\udc00b \ud835\udc00bc","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["कि ٣٤","a..b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","héllo wörld"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","日本語"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00",""],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","é"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","İstanbul"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","ılık ırmak"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","a b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","a\ud83d\ude00b"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","﻿bom"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","a²b x½ y①"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","aⅠb Ⅻ"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","a\ud801\udc00b \ud835\udc00bc"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["\ud83d\ude00","कि ٣٤"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["26,14,18,0,0,0,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["17,12,4,1,1,1,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,1762,1843","shift"],"ok":[1762,1843]}
+{"fn":"delayFinalizationForParity","args":["39,13,13,0,2,2,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[89]}
+{"fn":"delayFinalizationForParity","args":["400,-356,739,1445,1868","shift"],"ok":[44,1139,1845,2268]}
+{"fn":"delayFinalizationForParity","args":["8,10,3,1,0,3,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,1191,1600,1984,2447,2397,2206","shift"],"ok":[2391,2800,3184,3647,3597,3598]}
+{"fn":"delayFinalizationForParity","args":["28,7,19,0,1,4,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[1]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,791,939,3419,4229,3991,3787,3480,4523","shift"],"ok":[0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["36,5,5,1,2,5,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,1301,1071,1972,3287,-49,739,2596,3802,3412,9223372036854775807","shift"],"ok":[0,1,0,1,9223372036854775759,9223372036854775760,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["0,2,10,0,0,6,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[58]}
+{"fn":"delayFinalizationForParity","args":["-600,-564,-342,3758,3274,490,525,697,1895,2724,9223372036854775807,959,1216","shift"],"ok":[0,1,3158,3159,0,1,97,1295,2124,9223372036854775207,359,616]}
+{"fn":"delayFinalizationForParity","args":["8,14,2,1,1,0,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[60]}
+{"fn":"delayFinalizationForParity","args":["0,872,1821,3826,5170,3024,3663,3180,3798,2623,9223372036854775807,627,2007,2995,3098","shift"],"ok":[872,1821,3826,5170,3024,3663,3180,3798,2623,9223372036854775807,627,2007,2995,3098]}
+{"fn":"delayFinalizationForParity","args":["4,6,20,0,2,1,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[80]}
+{"fn":"delayFinalizationForParity","args":["400,2066,3646,94,1428,3182,3269,-567,-788,2189,9223372036854775807,1303,2170,2261,2925,-459,853","shift"],"ok":[2466,4046,494,1828,3582,3669,0,1,2589,2590,1703,2570,2661,3325,0,1253]}
+{"fn":"delayFinalizationForParity","args":["15,12,0,1,0,2,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,215,-107,2934,2608,180,1174,2344,3138,2085,9223372036854775807,2331,2266,1495,3226,188,404,2922,4191","shift"],"ok":[1415,1416,4134,4135,1380,2374,3544,4338,3285,3286,3531,3532,2695,4426,1388,1604,4122,5391]}
+{"fn":"delayFinalizationForParity","args":["16,0,3,0,1,3,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,556,269,1991,3428,58,382,3523,3463,3905,9223372036854775807,2281,2952,1324,3059,248,1805,877,792,1701,2812","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["21,2,5,1,2,4,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,2341,2752,3673,3505,1445,1838,765,1945,648,9223372036854775807,944,1270,2296,3547,-230,410,3691,5254,3259,4481,1425,2264","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,9223372036854775578,9223372036854775579,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["38,2,15,0,0,5,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,1629,2858,695,2408,2055,2126,2677,3279,-652,9223372036854775807,-725,-218,88,1681,-637,911,1659,3149,398,680,-101,-410,769,1320","shift"],"ok":[1029,2258,95,1808,1455,1526,2077,2679,0,9223372036854775207,0,1,0,1081,0,311,1059,2549,0,80,0,1,169,720]}
+{"fn":"delayFinalizationForParity","args":["31,12,5,1,1,6,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,2195,3661,2980,4041,2485,3584,414,339,2265,9223372036854775807,2635,2312,947,759,-544,425,3424,4336,2779,3844,692,250,3342,5038,335,9223372036854775807","shift"],"ok":[2195,3661,2980,4041,2485,3584,414,415,2265,9223372036854775807,2635,2636,947,948,0,425,3424,4336,2779,3844,692,693,3342,5038,335,9223372036854775807]}
+{"fn":"delayFinalizationForParity","args":["23,4,12,0,2,0,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,3987,5013,59,237,1772,1522,879,1814,3373,9223372036854775807,2520,2830,790,1998,3673,4841,1098,1000,1289,1941,-253,-94,1632,1599,2621,9223372036854775807,2613,2331","shift"],"ok":[4387,5413,459,637,2172,2173,1279,2214,3773,3774,2920,3230,1190,2398,4073,5241,1498,1499,1689,2341,147,306,2032,2033,3021,3022,3013,3014]}
+{"fn":"delayFinalizationForParity","args":["21,3,15,1,0,1,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["35,8,1,0,1,2,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,888,563","shift"],"ok":[0,1]}
+{"fn":"delayFinalizationForParity","args":["10,7,9,1,2,3,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,1219,1963,424,1731","shift"],"ok":[0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["17,11,3,0,0,4,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,457,910,3701,4072,640,1215","shift"],"ok":[0,310,3101,3472,40,615]}
+{"fn":"delayFinalizationForParity","args":["31,12,2,1,1,5,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,249,513,1554,2113,1437,2279,1317,2119","shift"],"ok":[249,513,1554,2113,1437,2279,1317,2119]}
+{"fn":"delayFinalizationForParity","args":["5,12,20,0,2,6,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[80]}
+{"fn":"delayFinalizationForParity","args":["400,-125,0,3901,4934,2446,2415,3692,4927,3492,9223372036854775807","shift"],"ok":[275,400,4301,5334,2846,2847,4092,5327,3892,3893]}
+{"fn":"delayFinalizationForParity","args":["9,4,18,1,0,0,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,2739,2272,1364,1546,-46,-170,3613,3788,-223,9223372036854775807,2798,4559","shift"],"ok":[3939,3940,2564,2746,1154,1155,4813,4988,977,978,3998,5759]}
+{"fn":"delayFinalizationForParity","args":["5,11,16,0,1,1,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[2]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,-509,1275,3216,2946,2506,3513,1918,3257,-572,9223372036854775807,3952,4452,501,1616","shift"],"ok":[9223372036854775298,9223372036854775299,0,1,0,1,0,1,9223372036854775235,9223372036854775236,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["3,7,0,1,2,2,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,3553,5010,3475,4067,2814,3339,-727,-567,562,9223372036854775807,1132,1116,1932,3385,1076,1239","shift"],"ok":[0,1,0,1,0,1,9223372036854775081,9223372036854775241,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["33,13,19,0,0,3,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,-113,1555,3604,4930,1874,2920,597,2253,3842,9223372036854775807,1411,2893,3452,4012,3151,4404,-345,1092","shift"],"ok":[0,955,3004,4330,1274,2320,0,1653,3242,9223372036854775207,811,2293,2852,3412,2551,3804,0,492]}
+{"fn":"delayFinalizationForParity","args":["5,3,5,1,1,4,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,-743,170,3894,4658,3117,3275,1334,3127,3761,9223372036854775807,2352,3465,2024,2325,2999,4690,2025,1772,-259,-84","shift"],"ok":[0,170,3894,4658,3117,3275,1334,3127,3761,9223372036854775807,2352,3465,2024,2325,2999,4690,2025,2026,0,1]}
+{"fn":"delayFinalizationForParity","args":["8,2,17,0,2,5,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,1498,2273,1241,1656,3719,4110,3072,4307,1832,9223372036854775807,-51,838,2336,3903,1736,3455,965,2714,501,524,611,2381","shift"],"ok":[1898,2673,1641,2056,4119,4510,3472,4707,2232,2233,349,1238,2736,4303,2136,3855,1365,3114,901,924,1011,2781]}
+{"fn":"delayFinalizationForParity","args":["12,11,5,1,0,6,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,1779,2819,3377,3276,3938,5116,3225,2780,-390,9223372036854775807,143,-45,1232,1018,1207,1499,-526,-589,140,-112,1818,3581,2536,4088","shift"],"ok":[2979,4019,4577,4578,5138,6316,4425,4426,810,811,1343,1344,2432,2433,2407,2699,674,675,1340,1341,3018,4781,3736,5288]}
+{"fn":"delayFinalizationForParity","args":["16,9,15,0,1,0,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,-154,-602,3954,5500,3175,3062,3017,2866,3330,9223372036854775807,505,1194,2238,3502,3129,3359,1983,2789,2571,2973,1798,1857,1887,3517,18,9223372036854775807","shift"],"ok":[9223372036854775653,9223372036854775654,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["4,11,4,1,2,1,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,226,390,3242,4529,1340,2104,386,1254,3116,9223372036854775807,-638,-688,968,2693,2215,3952,1877,1543,1790,2571,1257,1422,294,723,-189,9223372036854775807,111,-316","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,9223372036854775170,9223372036854775171,0,1,0,1,0,1,0,1,0,1,0,1,9223372036854775619,9223372036854775620,0,9223372036854775492]}
+{"fn":"delayFinalizationForParity","args":["3,7,12,0,0,2,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[58]}
+{"fn":"delayFinalizationForParity","args":["-600","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["3,12,16,1,1,3,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,-624,1098","shift"],"ok":[0,1098]}
+{"fn":"delayFinalizationForParity","args":["23,12,0,0,2,4,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,1575,1239,-401,295","shift"],"ok":[1975,1976,0,695]}
+{"fn":"delayFinalizationForParity","args":["8,7,11,1,0,5,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,985,1253,1239,2839,497,1","shift"],"ok":[2185,2453,2439,4039,1697,1698]}
+{"fn":"delayFinalizationForParity","args":["34,9,11,0,1,6,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,941,2540,3932,5467,2631,3481,1187,1761","shift"],"ok":[0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["30,0,15,1,2,0,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,226,668,791,294,-576,-823,1789,2617,1447,9223372036854775807","shift"],"ok":[0,1,0,1,9223372036854775232,9223372036854775233,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["18,13,1,0,0,1,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,2686,4159,2825,4293,2113,2002,287,1104,362,9223372036854775807,106,156","shift"],"ok":[2086,3559,2225,3693,1513,1514,0,504,0,9223372036854775207,0,1]}
+{"fn":"delayFinalizationForParity","args":["26,0,12,1,1,2,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,3893,4090,3556,4568,2155,3426,176,1473,794,9223372036854775807,3817,3322,1232,2725","shift"],"ok":[3893,4090,3556,4568,2155,3426,176,1473,794,9223372036854775807,3817,3818,1232,2725]}
+{"fn":"delayFinalizationForParity","args":["6,6,5,0,2,3,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[80]}
+{"fn":"delayFinalizationForParity","args":["400,-20,-354,1381,2828,445,6,3805,4986,3073,9223372036854775807,630,1334,1347,1945,-681,-789","shift"],"ok":[380,381,1781,3228,845,846,4205,5386,3473,3474,1030,1734,1747,2345,0,1]}
+{"fn":"delayFinalizationForParity","args":["26,14,9,1,0,4,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,-166,-123,2416,3780,3320,3137,3339,5012,1723,9223372036854775807,3008,4471,80,276,-482,-729,3836,3396","shift"],"ok":[1034,1077,3616,4980,4520,4521,4539,6212,2923,2924,4208,5671,1280,1476,718,719,5036,5037]}
+{"fn":"delayFinalizationForParity","args":["6,3,4,0,1,5,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[2]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,813,2500,850,755,3282,3512,383,1621,658,9223372036854775807,674,1994,854,1447,1194,758,287,1181,889,881","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["12,14,6,1,2,6,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,1604,1486,3412,4346,3977,4528,819,1496,3993,9223372036854775807,-783,-276,2757,2521,69,1621,1569,3277,1795,3345,-290,684","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,9223372036854775025,9223372036854775532,0,1,0,1,0,1,0,1,9223372036854775518,9223372036854775519]}
+{"fn":"delayFinalizationForParity","args":["8,0,10,0,0,0,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,2597,4137,-616,916,926,1976,3774,5351,266,9223372036854775807,-697,-162,53,240,288,529,2988,3450,3001,3210,2981,4566,2725,2916","shift"],"ok":[1997,3537,0,316,326,1376,3174,4751,0,9223372036854775207,0,1,0,1,0,1,2388,2850,2401,2610,2381,3966,2125,2316]}
+{"fn":"delayFinalizationForParity","args":["33,5,2,1,1,1,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,1080,2128,1237,2756,2433,2582,-12,336,3595,9223372036854775807,-282,181,1379,1229,757,373,1766,2459,-353,828,2629,2577,2720,2721,-309,9223372036854775807","shift"],"ok":[1080,2128,1237,2756,2433,2582,0,336,3595,9223372036854775807,0,181,1379,1380,757,758,1766,2459,0,828,2629,2630,2720,2721,0,9223372036854775807]}
+{"fn":"delayFinalizationForParity","args":["27,12,19,0,2,2,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,227,1111,3871,4720,119,882,385,534,541,9223372036854775807,1498,1789,870,755,-736,903,692,685,978,2696,2271,4034,2739,3094,234,9223372036854775807,195,-39","shift"],"ok":[627,1511,4271,5120,519,1282,785,934,941,942,1898,2189,1270,1271,0,1303,1092,1093,1378,3096,2671,4434,3139,3494,634,635,595,596]}
+{"fn":"delayFinalizationForParity","args":["24,13,13,1,0,3,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["18,4,4,0,1,4,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,3158,3514","shift"],"ok":[0,1]}
+{"fn":"delayFinalizationForParity","args":["38,11,19,1,2,5,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,1701,1723,3542,5124","shift"],"ok":[0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["1,11,1,0,0,6,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[58]}
+{"fn":"delayFinalizationForParity","args":["-600,39,1252,1903,3015,470,941","shift"],"ok":[0,652,1303,2415,0,341]}
+{"fn":"delayFinalizationForParity","args":["0,10,15,1,1,0,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[60]}
+{"fn":"delayFinalizationForParity","args":["0,203,1832,1488,1517,2837,3209,-437,1201","shift"],"ok":[203,1832,1488,1517,2837,3209,0,1201]}
+{"fn":"delayFinalizationForParity","args":["13,9,17,0,2,1,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,-48,-195,1712,3040,-497,-621,968,2062,-113,9223372036854775807","shift"],"ok":[352,353,2112,3440,0,1,1368,2462,287,288]}
+{"fn":"delayFinalizationForParity","args":["2,11,19,1,0,2,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,3837,4064,-605,-42,1852,3464,2334,2377,1366,9223372036854775807,2032,2606","shift"],"ok":[5037,5264,595,1158,3052,4664,3534,3577,2566,2567,3232,3806]}
+{"fn":"delayFinalizationForParity","args":["24,6,9,0,1,3,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,1774,1698,-120,-272,3879,4703,1206,2883,3516,9223372036854775807,-698,-688,2886,3852","shift"],"ok":[0,1,9223372036854775687,9223372036854775688,0,1,0,1,0,1,9223372036854775109,9223372036854775119,0,1]}
+{"fn":"delayFinalizationForParity","args":["4,0,6,1,2,4,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,2025,3050,1477,3239,1650,3252,2641,4250,1710,9223372036854775807,-747,308,1061,1419,1919,2997","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,9223372036854775061,9223372036854775062,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["36,5,12,0,0,5,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,2210,2132,1846,3626,-393,-529,1715,1259,1201,9223372036854775807,-707,-655,2965,3110,1848,1767,-125,-622","shift"],"ok":[1610,1611,1246,3026,0,1,1115,1116,601,9223372036854775207,0,1,2365,2510,1248,1249,0,1]}
+{"fn":"delayFinalizationForParity","args":["32,2,9,1,1,6,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,3822,4753,1445,1461,2217,3933,3518,3087,1953,9223372036854775807,796,1066,707,1171,-570,20,3376,4622,2066,2896","shift"],"ok":[3822,4753,1445,1461,2217,3933,3518,3519,1953,9223372036854775807,796,1066,707,1171,0,20,3376,4622,2066,2896]}
+{"fn":"delayFinalizationForParity","args":["12,6,10,0,2,0,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,1586,2690,2448,3646,2705,2491,186,220,1912,9223372036854775807,3433,4696,3450,4391,-777,369,768,1102,-219,-124,1570,2095","shift"],"ok":[1986,3090,2848,4046,3105,3106,586,620,2312,2313,3833,5096,3850,4791,0,769,1168,1502,181,276,1970,2495]}
+{"fn":"delayFinalizationForParity","args":["3,10,19,1,0,1,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,952,987,-427,-209,1031,1460,284,1681,-784,9223372036854775807,1466,1254,2896,3656,3472,3508,2921,4317,838,2103,1375,2133,1763,2232","shift"],"ok":[2152,2187,773,991,2231,2660,1484,2881,416,417,2666,2667,4096,4856,4672,4708,4121,5517,2038,3303,2575,3333,2963,3432]}
+{"fn":"delayFinalizationForParity","args":["18,2,9,0,1,2,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,324,875,-527,1194,-585,-136,-736,489,992,9223372036854775807,1589,1196,3486,4942,-29,980,3720,5248,-59,1463,3740,5031,1469,3010,1521,9223372036854775807","shift"],"ok":[0,1,9223372036854775280,9223372036854775281,9223372036854775222,9223372036854775671,9223372036854775071,9223372036854775072,0,1,0,1,0,1,9223372036854775778,9223372036854775779,0,1,9223372036854775748,9223372036854775749,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["26,1,6,1,2,3,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,308,680,3189,4555,2121,1985,3754,3645,2889,9223372036854775807,2886,2472,1250,2388,2832,4166,1680,2872,2697,4339,1554,2449,3026,3918,2329,9223372036854775807,480,1336","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["8,9,15,0,0,4,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["22,8,6,1,1,5,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,3713,3434","shift"],"ok":[3713,3714]}
+{"fn":"delayFinalizationForParity","args":["31,5,11,0,2,6,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,2494,3001,2727,4301","shift"],"ok":[2894,3401,3127,4701]}
+{"fn":"delayFinalizationForParity","args":["39,13,3,1,0,0,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,3253,4426,2,-63,3910,5609","shift"],"ok":[4453,5626,1202,1203,5110,6809]}
+{"fn":"delayFinalizationForParity","args":["6,11,15,0,1,1,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[2]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,2148,3280,1282,2561,60,812,-710,975","shift"],"ok":[0,1,0,1,0,1,9223372036854775097,9223372036854775098]}
+{"fn":"delayFinalizationForParity","args":["11,6,4,1,2,2,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,134,1338,1536,2453,3875,4355,3877,3490,594,9223372036854775807","shift"],"ok":[0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["7,8,12,0,0,3,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[58]}
+{"fn":"delayFinalizationForParity","args":["-600,3566,4059,3075,3815,1228,771,2427,3779,1204,9223372036854775807,3128,3914","shift"],"ok":[2966,3459,2475,3215,628,629,1827,3179,604,9223372036854775207,2528,3314]}
+{"fn":"delayFinalizationForParity","args":["13,5,7,1,1,4,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,2066,2401,-121,343,2966,3861,1992,3075,3898,9223372036854775807,-304,-251,1844,1838","shift"],"ok":[2066,2401,0,343,2966,3861,1992,3075,3898,9223372036854775807,0,1,1844,1845]}
+{"fn":"delayFinalizationForParity","args":["22,14,2,0,2,5,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,1429,2172,-677,-962,1715,2001,984,496,2062,9223372036854775807,3669,4601,2097,3394,1006,924","shift"],"ok":[1829,2572,0,1,2115,2401,1384,1385,2462,2463,4069,5001,2497,3794,1406,1407]}
+{"fn":"delayFinalizationForParity","args":["6,3,13,1,0,6,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,3180,4085,3557,5061,1178,2936,-636,-627,1373,9223372036854775807,2579,2766,3384,4733,-237,1157,712,1026","shift"],"ok":[4380,5285,4757,6261,2378,4136,564,573,2573,2574,3779,3966,4584,5933,963,2357,1912,2226]}
+{"fn":"delayFinalizationForParity","args":["0,4,6,0,1,0,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[2]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,3158,3244,3958,3771,3149,4612,3922,5672,3552,9223372036854775807,2092,3711,-418,-181,2029,3197,977,924,2046,1841","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,0,1,9223372036854775389,9223372036854775626,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["1,0,6,1,2,1,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,3468,4503,2591,3757,-190,472,2944,3516,-693,9223372036854775807,-17,1461,3699,5040,1956,2881,2902,2513,1881,3676,-531,-308","shift"],"ok":[0,1,0,1,9223372036854775618,9223372036854775619,0,1,9223372036854775115,9223372036854775116,9223372036854775791,9223372036854775792,0,1,0,1,0,1,0,1,9223372036854775277,9223372036854775500]}
+{"fn":"delayFinalizationForParity","args":["34,11,4,0,0,2,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,1844,1837,1080,1622,-223,1027,3472,3562,319,9223372036854775807,1704,2045,753,1241,-329,841,1495,1451,1314,2148,2839,2843,1040,2354","shift"],"ok":[1244,1245,480,1022,0,427,2872,2962,0,9223372036854775207,1104,1445,153,641,0,241,895,896,714,1548,2239,2243,440,1754]}
+{"fn":"delayFinalizationForParity","args":["6,11,8,1,1,3,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,1813,2623,-581,-1074,3943,3532,3449,4070,34,9223372036854775807,3581,3342,768,1063,455,583,2098,3217,539,518,621,906,3761,5175,1694,9223372036854775807","shift"],"ok":[1813,2623,0,1,3943,3944,3449,4070,34,9223372036854775807,3581,3582,768,1063,455,583,2098,3217,539,540,621,906,3761,5175,1694,9223372036854775807]}
+{"fn":"delayFinalizationForParity","args":["34,13,5,0,2,4,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,-684,1115,4,483,353,1469,2545,2542,738,9223372036854775807,212,240,1761,2012,1304,2971,3636,5007,950,2454,-347,-115,1528,2443,2459,9223372036854775807,1646,3314","shift"],"ok":[0,1515,404,883,753,1869,2945,2946,1138,1139,612,640,2161,2412,1704,3371,4036,5407,1350,2854,53,285,1928,2843,2859,2860,2046,3714]}
+{"fn":"delayFinalizationForParity","args":["18,1,12,1,0,5,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["29,7,3,0,1,6,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,-253,1014","shift"],"ok":[9223372036854775554,9223372036854775555]}
+{"fn":"delayFinalizationForParity","args":["34,7,0,1,2,0,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,1537,3045,2196,3188","shift"],"ok":[0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["1,14,8,0,0,1,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[58]}
+{"fn":"delayFinalizationForParity","args":["-600,1477,2691,3431,4904,1115,674","shift"],"ok":[877,2091,2831,4304,515,516]}
+{"fn":"delayFinalizationForParity","args":["0,2,20,1,1,2,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,2942,4630,1788,2171,1544,3150,627,698","shift"],"ok":[2942,4630,1788,2171,1544,3150,627,698]}
+{"fn":"delayFinalizationForParity","args":["24,9,12,0,2,3,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,2487,2180,1214,1997,1971,2516,3606,3857,1559,9223372036854775807","shift"],"ok":[2887,2888,1614,2397,2371,2916,4006,4257,1959,1960]}
+{"fn":"delayFinalizationForParity","args":["9,6,5,1,0,4,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,1755,1766,182,1440,-505,366,2476,3282,2648,9223372036854775807,980,846","shift"],"ok":[2955,2966,1382,2640,695,1566,3676,4482,3848,3849,2180,2181]}
+{"fn":"delayFinalizationForParity","args":["13,12,6,0,1,5,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,-304,387,1941,2765,1004,582,1228,1577,2598,9223372036854775807,1072,1321,751,896","shift"],"ok":[9223372036854775503,9223372036854775504,0,1,0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["37,1,14,1,2,6,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,2384,3584,804,1863,-768,-896,562,410,331,9223372036854775807,2329,3973,-540,949,707,2334","shift"],"ok":[0,1,0,1,9223372036854775040,9223372036854775041,0,1,0,1,0,1,9223372036854775268,9223372036854775269,0,1]}
+{"fn":"delayFinalizationForParity","args":["3,11,5,0,0,0,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[58]}
+{"fn":"delayFinalizationForParity","args":["-600,886,1306,2826,4432,3382,3828,3284,3158,1669,9223372036854775807,3109,3618,2743,2969,2743,3301,-675,451","shift"],"ok":[286,706,2226,3832,2782,3228,2684,2685,1069,9223372036854775207,2509,3018,2143,2369,2143,2701,0,1]}
+{"fn":"delayFinalizationForParity","args":["16,0,2,1,1,1,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,711,2376,323,787,832,1997,-313,34,1621,9223372036854775807,1090,1659,354,1192,-681,182,2597,4251,2789,4285","shift"],"ok":[711,2376,323,787,832,1997,0,34,1621,9223372036854775807,1090,1659,354,1192,0,182,2597,4251,2789,4285]}
+{"fn":"delayFinalizationForParity","args":["36,12,17,0,2,2,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[89]}
+{"fn":"delayFinalizationForParity","args":["400,2307,2886,2621,3265,812,758,2052,3481,2112,9223372036854775807,1624,1319,2089,3752,1167,1049,812,1636,-94,118,1515,2529","shift"],"ok":[2707,3286,3021,3665,1212,1213,2452,3881,2512,2513,2024,2025,2489,4152,1567,1568,1212,2036,306,518,1915,2929]}
+{"fn":"delayFinalizationForParity","args":["4,5,4,1,0,3,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,-51,118,-103,1127,-372,1334,1849,1526,698,9223372036854775807,1460,1636,2869,3994,3244,3636,3555,4835,2395,3705,3807,3664,3904,3597","shift"],"ok":[1149,1318,1097,2327,828,2534,3049,3050,1898,1899,2660,2836,4069,5194,4444,4836,4755,6035,3595,4905,5007,5008,5104,5105]}
+{"fn":"delayFinalizationForParity","args":["7,8,12,0,1,4,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[2]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,26,1183,2142,2434,90,801,-224,459,838,9223372036854775807,-585,-973,3241,4464,2306,3998,-761,-595,1454,1219,1128,2075,2719,3965,1132,9223372036854775807","shift"],"ok":[0,1,0,1,0,1,9223372036854775583,9223372036854775584,0,1,9223372036854775222,9223372036854775223,0,1,0,1,9223372036854775046,9223372036854775212,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["28,14,6,1,2,5,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,1069,667,44,19,3818,3802,1544,2855,3190,9223372036854775807,1426,3151,570,1834,2293,2234,1605,1893,3320,4964,3597,3418,-768,-930,2513,9223372036854775807,2149,1804","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,9223372036854775040,9223372036854775041,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["5,14,9,0,0,6,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[58]}
+{"fn":"delayFinalizationForParity","args":["-600","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["38,3,13,1,1,0,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[60]}
+{"fn":"delayFinalizationForParity","args":["0,124,69","shift"],"ok":[124,125]}
+{"fn":"delayFinalizationForParity","args":["29,7,3,0,2,1,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,3223,2922,2229,2329","shift"],"ok":[3623,3624,2629,2729]}
+{"fn":"delayFinalizationForParity","args":["34,1,11,1,0,2,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,746,669,871,2112,1298,1331","shift"],"ok":[1946,1947,2071,3312,2498,2531]}
+{"fn":"delayFinalizationForParity","args":["16,8,16,0,1,3,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,-433,-489,1037,2597,1531,2393,3494,3157","shift"],"ok":[9223372036854775374,9223372036854775375,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["20,5,18,1,2,4,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,416,678,-354,465,3587,4743,812,1473,2905,9223372036854775807","shift"],"ok":[0,1,9223372036854775454,9223372036854775455,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["12,9,5,0,0,5,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,3448,4334,966,1455,2652,3032,1763,1738,1816,9223372036854775807,2398,3876","shift"],"ok":[2848,3734,366,855,2052,2432,1163,1164,1216,9223372036854775207,1798,3276]}
+{"fn":"delayFinalizationForParity","args":["4,0,7,1,1,6,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,1964,3026,380,321,1888,3099,1653,1731,596,9223372036854775807,3956,3665,2916,4355","shift"],"ok":[1964,3026,380,381,1888,3099,1653,1731,596,9223372036854775807,3956,3957,2916,4355]}
+{"fn":"delayFinalizationForParity","args":["28,13,19,0,2,0,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,2906,3498,1223,2823,1588,1761,-236,-364,41,9223372036854775807,2503,4263,-121,126,2017,2600","shift"],"ok":[3306,3898,1623,3223,1988,2161,164,165,441,442,2903,4663,279,526,2417,3000]}
+{"fn":"delayFinalizationForParity","args":["39,8,11,1,0,1,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,-107,902,442,1275,2756,4351,2890,3847,697,9223372036854775807,1010,1290,3735,4476,3122,3337,2242,3798","shift"],"ok":[1093,2102,1642,2475,3956,5551,4090,5047,1897,1898,2210,2490,4935,5676,4322,4537,3442,4998]}
+{"fn":"delayFinalizationForParity","args":["15,10,1,0,1,2,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,3280,3430,1897,1590,-721,784,2852,3201,3648,9223372036854775807,2578,3273,-253,-292,527,1343,349,1350,122,1310","shift"],"ok":[0,1,0,1,9223372036854775086,9223372036854775087,0,1,0,1,0,1,9223372036854775554,9223372036854775555,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["20,2,18,1,2,3,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,3908,5111,3148,3178,-87,-206,3187,4276,2525,9223372036854775807,-387,-238,1537,2684,3335,3052,38,833,3372,3217,1116,2241","shift"],"ok":[0,1,0,1,9223372036854775721,9223372036854775722,0,1,0,1,9223372036854775421,9223372036854775570,0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["24,12,4,0,0,4,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,2773,2877,375,39,3909,5023,2325,2248,3724,9223372036854775807,3932,4126,3143,3244,2973,4136,2057,2796,331,-144,1281,2693,2625,3413","shift"],"ok":[2173,2277,0,1,3309,4423,1725,1726,3124,9223372036854775207,3332,3526,2543,2644,2373,3536,1457,2196,0,1,681,2093,2025,2813]}
+{"fn":"delayFinalizationForParity","args":["28,2,10,1,1,5,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,2218,3706,928,2141,-45,312,3438,4312,1532,9223372036854775807,3451,5069,2845,3977,3955,4455,-328,424,2705,3491,510,2109,2931,2767,1863,9223372036854775807","shift"],"ok":[2218,3706,928,2141,0,312,3438,4312,1532,9223372036854775807,3451,5069,2845,3977,3955,4455,0,424,2705,3491,510,2109,2931,2932,1863,9223372036854775807]}
+{"fn":"delayFinalizationForParity","args":["34,7,12,0,2,6,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,1234,1638,-653,462,1762,3392,1614,1282,2974,9223372036854775807,3155,3109,3177,4814,3704,4731,640,2065,2437,3729,1724,1270,3993,5179,12,9223372036854775807,3184,3032","shift"],"ok":[1634,2038,0,862,2162,3792,2014,2015,3374,3375,3555,3556,3577,5214,4104,5131,1040,2465,2837,4129,2124,2125,4393,5579,412,413,3584,3585]}
+{"fn":"delayFinalizationForParity","args":["34,8,17,1,0,0,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["28,12,18,0,1,1,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,2494,3778","shift"],"ok":[0,1]}
+{"fn":"delayFinalizationForParity","args":["18,3,9,1,2,2,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,79,469,3199,3174","shift"],"ok":[0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["36,9,5,0,0,3,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,864,2437,2225,2494,394,991","shift"],"ok":[264,1837,1625,1894,0,391]}
+{"fn":"delayFinalizationForParity","args":["12,13,1,1,1,4,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,3736,4562,1241,2259,3335,4841,1035,659","shift"],"ok":[3736,4562,1241,2259,3335,4841,1035,1036]}
+{"fn":"delayFinalizationForParity","args":["37,3,1,0,2,5,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,-709,-489,-117,-265,1500,2057,3254,4258,579,9223372036854775807","shift"],"ok":[0,1,283,284,1900,2457,3654,4658,979,980]}
+{"fn":"delayFinalizationForParity","args":["37,4,2,1,0,6,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,879,1434,3148,4783,1701,2437,717,1077,1167,9223372036854775807,3637,4984","shift"],"ok":[2079,2634,4348,5983,2901,3637,1917,2277,2367,2368,4837,6184]}
+{"fn":"delayFinalizationForParity","args":["29,2,0,0,1,0,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,1810,2675,690,200,2939,3057,2538,3374,425,9223372036854775807,-639,607,1488,2955","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,9223372036854775168,9223372036854775169,0,1]}
+{"fn":"delayFinalizationForParity","args":["31,9,13,1,2,1,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,2047,1857,2204,2793,-439,-476,-614,1057,3333,9223372036854775807,1680,2610,3269,4282,-347,325","shift"],"ok":[0,1,0,1,9223372036854775369,9223372036854775370,9223372036854775194,9223372036854775195,0,1,0,1,0,1,9223372036854775461,9223372036854775462]}
+{"fn":"delayFinalizationForParity","args":["16,14,9,0,0,2,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,3597,3674,849,999,1,-384,1155,2423,176,9223372036854775807,2986,2874,-587,481,1730,2935,2824,3085","shift"],"ok":[2997,3074,249,399,0,1,555,1823,0,9223372036854775207,2386,2387,0,1,1130,2335,2224,2485]}
+{"fn":"delayFinalizationForParity","args":["26,1,15,1,1,3,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,3801,4088,1863,2205,-112,-9,2304,3753,3630,9223372036854775807,-28,676,919,1620,1167,2674,1032,1247,690,2416","shift"],"ok":[3801,4088,1863,2205,0,1,2304,3753,3630,9223372036854775807,0,676,919,1620,1167,2674,1032,1247,690,2416]}
+{"fn":"delayFinalizationForParity","args":["23,0,6,0,2,4,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,3990,4065,2920,4298,3205,2923,-290,1286,2863,9223372036854775807,3241,3398,297,916,1954,3054,3890,3710,3542,3970,1886,3331","shift"],"ok":[4390,4465,3320,4698,3605,3606,110,1686,3263,3264,3641,3798,697,1316,2354,3454,4290,4291,3942,4370,2286,3731]}
+{"fn":"delayFinalizationForParity","args":["1,3,17,1,0,5,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,1704,1829,2341,2668,1331,878,2560,3301,2364,9223372036854775807,2331,2622,663,1523,767,1250,1849,3053,-703,-289,2472,2138,610,2233","shift"],"ok":[2904,3029,3541,3868,2531,2532,3760,4501,3564,3565,3531,3822,1863,2723,1967,2450,3049,4253,497,911,3672,3673,1810,3433]}
+{"fn":"delayFinalizationForParity","args":["11,10,7,0,1,6,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,20,-335,24,689,1409,3106,3926,5643,615,9223372036854775807,1899,2411,2784,3338,2763,2589,2780,3589,3204,3232,1077,1464,3101,3697,3288,9223372036854775807","shift"],"ok":[0,9223372036854775472,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["32,12,13,1,2,0,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,2001,3199,294,596,907,1957,-271,1183,2256,9223372036854775807,965,815,122,516,736,1678,-649,841,-265,1522,1897,2904,1791,2041,2677,9223372036854775807,-373,-715","shift"],"ok":[0,1,0,1,0,1,9223372036854775537,9223372036854775538,0,1,0,1,0,1,0,1,9223372036854775159,9223372036854775160,9223372036854775543,9223372036854775544,0,1,0,1,0,1,9223372036854775435,9223372036854775436]}
+{"fn":"delayFinalizationForParity","args":["11,14,7,0,0,1,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["23,4,14,1,1,2,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,2246,2460","shift"],"ok":[2246,2460]}
+{"fn":"delayFinalizationForParity","args":["16,3,1,0,2,3,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,225,-81,-452,-152","shift"],"ok":[625,626,0,248]}
+{"fn":"delayFinalizationForParity","args":["35,7,7,1,0,4,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,1201,2177,3236,2899,2842,4138","shift"],"ok":[2401,3377,4436,4437,4042,5338]}
+{"fn":"delayFinalizationForParity","args":["24,11,17,0,1,5,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,465,2240,-591,-144,1617,1714,575,948","shift"],"ok":[0,1,9223372036854775216,9223372036854775663,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["6,7,1,1,2,6,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,-572,-5,1876,1555,3610,4032,3830,4829,-671,9223372036854775807","shift"],"ok":[9223372036854775236,9223372036854775803,0,1,0,1,0,1,9223372036854775137,9223372036854775138]}
+{"fn":"delayFinalizationForParity","args":["36,3,16,0,0,0,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,-634,1047,675,1203,295,308,108,935,3879,9223372036854775807,1984,3473","shift"],"ok":[0,447,75,603,0,1,0,335,3279,9223372036854775207,1384,2873]}
+{"fn":"delayFinalizationForParity","args":["14,4,7,1,1,1,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,3107,3902,3777,5112,2525,2452,1123,1669,786,9223372036854775807,3774,3468,2860,2710","shift"],"ok":[3107,3902,3777,5112,2525,2526,1123,1669,786,9223372036854775807,3774,3775,2860,2861]}
+{"fn":"delayFinalizationForParity","args":["14,12,20,0,2,2,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,2622,4195,-561,-541,-757,-191,141,1510,-520,9223372036854775807,-49,1688,3590,3263,1444,2322","shift"],"ok":[3022,4595,0,1,0,209,541,1910,0,1,351,2088,3990,3991,1844,2722]}
+{"fn":"delayFinalizationForParity","args":["7,11,11,1,0,3,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,2017,2439,2550,2576,300,-137,938,1771,2165,9223372036854775807,900,1233,1434,1096,3192,4441,-728,766","shift"],"ok":[3217,3639,3750,3776,1500,1501,2138,2971,3365,3366,2100,2433,2634,2635,4392,5641,472,1966]}
+{"fn":"delayFinalizationForParity","args":["38,4,1,0,1,4,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,873,1179,962,786,2750,3483,223,841,1021,9223372036854775807,3341,3654,3509,3022,2037,3309,1192,1293,1523,2569","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["0,12,9,1,2,5,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,3259,4695,1361,2224,-389,-565,-60,-422,2082,9223372036854775807,2252,3742,2378,2367,335,-87,1874,2499,2526,3899,3404,3364","shift"],"ok":[0,1,0,1,9223372036854775419,9223372036854775420,9223372036854775748,9223372036854775749,0,1,0,1,0,1,0,9223372036854775721,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["30,0,9,0,0,6,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,1407,2010,-507,-213,2816,3196,596,782,307,9223372036854775807,3613,4273,1722,2810,-95,441,-455,-192,731,834,2646,2220,849,1219","shift"],"ok":[807,1410,0,1,2216,2596,0,182,0,9223372036854775207,3013,3673,1122,2210,0,1,0,1,131,234,2046,2047,249,619]}
+{"fn":"delayFinalizationForParity","args":["21,5,14,1,1,0,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[60]}
+{"fn":"delayFinalizationForParity","args":["0,3975,5727,198,1970,298,6,3238,5005,-163,9223372036854775807,2108,1792,3082,3287,244,537,1921,2413,607,1790,1641,3134,842,900,2763,9223372036854775807","shift"],"ok":[3975,5727,198,1970,298,299,3238,5005,0,9223372036854775807,2108,2109,3082,3287,244,537,1921,2413,607,1790,1641,3134,842,900,2763,9223372036854775807]}
+{"fn":"delayFinalizationForParity","args":["21,13,10,0,2,1,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,556,1050,-242,-509,1730,3447,-566,-174,696,9223372036854775807,-366,-309,2515,2967,2483,3604,-733,709,3961,4664,-742,-1140,990,1560,3578,9223372036854775807,-393,951","shift"],"ok":[956,1450,158,159,2130,3847,0,226,1096,1097,34,91,2915,3367,2883,4004,0,1109,4361,5064,0,1,1390,1960,3978,3979,7,1351]}
+{"fn":"delayFinalizationForParity","args":["34,12,13,1,0,2,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["29,6,9,0,1,3,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,868,1743","shift"],"ok":[0,1]}
+{"fn":"delayFinalizationForParity","args":["22,8,0,1,2,4,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,1621,2392,3254,3347","shift"],"ok":[0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["33,0,10,0,0,5,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,107,993,726,2122,-24,230","shift"],"ok":[0,393,126,1522,0,1]}
+{"fn":"delayFinalizationForParity","args":["15,11,0,1,1,6,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,3371,3901,3565,5288,180,-283,2680,2390","shift"],"ok":[3371,3901,3565,5288,180,181,2680,2681]}
+{"fn":"delayFinalizationForParity","args":["8,11,12,0,2,0,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,2199,3535,847,2223,-199,-351,3988,4270,1306,9223372036854775807","shift"],"ok":[2599,3935,1247,2623,201,202,4388,4670,1706,1707]}
+{"fn":"delayFinalizationForParity","args":["27,11,4,1,0,1,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,831,2605,2670,3279,1523,1133,2445,2691,824,9223372036854775807,2632,3105","shift"],"ok":[2031,3805,3870,4479,2723,2724,3645,3891,2024,2025,3832,4305]}
+{"fn":"delayFinalizationForParity","args":["19,2,13,0,1,2,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,2015,3383,1541,2945,2815,2422,-347,205,3286,9223372036854775807,1075,1171,1610,2717","shift"],"ok":[0,1,0,1,0,1,9223372036854775460,9223372036854775461,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["0,4,1,1,2,3,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,695,983,-249,-213,1934,3683,1509,2237,356,9223372036854775807,-592,138,1172,1216,3567,3929","shift"],"ok":[0,1,9223372036854775559,9223372036854775595,0,1,0,1,0,1,9223372036854775216,9223372036854775217,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["34,9,10,0,0,4,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,1911,1836,3290,4195,3640,4766,-222,1306,-140,9223372036854775807,795,807,3913,4216,2395,4180,546,974","shift"],"ok":[1311,1312,2690,3595,3040,4166,0,706,0,9223372036854775207,195,207,3313,3616,1795,3580,0,374]}
+{"fn":"delayFinalizationForParity","args":["3,5,19,1,1,5,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,-419,480,789,2482,2017,3149,1656,2728,260,9223372036854775807,3719,3254,1094,2517,269,793,-102,-129,2562,3022","shift"],"ok":[0,480,789,2482,2017,3149,1656,2728,260,9223372036854775807,3719,3720,1094,2517,269,793,0,1,2562,3022]}
+{"fn":"delayFinalizationForParity","args":["16,1,14,0,2,6,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,3233,3075,694,789,2532,4031,1202,2901,1629,9223372036854775807,614,1266,2794,3206,3790,5254,3513,3068,233,182,1297,2317","shift"],"ok":[3633,3634,1094,1189,2932,4431,1602,3301,2029,2030,1014,1666,3194,3606,4190,5654,3913,3914,633,634,1697,2717]}
+{"fn":"delayFinalizationForParity","args":["7,4,17,1,0,0,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,-101,-311,257,1707,-441,675,2382,4080,3061,9223372036854775807,1080,2347,75,1052,774,309,2283,2395,469,970,2660,4215,-380,1019","shift"],"ok":[1099,1100,1457,2907,759,1875,3582,5280,4261,4262,2280,3547,1275,2252,1974,1975,3483,3595,1669,2170,3860,5415,820,2219]}
+{"fn":"delayFinalizationForParity","args":["19,4,6,0,1,1,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,2447,2412,217,1270,-673,308,3193,3804,-256,9223372036854775807,1925,2917,1930,3457,3055,4007,1816,3487,-777,-845,2423,2512,2540,2499,1855,9223372036854775807","shift"],"ok":[0,1,0,1,9223372036854775134,9223372036854775135,0,1,9223372036854775551,9223372036854775552,0,1,0,1,0,1,0,1,9223372036854775030,9223372036854775031,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["6,5,15,1,2,2,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,2060,3709,-522,-332,2709,3489,2884,2444,1411,9223372036854775807,2771,2567,953,738,882,747,230,760,3968,5072,1037,1990,-372,-71,-113,9223372036854775807,3141,3333","shift"],"ok":[0,1,9223372036854775286,9223372036854775476,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,9223372036854775436,9223372036854775737,9223372036854775695,9223372036854775696,0,1]}
+{"fn":"delayFinalizationForParity","args":["24,0,20,0,0,3,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["0,9,10,1,1,4,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,2223,3754","shift"],"ok":[2223,3754]}
+{"fn":"delayFinalizationForParity","args":["9,8,1,0,2,5,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,483,2094,-742,-980","shift"],"ok":[883,2494,0,1]}
+{"fn":"delayFinalizationForParity","args":["31,2,16,1,0,6,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,3113,4083,-495,-257,-334,273","shift"],"ok":[4313,5283,705,943,866,1473]}
+{"fn":"delayFinalizationForParity","args":["30,8,9,0,1,0,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,-734,-939,1631,2478,3591,4193,1264,2918","shift"],"ok":[9223372036854775073,9223372036854775074,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["28,0,9,1,2,1,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,-391,544,2730,2783,-252,651,-35,-121,-438,9223372036854775807","shift"],"ok":[9223372036854775417,9223372036854775418,0,1,9223372036854775556,9223372036854775557,9223372036854775773,9223372036854775774,9223372036854775370,9223372036854775371]}
+{"fn":"delayFinalizationForParity","args":["27,4,17,0,0,2,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,3608,4367,773,690,339,526,3778,4426,403,9223372036854775807,-325,-753","shift"],"ok":[3008,3767,173,174,0,1,3178,3826,0,9223372036854775207,0,1]}
+{"fn":"delayFinalizationForParity","args":["24,11,15,1,1,3,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,3822,3644,2984,3606,-438,-25,2708,3847,2634,9223372036854775807,117,1696,3150,3125","shift"],"ok":[3822,3823,2984,3606,0,1,2708,3847,2634,9223372036854775807,117,1696,3150,3151]}
+{"fn":"delayFinalizationForParity","args":["19,4,12,0,2,4,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,1524,2836,2775,2903,2022,1610,2017,2201,124,9223372036854775807,2261,3515,1823,1800,3934,4796","shift"],"ok":[1924,3236,3175,3303,2422,2423,2417,2601,524,525,2661,3915,2223,2224,4334,5196]}
+{"fn":"delayFinalizationForParity","args":["4,7,8,1,0,5,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,2306,1849,1081,1932,2127,3631,-204,-231,3193,9223372036854775807,-144,-6,1189,900,1440,1348,2460,3373","shift"],"ok":[3506,3507,2281,3132,3327,4831,996,997,4393,4394,1056,1194,2389,2390,2640,2641,3660,4573]}
+{"fn":"delayFinalizationForParity","args":["9,13,10,0,1,6,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,-121,1505,1855,2484,617,1123,2244,2168,1625,9223372036854775807,2700,3576,2965,3240,3146,4577,653,565,3504,3413","shift"],"ok":[9223372036854775686,9223372036854775687,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["34,2,8,1,2,0,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,190,725,-706,583,1820,2001,971,1685,984,9223372036854775807,874,945,-780,-722,2668,3239,3525,3697,26,72,3710,4821","shift"],"ok":[0,1,9223372036854775102,9223372036854775103,0,1,0,1,0,1,0,1,9223372036854775028,9223372036854775086,0,1,0,1,0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["4,8,10,0,0,1,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[58]}
+{"fn":"delayFinalizationForParity","args":["-600,-429,-309,2209,3720,1599,2750,-486,1309,796,9223372036854775807,2844,3996,-306,277,1682,3232,823,2198,3890,4212,398,1131,796,1628","shift"],"ok":[0,1,1609,3120,999,2150,0,709,196,9223372036854775207,2244,3396,0,1,1082,2632,223,1598,3290,3612,0,531,196,1028]}
+{"fn":"delayFinalizationForParity","args":["4,12,5,1,1,2,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,2101,1614,2251,2232,2472,2210,3578,4289,2562,9223372036854775807,525,1563,1573,1138,2338,2489,401,1445,1521,1030,941,1429,2920,3065,3516,9223372036854775807","shift"],"ok":[2101,2102,2251,2252,2472,2473,3578,4289,2562,9223372036854775807,525,1563,1573,1574,2338,2489,401,1445,1521,1522,941,1429,2920,3065,3516,9223372036854775807]}
+{"fn":"delayFinalizationForParity","args":["4,10,15,0,2,3,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[80]}
+{"fn":"delayFinalizationForParity","args":["400,584,2284,2775,3863,1646,1232,263,23,-513,9223372036854775807,939,722,-428,485,116,1788,3119,4034,2411,2649,3754,4872,3839,3996,2372,9223372036854775807,-342,-582","shift"],"ok":[984,2684,3175,4263,2046,2047,663,664,0,1,1339,1340,0,885,516,2188,3519,4434,2811,3049,4154,5272,4239,4396,2772,2773,58,59]}
+{"fn":"delayFinalizationForParity","args":["18,12,17,1,0,4,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200","shift"],"ok":[]}
+{"fn":"delayFinalizationForParity","args":["29,11,1,0,1,5,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,3799,4123","shift"],"ok":[0,1]}
+{"fn":"delayFinalizationForParity","args":["24,8,20,1,2,6,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,2011,1877,1392,2747","shift"],"ok":[0,1,0,1]}
+{"fn":"delayFinalizationForParity","args":["21,3,18,0,0,0,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,1832,2265,1069,964,1530,3234","shift"],"ok":[1232,1665,469,470,930,2634]}
+{"fn":"delayFinalizationForParity","args":["26,3,16,1,1,1,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["0,2918,2513,745,1788,-398,470,1104,1900","shift"],"ok":[2918,2919,745,1788,0,470,1104,1900]}
+{"fn":"delayFinalizationForParity","args":["14,4,7,0,2,2,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[88]}
+{"fn":"delayFinalizationForParity","args":["400,2204,1792,-228,-139,1922,2284,3331,2898,1646,9223372036854775807","shift"],"ok":[2604,2605,172,261,2322,2684,3731,3732,2046,2047]}
+{"fn":"delayFinalizationForParity","args":["34,2,3,1,0,3,3,4606281698874543309,-2251799813685248,4604660403008689930,4584304132692975288,4603849755075763241","confidence"],"ok":[0]}
+{"fn":"delayFinalizationForParity","args":["1200,2766,3181,-260,825,2673,2868,942,2445,-514,9223372036854775807,1629,1777","shift"],"ok":[3966,4381,940,2025,3873,4068,2142,3645,686,687,2829,2977]}
+{"fn":"delayFinalizationForParity","args":["7,4,6,0,1,4,4,4606371770867090719,4607632778762754458,4604659502288764456,4585781313370752811,4605380978949069210","confidence"],"ok":[2]}
+{"fn":"delayFinalizationForParity","args":["9223372036854775807,3514,5019,3956,5209,3487,3984,431,1975,456,9223372036854775807,1647,1806,-162,728","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,0,1,9223372036854775645,9223372036854775646]}
+{"fn":"delayFinalizationForParity","args":["4,1,13,1,2,5,5,-2251799813685248,4607632823798750731,4605020690978879570,4585925428558828667,4596373779694328218","confidence"],"ok":[96]}
+{"fn":"delayFinalizationForParity","args":["-9223372036854775808,2658,4317,2236,3756,1978,2105,3862,5444,2430,9223372036854775807,453,-24,1182,1314,-225,1015","shift"],"ok":[0,1,0,1,0,1,0,1,0,1,0,9223372036854775784,0,1,9223372036854775583,9223372036854775584]}
+{"fn":"delayFinalizationForParity","args":["37,14,5,0,0,6,0,4605732259720004108,4612474148362177741,4604480259023595110,4588807732320345784,-2251799813685248","confidence"],"ok":[56]}
+{"fn":"delayFinalizationForParity","args":["-600,1484,3258,-615,603,3861,4990,3551,5016,-146,9223372036854775807,2092,2518,2035,3139,411,1689,1235,2542","shift"],"ok":[884,2658,0,3,3261,4390,2951,4416,0,9223372036854775207,1492,1918,1435,2539,0,1089,635,1942]}
+{"fn":"delayFinalizationForParity","args":["13,8,9,1,1,0,1,4605741266919258849,4612474170880175878,4607092346807469998,-2251799813685248,4603129179135383962","confidence"],"ok":[60]}
+{"fn":"delayFinalizationForParity","args":["0,2669,3609,3523,3219,-371,582,1232,2672,2146,9223372036854775807,-119,1113,884,828,827,1786,-279,594,3871,5597","shift"],"ok":[2669,3609,3523,3524,0,582,1232,2672,2146,9223372036854775807,0,1113,884,885,827,1786,0,594,3871,5597]}
+{"fn":"delayFinalizationForParity","args":["36,14,15,0,2,1,2,4606101554889448489,4600877379321698714,-2251799813685248,4584015902316823577,4603128278415458488","confidence"],"ok":[89]}
+{"fn":"delayFinalizationForParity","args":["400,-146,201,1612,1301,1904,3147,2270,3727,804,9223372036854775807,1185,1569,1608,2356,3279,2981,3775,4787,827,982,-498,-445","shift"],"ok":[254,601,2012,2013,2304,3547,2670,4127,1204,1205,1585,1969,2008,2756,3679,3680,4175,5187,1227,1382,0,1]}

@@ -25,10 +25,6 @@ import kotlin.time.TimeSource
  */
 internal object AutoSyncTimelineRetimer {
     private const val MIN_CUES = 4
-    private const val MIN_TARGET_COVERAGE = 0.84
-    private const val MIN_MATCHED_TARGET_CUES = 20
-    private const val MAX_AVERAGE_GROUP_COST = 2.35
-    private const val MAX_LONGEST_TARGET_SKIP_RUN = 12
 
     // A target spanning well under the reference (e.g. a CD2 subtitle) can sit anywhere inside
     // it, so its offset search covers the whole reference instead of only ACTIVITY_MAX_OFFSET_MS.
@@ -46,8 +42,6 @@ internal object AutoSyncTimelineRetimer {
     // Coverage scoring stays flat across such a plateau even at 100 ms bins. Fine offsets within
     // this score of the fine best are separated by how closely target cue starts land on
     // reference cue starts, which is sharp to a single bin.
-    private const val ACTIVITY_MIN_SCORE = 0.55
-    private const val ACTIVITY_MIN_MARGIN = 0.02
     private const val ACTIVITY_MIN_SCALE = 0.94
     private const val ACTIVITY_MAX_SCALE = 1.06
     private const val ACTIVITY_SCALE_DEDUP = 0.00035
@@ -61,16 +55,9 @@ internal object AutoSyncTimelineRetimer {
     private const val DELAY_ONLY_FAST_PATH_MIN_SCORE = 0.90
     private const val DELAY_ONLY_FAST_PATH_MIN_MARGIN = 0.04
     private const val DELAY_ONLY_FAST_PATH_REQUIRED_SEGMENTS = 3
-    private const val SMALL_SAMPLE_CUE_LIMIT = 8
-    private const val SMALL_SAMPLE_ACTIVITY_MIN_SCORE = 0.72
-    private const val SMALL_SAMPLE_ACTIVITY_MIN_MARGIN = 0.03
-    private const val SMALL_SAMPLE_REQUIRED_COVERAGE_SEGMENTS = 2
 
     // Activity correlation only finds the global corridor. The existing cue/group DP remains
     // the final authority before embedded timestamps can replace external timing.
-    private const val DISCOVERED_MIN_TARGET_COVERAGE = 0.90
-    private const val DISCOVERED_MAX_AVERAGE_GROUP_COST = 1.10
-    private const val DISCOVERED_MIN_SIMPLE_GROUP_RATIO = 0.55
     private const val SEGMENTATION_IMBALANCE_RATIO = 1.60
     private const val SEGMENTATION_MIN_TIMELINE_COVERAGE = 0.80
 
@@ -344,44 +331,44 @@ internal object AutoSyncTimelineRetimer {
             if (smallSample) SMALL_SAMPLE_ACTIVITY_MIN_MARGIN else ACTIVITY_MIN_MARGIN
         val requiredCoverageSegments =
             if (smallSample) SMALL_SAMPLE_REQUIRED_COVERAGE_SEGMENTS else 3
-        val activityMarginAccepted =
-            candidateActivityMargin >= requiredActivityMargin ||
-                (delayOnly && allowAmbiguousDelayOnlyMargin)
+        val flags = delayConfidenceFlagsForPlatform(longArrayOf(
+            targetSize.toLong(), result.skippedTargetCues.toLong(), result.longestTargetSkipRun.toLong(),
+            if (result.confident) 1L else 0L, if (delayOnly) 1L else 0L,
+            if (allowAmbiguousDelayOnlyMargin) 1L else 0L, coverageSegments.toLong(),
+            result.targetCoverage.toBits(), result.averageGroupCost.toBits(), candidateActivityScore.toBits(),
+            candidateActivityMargin.toBits(), simpleRatio.toBits(),
+        )) ?: finalConfidenceFlagsKotlin(
+            targetSize, result.skippedTargetCues, result.longestTargetSkipRun, result.confident,
+            delayOnly, allowAmbiguousDelayOnlyMargin, coverageSegments, result.targetCoverage,
+            result.averageGroupCost, candidateActivityScore, candidateActivityMargin, simpleRatio,
+        )
 
-        // A long unmatched target run alone is tolerated when every other gate passes: it is
-        // typically localized content the reference lacks (lyrics, credits, sign translations).
-        val matchedTargetCount = targetSize - result.skippedTargetCues
-        val skipRunOnlyFailure =
-            !result.confident &&
-                result.longestTargetSkipRun > MAX_LONGEST_TARGET_SKIP_RUN &&
-                matchedTargetCount >= min(MIN_MATCHED_TARGET_CUES, targetSize) &&
-                result.targetCoverage >= MIN_TARGET_COVERAGE &&
-                result.averageGroupCost <= MAX_AVERAGE_GROUP_COST
-
+        // A long unmatched target run is tolerated when every other confidence gate passes.
+        val skipRunOnlyFailure = flags and FINAL_IGNORE_LOCAL_SKIP != 0
         val rejectReasons = buildList {
             if (!skipRunOnlyFailure) result.rejectReason?.let(::add)
-            if (candidateActivityScore < requiredActivityScore) {
+            if (flags and FINAL_ACTIVITY_SCORE != 0) {
                 add("activityScore=${round3(candidateActivityScore)}<$requiredActivityScore")
             }
-            if (!activityMarginAccepted) {
+            if (flags and FINAL_ACTIVITY_MARGIN != 0) {
                 add("activityMargin=${round3(candidateActivityMargin)}<$requiredActivityMargin")
             }
-            if (coverageSegments < requiredCoverageSegments) {
+            if (flags and FINAL_COVERAGE_SEGMENTS != 0) {
                 add("coverageSegments=$coverageSegments<$requiredCoverageSegments")
             }
-            if (result.targetCoverage < DISCOVERED_MIN_TARGET_COVERAGE) {
+            if (flags and FINAL_TARGET_COVERAGE != 0) {
                 add(
                     "targetCoverage=${round3(result.targetCoverage)}" +
                         "<$DISCOVERED_MIN_TARGET_COVERAGE",
                 )
             }
-            if (result.averageGroupCost > DISCOVERED_MAX_AVERAGE_GROUP_COST) {
+            if (flags and FINAL_AVERAGE_COST != 0) {
                 add(
                     "avgGroupCost=${round3(result.averageGroupCost)}" +
                         ">$DISCOVERED_MAX_AVERAGE_GROUP_COST",
                 )
             }
-            if (simpleRatio < DISCOVERED_MIN_SIMPLE_GROUP_RATIO) {
+            if (flags and FINAL_SIMPLE_RATIO != 0) {
                 add("simpleRatio=${round3(simpleRatio)}<$DISCOVERED_MIN_SIMPLE_GROUP_RATIO")
             }
         }.distinct()
@@ -698,16 +685,12 @@ internal object AutoSyncTimelineRetimer {
     private fun buildUniformDelayCues(
         target: List<SubtitleSyncCue>,
         offsetMs: Long,
-    ): List<AutoSyncRetimedCue> = target.map { cue ->
-        val start = (cue.startTimeMs + offsetMs).coerceAtLeast(0L)
-        val end = (cue.endTimeMs + offsetMs).coerceAtLeast(start + 1L)
-        AutoSyncRetimedCue(
-            originalStartTimeMs = cue.startTimeMs,
-            originalEndTimeMs = cue.endTimeMs,
-            startTimeMs = start,
-            endTimeMs = end,
-        )
-    }
+    ): List<AutoSyncRetimedCue> =
+        applyUniformDelayForPlatform(target, offsetMs) ?: target.map { cue ->
+            val start = delayCueStartKotlin(cue.startTimeMs, offsetMs)
+            val end = delayCueEndKotlin(cue.endTimeMs, offsetMs, start)
+            AutoSyncRetimedCue(cue.startTimeMs, cue.endTimeMs, start, end)
+        }
 
     private fun AutoSyncTimelineRetimeResult.withValidatedDelayOnlyCues(
         target: List<SubtitleSyncCue>,
