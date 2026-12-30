@@ -1201,9 +1201,10 @@ internal object AutomaticSubtitleSync {
         referenceTracks: List<ReferenceTrack>,
         preferredReferenceKey: String? = null,
     ): List<RankedReferenceCandidate> =
-        groupEquivalentReferenceTimelines(referenceTracks)
+        (groupReferenceTimingsForPlatform(referenceTracks)
+            ?: groupReferenceTimingsKotlin(referenceTracks, ReferenceTrack::cues))
             .mapNotNull { group ->
-                group.members.minWithOrNull(
+                group.minWithOrNull(
                     compareBy<ReferenceTrack> { isSdhReferenceTrack(it) }
                         .thenBy { it.key },
                 )
@@ -1487,47 +1488,6 @@ internal object AutomaticSubtitleSync {
         return ReferenceSelection()
     }
 
-    private fun groupEquivalentReferenceTimelines(
-        referenceTracks: List<ReferenceTrack>,
-    ): List<ReferenceTimingGroup> {
-        val buckets = linkedMapOf<ReferenceTimingFingerprint, MutableList<ReferenceTimingGroup>>()
-        referenceTracks.forEach { track ->
-            val fingerprint = referenceTimingFingerprint(track.cues)
-            val bucket = buckets.getOrPut(fingerprint) { mutableListOf() }
-            val exactGroup = bucket.firstOrNull { group ->
-                sameReferenceTiming(group.members.first().cues, track.cues)
-            }
-            if (exactGroup != null) exactGroup.members += track
-            else bucket += ReferenceTimingGroup(mutableListOf(track))
-        }
-        return buckets.values.flatten()
-    }
-
-    private fun referenceTimingFingerprint(cues: List<SubtitleSyncCue>): ReferenceTimingFingerprint {
-        var timingHash = 1_125_899_906_842_597L
-        for (cue in cues) {
-            timingHash = timingHash * 31L + cue.startTimeMs
-            timingHash = timingHash * 31L + cue.endTimeMs
-        }
-        return ReferenceTimingFingerprint(
-            cueCount = cues.size,
-            firstStartMs = cues.firstOrNull()?.startTimeMs ?: -1L,
-            lastStartMs = cues.lastOrNull()?.startTimeMs ?: -1L,
-            timingHash = timingHash,
-        )
-    }
-
-    private fun sameReferenceTiming(
-        left: List<SubtitleSyncCue>,
-        right: List<SubtitleSyncCue>,
-    ): Boolean {
-        if (left.size != right.size) return false
-        return left.indices.all { index ->
-            left[index].startTimeMs == right[index].startTimeMs &&
-                left[index].endTimeMs == right[index].endTimeMs
-        }
-    }
-
     private fun buildReferenceProfile(track: ReferenceTrack): ReferenceProfile {
         val cueCount = track.cues.size
         val spanMs = referenceSpanMs(track.cues)
@@ -1795,13 +1755,6 @@ internal object AutomaticSubtitleSync {
         val cues: List<SubtitleSyncCue>,
         val rawBody: String?,
     )
-    private data class ReferenceTimingFingerprint(
-        val cueCount: Int,
-        val firstStartMs: Long,
-        val lastStartMs: Long,
-        val timingHash: Long,
-    )
-    private data class ReferenceTimingGroup(val members: MutableList<ReferenceTrack>)
     private data class ReferenceSelection(
         val primary: List<ReferenceTrack> = emptyList(),
         val forcedFallback: List<ReferenceTrack> = emptyList(),

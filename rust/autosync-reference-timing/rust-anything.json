@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/referencetiming",
+  "unit": "ReferenceTiming.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-reference-timing",
+  "exports": [
+    {
+      "name": "referenceTimingForParity",
+      "file": "ReferenceTiming.kt",
+      "line": 30,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<Long>",
+      "prototype": "com.nuvio.app.features.autosync.ReferenceTimingKt.referenceTimingForParity(String raw, String mode)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

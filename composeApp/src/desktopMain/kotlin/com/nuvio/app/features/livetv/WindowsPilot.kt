@@ -108,6 +108,7 @@ internal object WindowsPilot {
         com.nuvio.app.features.autosync.verifyGroupedReplyPilot()
         com.nuvio.app.features.autosync.verifyDelayFinalizationPilot()
         com.nuvio.app.features.autosync.verifyReferencePreparationPilot()
+        com.nuvio.app.features.autosync.verifyReferenceTimingPilot()
         com.nuvio.app.features.autosync.verifyCoarseRankingPilot()
         com.nuvio.app.features.autosync.verifyFineActivityPilot()
         com.nuvio.app.features.autosync.verifyCueMatchCentersPilot()
