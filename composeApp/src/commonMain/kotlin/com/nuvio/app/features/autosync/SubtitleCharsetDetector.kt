@@ -2,12 +2,14 @@ package com.nuvio.app.features.autosync
 
 import kotlin.math.min
 
+
 /**
  * Detects the charset of subtitle bytes that declare none. The heuristics are shared; only the
  * byte decoding goes through the platform ([autoSyncDecodeBytes]). Charsets are IANA names.
  */
 internal object SubtitleCharsetDetector {
 
+    private const val MAX_SAMPLE_BYTES = 4096
     private const val UTF_8 = "UTF-8"
     private const val ISO_8859_1 = "ISO-8859-1"
 
@@ -51,7 +53,6 @@ internal object SubtitleCharsetDetector {
         }
     }
 
-    private const val MAX_SAMPLE_BYTES = 4096
 
     fun decode(
         bytes: ByteArray,
@@ -79,7 +80,7 @@ internal object SubtitleCharsetDetector {
             return decodeWith(bytes, offset + 2, length - 2, "UTF-16BE")
         }
 
-        if (isFastValidUtf8(bytes, offset, length)) {
+        if (looksLikeUtf8(bytes, offset, length)) {
             val utf8 = bytes.decodeToString(offset, offset + length)
             return repairDoubleEncodedUtf8IfNeeded(utf8, languageHint)
         }
@@ -190,39 +191,61 @@ internal object SubtitleCharsetDetector {
         }
     }
 
-    private fun hasKoi8Vowels(bytes: ByteArray, offset: Int, length: Int): Boolean {
-        val sampleLength = min(length, MAX_SAMPLE_BYTES)
-        val end = offset + sampleLength
-        var russianVowels = 0
-        var koi8Vowels = 0
-        for (i in offset until end) {
-            val b = bytes[i].toInt() and 0xFF
-            if (b == 0xEE || b == 0xE0 || b == 0xE5 || b == 0xE8 || b == 0xFF || b == 0xFB) russianVowels++
-            if (b == 0xCF || b == 0xC1 || b == 0xC5 || b == 0xC9 || b == 0xD5 || b == 0xDF) koi8Vowels++
-        }
-        return koi8Vowels > russianVowels && koi8Vowels >= 3
-    }
+    private fun looksLikeUtf8(bytes: ByteArray, offset: Int, length: Int): Boolean =
+        scanSubtitleCharsetForPlatform(bytes, offset, length, mode = 0)?.singleOrNull()?.let { it == 1 }
+            ?: isFastValidUtf8Kotlin(bytes, offset, length)
 
-    private fun isFastValidUtf8(bytes: ByteArray, offset: Int, length: Int): Boolean {
-        var i = offset
-        val end = offset + length
-        while (i < end) {
-            val b1 = bytes[i++].toInt() and 0xFF
-            if (b1 <= 0x7F) continue
-            if (b1 in 0xC2..0xDF) {
-                if (i >= end || (bytes[i++].toInt() and 0xC0) != 0x80) return false
-            } else if (b1 in 0xE0..0xEF) {
-                if (i + 1 >= end || (bytes[i++].toInt() and 0xC0) != 0x80 || (bytes[i++].toInt() and 0xC0) != 0x80) return false
-            } else if (b1 in 0xF0..0xF4) {
-                if (i + 2 >= end || (bytes[i++].toInt() and 0xC0) != 0x80 || (bytes[i++].toInt() and 0xC0) != 0x80 || (bytes[i++].toInt() and 0xC0) != 0x80) return false
-            } else {
-                return false
-            }
-        }
-        return true
-    }
+    private fun hasKoi8Vowels(bytes: ByteArray, offset: Int, length: Int): Boolean =
+        scanSubtitleCharsetForPlatform(bytes, offset, length, mode = 1)?.singleOrNull()?.let { it == 1 }
+            ?: hasKoi8VowelsKotlin(bytes, offset, length)
 
     private fun detectUniversalCharset(bytes: ByteArray, offset: Int, length: Int): String {
+        val native = scanSubtitleCharsetForPlatform(bytes, offset, length, mode = 2)
+            ?: return detectUniversalCharsetKotlin(bytes, offset, length)
+        val sample = SubtitleCharsetSample(
+            offset + native[0], native[1], native[2], native[3], native[4], native[5],
+            native[6], native[7], native[8], native[9], native[10], native[11], native[12],
+            native[13], native[14], native[15], native[16],
+        )
+        if (sample.nonAscii == 0) return UTF_8
+        if (sample.hiragana >= 2) return CHARSET_SHIFT_JIS
+
+        val hangulScore = countBlockMatches(bytes, sample.offset, sample.length, CHARSET_EUC_KR, HANGUL_SYLLABLES)
+        val gbHanziScore = countBlockMatches(bytes, sample.offset, sample.length, CHARSET_GB18030, CJK_UNIFIED_IDEOGRAPHS)
+
+        if (hangulScore >= 4 && hangulScore >= gbHanziScore && sample.longestNonAsciiRun >= 4) {
+            return CHARSET_EUC_KR
+        }
+
+        if (sample.thai * 4 >= sample.nonAscii && sample.thai >= 4) return CHARSET_WIN874
+
+        if (gbHanziScore >= 4 && sample.longestNonAsciiRun >= 6) {
+            if (sample.big5Trails >= 2 && isCjkClean(bytes, sample.offset, sample.length, CHARSET_BIG5)) {
+                return CHARSET_BIG5
+            }
+            return CHARSET_GB18030
+        }
+
+        if (sample.asciiLetters >= sample.nonAscii || sample.longestNonAsciiRun <= 2) {
+            if (sample.turkish >= 2 && sample.turkish > sample.centralEuropean) return CHARSET_WIN1254
+            if (sample.centralEuropean >= 2 && sample.centralEuropean >= sample.vietnamese) return CHARSET_WIN1250
+            if (sample.vietnamese >= 2) return CHARSET_WIN1258
+            return CHARSET_WIN1252
+        }
+
+        if (sample.hebrew == sample.nonAscii && sample.hebrew >= 4 && sample.c0ToDf == 0) return CHARSET_WIN1255
+        if (sample.arabic > 0) return CHARSET_WIN1256
+        if (sample.koi8 > sample.russian && sample.koi8 >= 3) return CHARSET_KOI8_R
+        if (sample.russian > sample.greek && sample.russian >= 4) return CHARSET_WIN1251
+        if (sample.greek > sample.russian && sample.greek >= 4) return CHARSET_WIN1253
+
+        if (sample.turkish > sample.centralEuropean && sample.turkish > 0) return CHARSET_WIN1254
+        if (sample.centralEuropean > 0 && sample.centralEuropean >= sample.vietnamese) return CHARSET_WIN1250
+        if (sample.vietnamese >= 2) return CHARSET_WIN1258
+        return CHARSET_WIN1252
+    }
+
+    private fun detectUniversalCharsetKotlin(bytes: ByteArray, offset: Int, length: Int): String {
         var startOffset = offset
         val totalEnd = offset + length
         while (startOffset < totalEnd && (bytes[startOffset].toInt() and 0xFF) < 0x80) {
