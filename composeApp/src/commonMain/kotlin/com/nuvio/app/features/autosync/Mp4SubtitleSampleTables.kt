@@ -36,7 +36,6 @@ internal class Mp4SubtitleIndex(
 internal object Mp4SubtitleSampleTables {
     private const val HEADER_SIZE = 8
     private const val FULL_HEADER_SIZE = 12
-    private const val INDEX_UNSET = -1
 
     private const val TYPE_moov = 0x6D6F6F76
     private const val TYPE_mvhd = 0x6D766864
@@ -87,7 +86,6 @@ internal object Mp4SubtitleSampleTables {
         null
     }
 
-    private class Mp4ParseException(message: String) : Exception(message)
 
     private class Box(val type: Int, val start: Int, val end: Int, val headerSize: Int) {
         val dataStart: Int get() = start + headerSize
@@ -120,7 +118,7 @@ internal object Mp4SubtitleSampleTables {
         if (mdia == null || hdlr == null) {
             null
         } else {
-            val handler = Reader(bytes, hdlr).apply { position = FULL_HEADER_SIZE + 4 }.readInt()
+            val handler = Mp4SampleReader(bytes, hdlr).apply { position = FULL_HEADER_SIZE + 4 }.readInt()
             mdia.takeIf { isTextHandler(handler) }
         }
     } catch (_: Exception) {
@@ -132,15 +130,15 @@ internal object Mp4SubtitleSampleTables {
             handler == HANDLER_clcp || handler == HANDLER_subp
 
     private fun parseTextTrack(bytes: ByteArray, trak: Box, mdia: Box, mvhd: Box): Mp4SubtitleSampleTable? {
-        val trackId = parseTkhdTrackId(Reader(bytes, child(bytes, trak, TYPE_tkhd) ?: throw Mp4ParseException("no tkhd")))
-        val movieTimescale = parseMvhdTimescale(Reader(bytes, mvhd))
+        val trackId = parseTkhdTrackId(Mp4SampleReader(bytes, child(bytes, trak, TYPE_tkhd) ?: throw Mp4ParseException("no tkhd")))
+        val movieTimescale = parseMvhdTimescale(Mp4SampleReader(bytes, mvhd))
         val minf = child(bytes, mdia, TYPE_minf) ?: throw Mp4ParseException("no minf")
         val stbl = child(bytes, minf, TYPE_stbl) ?: throw Mp4ParseException("no stbl")
-        val mdhd = parseMdhd(Reader(bytes, child(bytes, mdia, TYPE_mdhd) ?: throw Mp4ParseException("no mdhd")))
+        val mdhd = parseMdhd(Mp4SampleReader(bytes, child(bytes, mdia, TYPE_mdhd) ?: throw Mp4ParseException("no mdhd")))
         val stsd = child(bytes, stbl, TYPE_stsd) ?: throw Mp4ParseException("no stsd")
-        val codec = parseStsdCodec(Reader(bytes, stsd))
+        val codec = parseStsdCodec(Mp4SampleReader(bytes, stsd))
         val edits = child(bytes, trak, TYPE_edts)?.let { edts ->
-            child(bytes, edts, TYPE_elst)?.let { parseElst(Reader(bytes, it)) }
+            child(bytes, edts, TYPE_elst)?.let { parseElst(Mp4SampleReader(bytes, it)) }
         }
         // Media3 keeps the last recognised text entry; only tx3g and wvtt are indexed.
         codec ?: return null
@@ -151,21 +149,21 @@ internal object Mp4SubtitleSampleTables {
 
     private class EditList(val durations: LongArray, val mediaTimes: LongArray)
 
-    private fun parseTkhdTrackId(tkhd: Reader): Int {
+    private fun parseTkhdTrackId(tkhd: Mp4SampleReader): Int {
         tkhd.position = HEADER_SIZE
         val version = fullBoxVersion(tkhd.readInt())
         tkhd.skip(if (version == 0) 8 else 16)
         return tkhd.readInt()
     }
 
-    private fun parseMvhdTimescale(mvhd: Reader): Long {
+    private fun parseMvhdTimescale(mvhd: Mp4SampleReader): Long {
         mvhd.position = HEADER_SIZE
         val version = fullBoxVersion(mvhd.readInt())
         mvhd.skip(if (version == 0) 8 else 16)
         return mvhd.readUnsignedInt()
     }
 
-    private fun parseMdhd(mdhd: Reader): Mdhd {
+    private fun parseMdhd(mdhd: Mp4SampleReader): Mdhd {
         mdhd.position = HEADER_SIZE
         val version = fullBoxVersion(mdhd.readInt())
         mdhd.skip(if (version == 0) 8 else 16)
@@ -182,7 +180,7 @@ internal object Mp4SubtitleSampleTables {
     }
 
     /** The codec of the last text sample entry, or null when it cannot be indexed. */
-    private fun parseStsdCodec(stsd: Reader): Mp4SubtitleCodec? {
+    private fun parseStsdCodec(stsd: Mp4SampleReader): Mp4SubtitleCodec? {
         stsd.position = FULL_HEADER_SIZE
         val entryCount = stsd.readInt()
         var lastTextType = 0
@@ -205,7 +203,7 @@ internal object Mp4SubtitleSampleTables {
         }
     }
 
-    private fun parseElst(elst: Reader): EditList {
+    private fun parseElst(elst: Mp4SampleReader): EditList {
         elst.position = HEADER_SIZE
         val version = fullBoxVersion(elst.readInt())
         val entryCount = elst.readUnsignedIntToInt()
@@ -231,105 +229,23 @@ internal object Mp4SubtitleSampleTables {
         movieTimescale: Long,
         edits: EditList?,
     ): Mp4SubtitleSampleTable {
-        val sampleSizes = child(bytes, stbl, TYPE_stsz)?.let { StszSizes(Reader(bytes, it)) }
-            ?: child(bytes, stbl, TYPE_stz2)?.let { Stz2Sizes(Reader(bytes, it)) }
-            ?: throw Mp4ParseException("Track has no sample table size information")
-        var sampleCount = sampleSizes.sampleCount
-        if (sampleCount == 0) {
+        val boxes = children(bytes, stbl)
+        val kinds = intArrayOf(TYPE_stsz, TYPE_stz2, TYPE_stco, TYPE_co64, TYPE_stsc, TYPE_stts, TYPE_stss, TYPE_ctts)
+        val bounds = IntArray(kinds.size * 2) { -1 }
+        kinds.forEachIndexed { index, kind ->
+            boxes.firstOrNull { it.type == kind }?.let { box ->
+                bounds[index * 2] = box.start
+                bounds[index * 2 + 1] = box.end
+            }
+        }
+        val samples = readMp4SamplesForPlatform(bytes, bounds) ?: readMp4SamplesKotlin(bytes, bounds)
+        if (!samples.hasDeclaredSamples) {
             return Mp4SubtitleSampleTable(trackId, codec, mdhd.language, LongArray(0), IntArray(0), 0L)
         }
-
-        val stcoBox = child(bytes, stbl, TYPE_stco)
-        val chunkOffsetsAreLongs = stcoBox == null
-        val chunkOffsets = Reader(bytes, stcoBox ?: child(bytes, stbl, TYPE_co64) ?: throw Mp4ParseException("no stco"))
-        val stsc = Reader(bytes, child(bytes, stbl, TYPE_stsc) ?: throw Mp4ParseException("no stsc"))
-        val stts = Reader(bytes, child(bytes, stbl, TYPE_stts) ?: throw Mp4ParseException("no stts"))
-        var stss = child(bytes, stbl, TYPE_stss)?.let { Reader(bytes, it) }
-        val ctts = child(bytes, stbl, TYPE_ctts)?.let { Reader(bytes, it) }
-
-        val chunkIterator = ChunkIterator(stsc, chunkOffsets, chunkOffsetsAreLongs)
-
-        stts.position = FULL_HEADER_SIZE
-        var remainingTimestampDeltaChanges = stts.readUnsignedIntToInt() - 1
-        var remainingSamplesAtTimestampDelta = stts.readUnsignedIntToInt()
-        var timestampDeltaInTimeUnits = stts.readUnsignedIntToInt()
-
-        var remainingSamplesAtTimestampOffset = 0
-        var remainingTimestampOffsetChanges = 0
-        var timestampOffset = 0
-        if (ctts != null) {
-            ctts.position = FULL_HEADER_SIZE
-            remainingTimestampOffsetChanges = ctts.readUnsignedIntToInt()
-        }
-
-        var nextSynchronizationSampleIndex = INDEX_UNSET
-        var remainingSynchronizationSamples = 0
-        if (stss != null) {
-            stss.position = FULL_HEADER_SIZE
-            remainingSynchronizationSamples = stss.readUnsignedIntToInt()
-            if (remainingSynchronizationSamples > 0) {
-                nextSynchronizationSampleIndex = stss.readUnsignedIntToInt() - 1
-            } else {
-                // An empty stss makes every sample a sync sample.
-                stss = null
-            }
-        }
-
-        var sizes = IntArray(sampleCount)
-        var timestamps = LongArray(sampleCount)
-        var keyFrames = BooleanArray(sampleCount)
-        var timestampTimeUnits = 0L
-        var remainingSamplesInChunk = 0
-
-        for (i in 0 until sampleCount) {
-            var chunkDataComplete = true
-            while (remainingSamplesInChunk == 0) {
-                chunkDataComplete = chunkIterator.moveNext()
-                if (!chunkDataComplete) break
-                remainingSamplesInChunk = chunkIterator.numSamples
-            }
-            if (!chunkDataComplete) {
-                // Unexpected end of chunk data: keep the samples read so far.
-                sampleCount = i
-                sizes = sizes.copyOf(sampleCount)
-                timestamps = timestamps.copyOf(sampleCount)
-                keyFrames = keyFrames.copyOf(sampleCount)
-                break
-            }
-
-            if (ctts != null) {
-                while (remainingSamplesAtTimestampOffset == 0 && remainingTimestampOffsetChanges > 0) {
-                    remainingSamplesAtTimestampOffset = ctts.readUnsignedIntToInt()
-                    // Read as signed, like Media3: some streams store negative offsets in version 0.
-                    timestampOffset = ctts.readInt()
-                    remainingTimestampOffsetChanges--
-                }
-                remainingSamplesAtTimestampOffset--
-            }
-
-            sizes[i] = sampleSizes.readNextSampleSize()
-            timestamps[i] = timestampTimeUnits + timestampOffset
-
-            keyFrames[i] = stss == null
-            if (i == nextSynchronizationSampleIndex) {
-                keyFrames[i] = true
-                remainingSynchronizationSamples--
-                if (remainingSynchronizationSamples > 0) {
-                    nextSynchronizationSampleIndex = stss!!.readUnsignedIntToInt() - 1
-                }
-            }
-
-            timestampTimeUnits += timestampDeltaInTimeUnits
-            remainingSamplesAtTimestampDelta--
-            if (remainingSamplesAtTimestampDelta == 0 && remainingTimestampDeltaChanges > 0) {
-                remainingSamplesAtTimestampDelta = stts.readUnsignedIntToInt()
-                // Read as signed, like Media3: some streams store negative deltas.
-                timestampDeltaInTimeUnits = stts.readInt()
-                remainingTimestampDeltaChanges--
-            }
-            remainingSamplesInChunk--
-        }
-        val duration = timestampTimeUnits + timestampOffset
+        val sizes = samples.sizes
+        val timestamps = samples.timestamps
+        val keyFrames = samples.keyFrames
+        val duration = samples.duration
         val timescale = mdhd.timescale
         var durationUs = scaleLargeTimestamp(duration, MICROS_PER_SECOND, timescale)
 
@@ -396,132 +312,7 @@ internal object Mp4SubtitleSampleTables {
         return Mp4SubtitleSampleTable(trackId, codec, mdhd.language, editedTimestamps, editedSizes, editedDurationUs)
     }
 
-    private interface SampleSizes {
-        val sampleCount: Int
-        fun readNextSampleSize(): Int
-    }
-
-    private class StszSizes(private val data: Reader) : SampleSizes {
-        private val fixedSampleSize: Int
-        override val sampleCount: Int
-
-        init {
-            data.position = FULL_HEADER_SIZE
-            fixedSampleSize = data.readUnsignedIntToInt()
-            sampleCount = data.readUnsignedIntToInt()
-        }
-
-        override fun readNextSampleSize(): Int =
-            if (fixedSampleSize == 0) data.readUnsignedIntToInt() else fixedSampleSize
-    }
-
-    private class Stz2Sizes(private val data: Reader) : SampleSizes {
-        private val fieldSize: Int
-        override val sampleCount: Int
-        private var sampleIndex = 0
-        private var currentByte = 0
-
-        init {
-            data.position = FULL_HEADER_SIZE
-            fieldSize = data.readUnsignedIntToInt() and 0xFF
-            sampleCount = data.readUnsignedIntToInt()
-        }
-
-        override fun readNextSampleSize(): Int = when (fieldSize) {
-            8 -> data.readUnsignedByte()
-            16 -> data.readUnsignedShort()
-            else -> if (sampleIndex++ % 2 == 0) {
-                currentByte = data.readUnsignedByte()
-                (currentByte and 0xF0) shr 4
-            } else {
-                currentByte and 0x0F
-            }
-        }
-    }
-
-    private class ChunkIterator(
-        private val stsc: Reader,
-        private val chunkOffsets: Reader,
-        private val chunkOffsetsAreLongs: Boolean,
-    ) {
-        val length: Int
-        var index: Int = -1
-        var numSamples: Int = 0
-        private var nextSamplesPerChunkChangeIndex: Int
-        private var remainingSamplesPerChunkChanges: Int
-
-        init {
-            chunkOffsets.position = FULL_HEADER_SIZE
-            length = chunkOffsets.readUnsignedIntToInt()
-            stsc.position = FULL_HEADER_SIZE
-            remainingSamplesPerChunkChanges = stsc.readUnsignedIntToInt()
-            if (stsc.readInt() != 1) throw Mp4ParseException("first_chunk must be 1")
-            nextSamplesPerChunkChangeIndex = 0
-        }
-
-        fun moveNext(): Boolean {
-            if (++index == length) return false
-            if (chunkOffsetsAreLongs) chunkOffsets.readUnsignedLongToLong() else chunkOffsets.readUnsignedInt()
-            if (index == nextSamplesPerChunkChangeIndex) {
-                numSamples = stsc.readUnsignedIntToInt()
-                stsc.skip(4) // sample_description_index
-                nextSamplesPerChunkChangeIndex =
-                    if (--remainingSamplesPerChunkChanges > 0) stsc.readUnsignedIntToInt() - 1 else INDEX_UNSET
-            }
-            return true
-        }
-    }
-
-    /** Big-endian reader over one box; [position] is relative to the box start, like Media3's leaf data. */
-    private class Reader(private val bytes: ByteArray, box: Box) {
-        private val start = box.start
-        private val end = box.end
-        var position: Int = 0
-
-        private fun take(count: Int): Int {
-            val at = start + position
-            if (count < 0 || at < start || at + count > end) throw IndexOutOfBoundsException("box overrun")
-            position += count
-            return at
-        }
-
-        fun skip(count: Int) {
-            take(count)
-        }
-
-        fun readUnsignedByte(): Int = bytes[take(1)].toInt() and 0xFF
-
-        fun readUnsignedShort(): Int {
-            val at = take(2)
-            return ((bytes[at].toInt() and 0xFF) shl 8) or (bytes[at + 1].toInt() and 0xFF)
-        }
-
-        fun readShort(): Int = readUnsignedShort().toShort().toInt()
-
-        fun readInt(): Int {
-            val at = take(4)
-            return ((bytes[at].toInt() and 0xFF) shl 24) or
-                ((bytes[at + 1].toInt() and 0xFF) shl 16) or
-                ((bytes[at + 2].toInt() and 0xFF) shl 8) or
-                (bytes[at + 3].toInt() and 0xFF)
-        }
-
-        fun readUnsignedInt(): Long = readInt().toLong() and 0xFFFFFFFFL
-
-        fun readUnsignedIntToInt(): Int {
-            val value = readInt()
-            check(value >= 0) { "Top bit not zero: $value" }
-            return value
-        }
-
-        fun readLong(): Long = (readUnsignedInt() shl 32) or readUnsignedInt()
-
-        fun readUnsignedLongToLong(): Long {
-            val value = readLong()
-            check(value >= 0) { "Top bit not zero: $value" }
-            return value
-        }
-    }
+    private fun Mp4SampleReader(bytes: ByteArray, box: Box) = Mp4SampleReader(bytes, box.start, box.end)
 
     private fun fullBoxVersion(fullBoxInt: Int): Int = (fullBoxInt ushr 24) and 0xFF
 

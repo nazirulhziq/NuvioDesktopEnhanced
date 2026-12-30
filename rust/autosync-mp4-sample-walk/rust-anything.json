@@ -1,0 +1,41 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../composeApp/src/commonMain/kotlin/com/nuvio/app/features/autosync/mp4samplewalk",
+  "unit": "Mp4SampleWalk.kt",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "autosync-mp4-sample-walk",
+  "exports": [
+    {
+      "name": "mp4SampleWalkForParity",
+      "file": "Mp4SampleWalk.kt",
+      "line": 126,
+      "params": [
+        {
+          "name": "hex",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "ranges",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "List<Long>",
+      "prototype": "com.nuvio.app.features.autosync.Mp4SampleWalkKt.mp4SampleWalkForParity(String hex, String ranges)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}
