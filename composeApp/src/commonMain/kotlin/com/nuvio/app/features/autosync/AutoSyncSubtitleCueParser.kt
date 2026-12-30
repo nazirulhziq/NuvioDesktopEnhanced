@@ -1,7 +1,6 @@
 package com.nuvio.app.features.autosync
 
 import com.nuvio.app.features.player.SubtitleSyncCue
-import kotlin.math.max
 
 /**
  * AutoSync's subtitle cue parser (SRT, WebVTT, ASS/SSA and TTML), with cooperative cancellation
@@ -40,7 +39,8 @@ internal object AutoSyncSubtitleCueParser {
         val parsed = when (format) {
             SubtitleFormatHint.WebVtt -> parseVtt(cleanedText, cancellationCheck)
             SubtitleFormatHint.Ass -> parseAss(cleanedText, cancellationCheck)
-            SubtitleFormatHint.Ttml -> parseTtml(cleanedText, cancellationCheck)
+            SubtitleFormatHint.Ttml -> parseAutoSyncTtmlForPlatform(cleanedText, cancellationCheck)
+                ?: parseAutoSyncTtmlKotlin(cleanedText, cancellationCheck)
             SubtitleFormatHint.Srt -> parseSrt(cleanedText, cancellationCheck)
         }
         return normalizeParsedCueBatches(
@@ -199,101 +199,6 @@ internal object AutoSyncSubtitleCueParser {
             .sortedBy { it.startTimeMs }
     }
 
-    private fun parseTtml(
-        text: String,
-        cancellationCheck: (() -> Unit)? = null,
-    ): List<SubtitleSyncCue> {
-        val frameRate = parseTtmlFrameRate(text)
-        var cancellationCounter = 0
-        val cues = Regex("""(?is)<p\b([^>]*)>(.*?)</p>""")
-            .findAll(text)
-            .mapNotNull { match ->
-                checkCancellation(cancellationCounter++, cancellationCheck)
-                val attrs = match.groupValues[1]
-                val startRaw = attrs.attributeValue("begin")
-                    ?: attrs.attributeValue("start")
-                    ?: return@mapNotNull null
-                val endRaw = attrs.attributeValue("end")
-                val start = parseTtmlTimestamp(startRaw, frameRate) ?: return@mapNotNull null
-                val end = endRaw?.let { parseTtmlTimestamp(it, frameRate) } ?: (start + 3000L)
-                if (end - start <= 0) return@mapNotNull null
-                val body = match.groupValues[2]
-                    .replace(Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE), "\n")
-                SubtitleSyncCue(startTimeMs = start, endTimeMs = end, text = body)
-            }
-            .toList()
-        cancellationCheck?.invoke()
-        return cues.sortedBy { it.startTimeMs }
-    }
-
-    private fun parseTtmlFrameRate(text: String): Double {
-        val rootAttributes = Regex("""(?is)<tt\b([^>]*)>""")
-            .find(text)
-            ?.groupValues
-            ?.getOrNull(1)
-            .orEmpty()
-        val baseFrameRate =
-            rootAttributes.attributeValue("ttp:frameRate")?.toDoubleOrNull()
-                ?: rootAttributes.attributeValue("frameRate")?.toDoubleOrNull()
-                ?: 30.0
-        val multiplierRaw =
-            rootAttributes.attributeValue("ttp:frameRateMultiplier")
-                ?: rootAttributes.attributeValue("frameRateMultiplier")
-        val multiplier = multiplierRaw
-            ?.trim()
-            ?.split(Regex("""\s+"""))
-            ?.takeIf { it.size == 2 }
-            ?.let { parts ->
-                val numerator = parts[0].toDoubleOrNull()
-                val denominator = parts[1].toDoubleOrNull()
-                if (numerator != null && denominator != null && denominator > 0.0) {
-                    numerator / denominator
-                } else {
-                    null
-                }
-            }
-            ?: 1.0
-        val effective = baseFrameRate * multiplier
-        return effective.takeIf { it.isFinite() && it > 0.0 } ?: 30.0
-    }
-
-    private fun parseTtmlTimestamp(raw: String, frameRate: Double): Long? {
-        val cleaned = raw.trim().substringBefore(' ')
-        if (cleaned.isBlank()) return null
-
-        parseClockTimeWithFrames(cleaned, frameRate)?.let { return it }
-        parseTimestampMs(cleaned)?.let { return it }
-
-        val match = Regex("""^([0-9]+(?:\.[0-9]+)?)(ms|h|m|s)$""", RegexOption.IGNORE_CASE)
-            .matchEntire(cleaned)
-            ?: return null
-        val value = match.groupValues[1].toDoubleOrNull() ?: return null
-        val multiplier = when (match.groupValues[2].lowercase()) {
-            "h" -> 3_600_000.0
-            "m" -> 60_000.0
-            "s" -> 1_000.0
-            "ms" -> 1.0
-            else -> return null
-        }
-        return max(0L, (value * multiplier).toLong())
-    }
-
-    private fun parseClockTimeWithFrames(raw: String, frameRate: Double): Long? {
-        if (!frameRate.isFinite() || frameRate <= 0.0) return null
-        val parts = raw.split(':')
-        if (parts.size != 4) return null
-
-        val hours = parts[0].toLongOrNull() ?: return null
-        val minutes = parts[1].toLongOrNull() ?: return null
-        val seconds = parts[2].toLongOrNull() ?: return null
-        val frames = parts[3].toDoubleOrNull() ?: return null
-        val frameMs = frames * 1_000.0 / frameRate
-        return max(
-            0L,
-            (hours * 3_600_000.0 + minutes * 60_000.0 + seconds * 1_000.0 + frameMs).toLong(),
-        )
-    }
-
     private fun isWebVttMetadataBlockHeader(line: String): Boolean {
         return line == "STYLE" ||
             line == "REGION" ||
@@ -345,10 +250,4 @@ internal object AutoSyncSubtitleCueParser {
         }
     }
 
-    private fun String.attributeValue(name: String): String? =
-        Regex("""\b${Regex.escape(name)}\s*=\s*["']([^"']+)["']""", RegexOption.IGNORE_CASE)
-            .find(this)
-            ?.groupValues
-            ?.getOrNull(1)
-            ?.takeIf { it.isNotBlank() }
 }

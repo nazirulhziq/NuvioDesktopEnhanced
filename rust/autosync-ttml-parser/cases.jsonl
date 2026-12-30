@@ -1,0 +1,455 @@
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["./x/**/*.json","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["é","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a:b:c","a..b"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ΣΊΣΥΦΟΣ",".leading"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["HELLO./x/**/*.json","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["abc","abc"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[":B:","a:b:c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello","ns:key.path"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbul","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ünïcödé","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello","İstanbulsrc/a/b.ts"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["tab\tseparated","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello world","line1\nline2"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbul","İST"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["key_name-1","key_name-1é"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ünïcödé","ödé"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[".leading","ns:key.path\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a:b:c","a:b:c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","ello "],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a.b.cünïcödé","ünïcödé"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a.b.c",":"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["line1\nline2","e1\n"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["src/a/b.ts","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["straße","é.leading"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["  padded  ","  PADDED"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["\ud83d\ude00","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ΣΊΣΥΦΟΣ","ΦΟΣ"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["./x/**/*.json","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["HELLO","O"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbul",""],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["src/a/b.ts","ékey_name-1"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["key_name-1","ey_name-1"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbulé","İstanbul"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["aΣΊΣΥΦΟΣ","line1\nline2"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[".leading","HELLOa.b.c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["A","a"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[":","ab"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["tab\tseparated","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["src/a/b.ts","a:b:c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a:b:c","A:B"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["trailing.","abc"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[":",":"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["trailing.","hello world"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["{name} has {count} items","ünïcödé"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["./x/**/*.jsonemoji \ud83d\udc4d\ud83c\udffd mix","a..b"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["tab\tseparated","AT"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["﻿bom","﻿bom"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["  padded  ","éİstanbul"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["/x/**/*.jsonhel","./x/**/*.jsonhello world"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","abc"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ab","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ns:key.path","é"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["src/a/b.ts","HELLO"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a:","a:b:c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello world\ud83d\ude00","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["n","a.b.cİstanbul"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["src/a/b.ts","ab"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbul",".leading"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["HELLO","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello","﻿bomHello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a..b",".b"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a:b:cHello World","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["trailing.","é"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["tab\tseparated","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["key_name-1","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["tab\tseparated","  padded  :"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["{name} has {count} items","ite"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello world","src/a/b.ts"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbula:b:c","é"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00cünïcödé","éab"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a","a"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["日本語の","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["abc","a"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ab","abc"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["b:c","a:b:c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ünïcödétab\tseparated","trailing."],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ΣΊΣΥΦΟΣ","  padded  "],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[".leading","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello world","HELLO WOR"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","tab\tseparated"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["/","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["b","ab"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["","HELLO"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ns:key.path","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a..b","a:b:ckey_name-1"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["B","﻿bom"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["line1\nline2","a:b:c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["{name} has {count} items","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c",""],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","Hello World\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[":key.p","ns:key.path"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["./x/**/*.json","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["テ","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["g","trailing."],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ΣΊΣΥΦΟΣ","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["{name} has {count} itemsé",".leading"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["HELLO","LO"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["{name} has {count} items","﻿bomhello"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["abc","c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["key_name-1","hello world"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["  padded  a:b:c","  padded  "],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ΣΊΣΥΦΟΣ","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["el","İstanbulhello"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello","straße"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["日本語のテキスト","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a.b.c","ünïcödé"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["","İstanbul"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["﻿bom","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello worlda..b","  padded  "],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[".leadingHello World","o W"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ΣΊΣΥΦΟΣé","ΊΣΥΦΟ"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["\ud83d\ude00","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["﻿bom","trailing."],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello","a"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["OR","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["line1\nline2","src/a/b.ts"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ns:key.path","helloemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","ab"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["abc","BC"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mixHELLO","a..b"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello","src/a/b.ts"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["","hello worldemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbul","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["line1\nline2","aa\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00cHello World","line1\nline2"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello world","abc"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["key_name-1a.b.c","HELLO"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["tab\tseparated","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","key_name-1a:b:c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["line1\nline2","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ス","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["./x/**/*.json","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello world  padded  ","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["B","ab"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[".PAT","ns:key.path"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ünïcödé","ï"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a.leading","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["straße","İstanbul"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["日本語のテキスト","  padded  "],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["﻿bom",".leading"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ab","ab"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello","  padded  "],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ix","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["abc",""],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello world","a.b.c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["日本語のテキストhello world","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["  padded  ","hello"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["  padded  ","a"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["hello","hello"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ΣΊΣΥΦΟΣ","ns:key.path"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ab","ns:key.path"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a:b:c","a.b.c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["n","İstanbul"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["{name} has {count} itemstab\tseparated","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a..b","line1\nline2"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix\ud83d\ude00","abc"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","a"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ans:key.path","日本語のテキスト"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["\nL","line1\nline2"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["éé","éΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["key_name-1trailing.","hellokey_name-1"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ünïcödé","cö"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["/*.json","./x/**/*.json"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["tab\tseparated","ns:key.path"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[":","abc:"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","{name} has {count} items"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[".B","a..b"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbul","line1\nline2"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["key_name-1trailing.","src/a/b.ts"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["É","é"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["{name} has {count} itemsstraße","nt} itemsst"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["abc:","c:"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["日本語のテキスト","a.b.c"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ünïcödé","ünïcö"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","ns:key.path.leading"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World","o Wor"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["line1\nline2","éHELLO"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbul","l"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["HELLO","LL"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Hello World",":"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["src/a/b.ts",":"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[".leading.leading","A"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a:b:c","  padded  emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":[".leadinga","a..b"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["HELLO","hello world"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbul","{name} has {count} itemshello"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["é","ünïcödé"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["é","İstanbul"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["./x/**/*.json",".leading"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["abctab\tseparated","Hello World"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["abc日本語のテキスト","ns:key.path"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["﻿bom","abc"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","é"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["héllo wörld","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["\ud83d\udc4d\ud83c\udffd thumbs","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["日本語","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["é","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["İstanbul","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["straße","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ılık ırmak","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a b","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ΣΊΣΥΦΟΣ","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["﻿bom","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a²b x½ y①","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["aⅠb Ⅻ","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud801\udc00b \ud835\udc00bc","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["कि ٣٤","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["Iı İi","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["K K k","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ſ s S","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a b c　d","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["١٢٣ ٤٥","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["\ud835\udfd8\ud835\udfd9 ²³","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["snake_case foo-bar o'neil","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ǅungla Ǆ","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["one\r\ntwo threefour","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["café café","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["ΣΑΣ σας ς","\ud83d\ude00"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","héllo wörld"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","日本語"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","İstanbul"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","straße"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","ılık ırmak"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a b"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a\ud83d\ude00b"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","﻿bom"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a²b x½ y①"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","aⅠb Ⅻ"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a\ud801\udc00b \ud835\udc00bc"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","कि ٣٤"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","Iı İi"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","K K k"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","ſ s S"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","a b c　d"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","١٢٣ ٤٥"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","\ud835\udfd8\ud835\udfd9 ²³"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","snake_case foo-bar o'neil"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","ǅungla Ǆ"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","one\r\ntwo threefour"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","café café"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["a\ud83d\ude00b\ud83d\ude00c","ΣΑΣ σας ς"],"ok":[]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='00:05:01:17.2' ><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301573","304573","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='0:00:00:30.5' ><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1272","4272","\n","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='00:00:01:NaN' ><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","3000","<b>Line 1</b>\nLine 2","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='+0:٠٠:٠٥:-30' ><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["4000","7000","<p begin=\"4s\">Nested","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='1.2s' >&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","4200","&#xA0;","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='1m' end=\"bad\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","63000","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='10000MS' end=\"bad\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","13000","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='0:01:04.456' end=\"bad\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","67456","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='15:20,78 extra' end=\"bad\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","923780","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='25:00' end=\"bad\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","1503000","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='02:1:01.000' End=\"110.5s\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='invalid' End=\"110.5s\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='00:05:01:17.2' End=\"110.5s\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='0:00:00:30.5' End=\"110.5s\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1017","110500","text > could be double","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='00:00:01:NaN' End=\"110.5s\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","110500","\nSubtitle <i>hello</i> &amp; 日本語","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='+0:٠٠:٠٥:-30' end=\"01:04:09:29\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["3748","3850209","\n","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='1.2s' end=\"01:04:09:29\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","3850136","<b>Line 1</b>\nLine 2","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='1m' end=\"01:04:09:29\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","3849966","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='10000MS' end=\"01:04:09:29\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","3849966","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='0:01:04.456' end=\"01:04:09:29\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","3849000","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='15:20,78 extra' END=\"0ms\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='25:00' END=\"0ms\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='02:1:01.000' END=\"0ms\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='invalid' END=\"0ms\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='00:05:01:17.2' END=\"0ms\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='0:00:00:30.5' end=\"40h\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1016","144000000","&#xA0;","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='00:00:01:NaN' end=\"40h\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","144000000","<p:bad>Not standard</p:bad>","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='+0:٠٠:٠٥:-30' end=\"40h\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["3998","144000000","text > could be double","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='1.2s' end=\"40h\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","144000000","\nSubtitle <i>hello</i> &amp; 日本語","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='1m' end=\"40h\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","144000000","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='10000MS' ><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","13000","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='0:01:04.456' ><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","67456","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='15:20,78 extra' >&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","923780","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='25:00' ><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","1503000","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='02:1:01.000' >text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","7261000","7264000","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='invalid' end=\"bad\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='00:05:01:17.2' end=\"bad\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301717","304717","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='0:00:00:30.5' end=\"bad\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1194","4194","<b>Line 1</b>\nLine 2","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='00:00:01:NaN' end=\"bad\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","3000","<p begin=\"4s\">Nested","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='+0:٠٠:٠٥:-30' end=\"bad\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["4000","7000","&#xA0;","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='1.2s' End=\"110.5s\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","110500","<p:bad>Not standard</p:bad>","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='1m' End=\"110.5s\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","110500","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='10000MS' End=\"110.5s\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","110500","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='0:01:04.456' End=\"110.5s\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","110500","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='15:20,78 extra' End=\"110.5s\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='25:00' end=\"01:04:09:29\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","3849966","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='02:1:01.000' end=\"01:04:09:29\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='invalid' end=\"01:04:09:29\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='00:05:01:17.2' end=\"01:04:09:29\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301573","3849967","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='0:00:00:30.5' end=\"01:04:09:29\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1016","3849966","\nSubtitle <i>hello</i> &amp; 日本語","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='00:00:01:NaN' END=\"0ms\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='+0:٠٠:٠٥:-30' END=\"0ms\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='1.2s' END=\"0ms\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='1m' END=\"0ms\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='10000MS' END=\"0ms\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='0:01:04.456' end=\"40h\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","144000000","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='15:20,78 extra' end=\"40h\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","144000000","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='25:00' end=\"40h\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","144000000","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='02:1:01.000' end=\"40h\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","7261000","144000000","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='invalid' end=\"40h\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='00:05:01:17.2' >&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301573","304573","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='0:00:00:30.5' ><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","3000","<p:bad>Not standard</p:bad>","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='00:00:01:NaN' >text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","3000","text > could be double","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='+0:٠٠:٠٥:-30' ><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["4000","7000","\nSubtitle <i>hello</i> &amp; 日本語","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='1.2s' ><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","4200","\n","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='1m' end=\"bad\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","63000","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='10000MS' end=\"bad\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","13000","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='0:01:04.456' end=\"bad\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","67456","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='15:20,78 extra' end=\"bad\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","923780","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='25:00' end=\"bad\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","1503000","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='02:1:01.000' End=\"110.5s\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='invalid' End=\"110.5s\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='00:05:01:17.2' End=\"110.5s\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='0:00:00:30.5' End=\"110.5s\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1016","110500","<p begin=\"4s\">Nested","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='00:00:01:NaN' End=\"110.5s\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","110500","&#xA0;","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='+0:٠٠:٠٥:-30' end=\"01:04:09:29\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["4999","3849000","<p:bad>Not standard</p:bad>","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='1.2s' end=\"01:04:09:29\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","3849967","text > could be double","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='1m' end=\"01:04:09:29\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","3849966","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='10000MS' end=\"01:04:09:29\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","3850209","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='0:01:04.456' end=\"01:04:09:29\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","3850136","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='15:20,78 extra' END=\"0ms\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='25:00' END=\"0ms\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='02:1:01.000' END=\"0ms\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='invalid' END=\"0ms\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='00:05:01:17.2' END=\"0ms\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='0:00:00:30.5' end=\"40h\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1272","144000000","\n","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='00:00:01:NaN' end=\"40h\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","144000000","<b>Line 1</b>\nLine 2","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='+0:٠٠:٠٥:-30' end=\"40h\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["4000","144000000","<p begin=\"4s\">Nested","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='1.2s' end=\"40h\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","144000000","&#xA0;","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='1m' end=\"40h\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","144000000","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='10000MS' >text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","13000","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='0:01:04.456' ><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","67456","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='15:20,78 extra' ><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","923780","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='25:00' ><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","1503000","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='02:1:01.000' ><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","7261000","7264000","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='invalid' end=\"bad\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='00:05:01:17.2' end=\"bad\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301000","304000","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='0:00:00:30.5' end=\"bad\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1017","4017","text > could be double","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='00:00:01:NaN' end=\"bad\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","3000","\nSubtitle <i>hello</i> &amp; 日本語","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='+0:٠٠:٠٥:-30' end=\"bad\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["3748","6748","\n","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='1.2s' End=\"110.5s\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","110500","<b>Line 1</b>\nLine 2","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='1m' End=\"110.5s\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","110500","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='10000MS' End=\"110.5s\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","110500","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='0:01:04.456' End=\"110.5s\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","110500","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='15:20,78 extra' End=\"110.5s\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='25:00' end=\"01:04:09:29\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","3849966","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='02:1:01.000' end=\"01:04:09:29\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='invalid' end=\"01:04:09:29\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='00:05:01:17.2' end=\"01:04:09:29\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301573","3849966","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='0:00:00:30.5' end=\"01:04:09:29\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1016","3849966","&#xA0;","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='00:00:01:NaN' END=\"0ms\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='+0:٠٠:٠٥:-30' END=\"0ms\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='1.2s' END=\"0ms\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='1m' END=\"0ms\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='10000MS' END=\"0ms\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='0:01:04.456' end=\"40h\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","144000000","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='15:20,78 extra' end=\"40h\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","144000000","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='25:00' end=\"40h\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","144000000","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='02:1:01.000' end=\"40h\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","7261000","144000000","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='invalid' end=\"40h\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='00:05:01:17.2' ><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301717","304717","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='0:00:00:30.5' ><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1194","4194","<b>Line 1</b>\nLine 2","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='00:00:01:NaN' ><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","3000","<p begin=\"4s\">Nested","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='+0:٠٠:٠٥:-30' >&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["4000","7000","&#xA0;","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='1.2s' ><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","4200","<p:bad>Not standard</p:bad>","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='1m' end=\"bad\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","63000","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='10000MS' end=\"bad\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","13000","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='0:01:04.456' end=\"bad\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","67456","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='15:20,78 extra' end=\"bad\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","923780","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='25:00' end=\"bad\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","1503000","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='02:1:01.000' End=\"110.5s\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='invalid' End=\"110.5s\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='00:05:01:17.2' End=\"110.5s\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='0:00:00:30.5' End=\"110.5s\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1016","110500","\nSubtitle <i>hello</i> &amp; 日本語","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='00:00:01:NaN' End=\"110.5s\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","110500","\n","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='+0:٠٠:٠٥:-30' end=\"01:04:09:29\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["3824","3850136","<b>Line 1</b>\nLine 2","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='1.2s' end=\"01:04:09:29\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","3849966","<p begin=\"4s\">Nested","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='1m' end=\"01:04:09:29\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","3849966","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='10000MS' end=\"01:04:09:29\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","3849000","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='0:01:04.456' end=\"01:04:09:29\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","3849967","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='15:20,78 extra' END=\"0ms\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='25:00' END=\"0ms\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='02:1:01.000' END=\"0ms\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='invalid' END=\"0ms\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='00:05:01:17.2' END=\"0ms\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='0:00:00:30.5' end=\"40h\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","144000000","<p:bad>Not standard</p:bad>","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='00:00:01:NaN' end=\"40h\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","144000000","text > could be double","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='+0:٠٠:٠٥:-30' end=\"40h\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["4000","144000000","\nSubtitle <i>hello</i> &amp; 日本語","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='1.2s' end=\"40h\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","144000000","\n","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='1m' end=\"40h\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","144000000","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='10000MS' ><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","13000","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='0:01:04.456' >&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","67456","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='15:20,78 extra' ><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","923780","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='25:00' >text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","1503000","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='02:1:01.000' ><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","7261000","7264000","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='invalid' end=\"bad\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='00:05:01:17.2' end=\"bad\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301673","304673","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='0:00:00:30.5' end=\"bad\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1016","4016","<p begin=\"4s\">Nested","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='00:00:01:NaN' end=\"bad\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","3000","&#xA0;","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='+0:٠٠:٠٥:-30' end=\"bad\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["4999","7999","<p:bad>Not standard</p:bad>","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='1.2s' End=\"110.5s\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","110500","text > could be double","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='1m' End=\"110.5s\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","110500","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='10000MS' End=\"110.5s\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","110500","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='0:01:04.456' End=\"110.5s\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","110500","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='15:20,78 extra' End=\"110.5s\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='25:00' end=\"01:04:09:29\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","3849966","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='02:1:01.000' end=\"01:04:09:29\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='invalid' end=\"01:04:09:29\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='00:05:01:17.2' end=\"01:04:09:29\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301573","3849966","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='0:00:00:30.5' end=\"01:04:09:29\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1272","3850209","\n","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='00:00:01:NaN' END=\"0ms\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='+0:٠٠:٠٥:-30' END=\"0ms\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='1.2s' END=\"0ms\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='1m' END=\"0ms\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='10000MS' END=\"0ms\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='0:01:04.456' end=\"40h\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","144000000","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='15:20,78 extra' end=\"40h\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","144000000","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='25:00' end=\"40h\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","144000000","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='02:1:01.000' end=\"40h\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","7261000","144000000","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='invalid' end=\"40h\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='00:05:01:17.2' ><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","301000","304000","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='0:00:00:30.5' >text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1017","4017","text > could be double","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='00:00:01:NaN' ><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","3000","\nSubtitle <i>hello</i> &amp; 日本語","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='+0:٠٠:٠٥:-30' ><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["3748","6748","\n","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='1.2s' ><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","4200","<b>Line 1</b>\nLine 2","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='1m' end=\"bad\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","63000","<p begin=\"4s\">Nested"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='10000MS' end=\"bad\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","13000","&#xA0;"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='0:01:04.456' end=\"bad\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","67456","<p:bad>Not standard</p:bad>"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='15:20,78 extra' end=\"bad\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","920780","923780","text > could be double"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='25:00' end=\"bad\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","1500000","1503000","\nSubtitle <i>hello</i> &amp; 日本語"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='02:1:01.000' End=\"110.5s\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='invalid' End=\"110.5s\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='00:05:01:17.2' End=\"110.5s\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"-1\" frameRateMultiplier=\"2 3\"> <p begin='0:00:00:30.5' End=\"110.5s\">&#xA0;</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1016","110500","&#xA0;","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"1e6\" > <p begin='00:00:01:NaN' End=\"110.5s\"><p:bad>Not standard</p:bad></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["0","110500","<p:bad>Not standard</p:bad>","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"+29.97d\" frameRateMultiplier=\"1 0\"> <p begin='+0:٠٠:٠٥:-30' end=\"01:04:09:29\">text > could be double</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["3998","3849967","text > could be double","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt> <p begin='1.2s' end=\"01:04:09:29\"><BR/>Subtitle <i>hello</i> &amp; 日本語</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["1200","3849966","\nSubtitle <i>hello</i> &amp; 日本語","5000","8000","Second"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt ttp:frameRate=\"24\" ttp:frameRateMultiplier=\"1000 1001\"> <p begin='1m' end=\"01:04:09:29\"><br /></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","60000","3850209","\n"]}
+{"fn":"autoSyncTtmlForParity","args":["<TT frameRate=\"25.5\" frameRateMultiplier=\"1001 1000\"> <p begin='10000MS' end=\"01:04:09:29\"><b>Line 1</b><br>Line 2</p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","10000","3850136","<b>Line 1</b>\nLine 2"]}
+{"fn":"autoSyncTtmlForParity","args":["<tt frameRate=\"NaN\"> <p begin='0:01:04.456' end=\"01:04:09:29\"><p begin=\"4s\">Nested</p></p><P start='5s'>Second</P><p dur='3s'>Untimed</p></tt>",""],"ok":["5000","8000","Second","64456","3849966","<p begin=\"4s\">Nested"]}

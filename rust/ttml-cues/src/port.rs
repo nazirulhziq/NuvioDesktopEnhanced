@@ -9,14 +9,14 @@ use regex::Regex;
 use srt_cues::port::{append_native_cue, normalize_text, parse_timestamp, trim};
 use std::sync::LazyLock;
 
-static PARAGRAPH: LazyLock<Regex> =
+pub static PARAGRAPH: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?s)<[pP](?-u:\b)([^>]*)>(.*?)</[pP]>").unwrap());
-static BEGIN: LazyLock<Regex> = LazyLock::new(|| attribute_pattern("[bB][eE][gG][iI][nN]"));
-static START: LazyLock<Regex> = LazyLock::new(|| attribute_pattern("[sS][tT][aA][rR][tT]"));
-static END: LazyLock<Regex> = LazyLock::new(|| attribute_pattern("[eE][nN][dD]"));
-static LINE_BREAK: LazyLock<Regex> =
+pub static BEGIN: LazyLock<Regex> = LazyLock::new(|| attribute_pattern("[bB][eE][gG][iI][nN]"));
+pub static START: LazyLock<Regex> = LazyLock::new(|| attribute_pattern("[sS][tT][aA][rR][tT]"));
+pub static END: LazyLock<Regex> = LazyLock::new(|| attribute_pattern("[eE][nN][dD]"));
+pub static LINE_BREAK: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"<[bB][rR][ \t\n\x0B\x0C\r]*/?>").unwrap());
-static OFFSET: LazyLock<Regex> =
+pub static OFFSET: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\A([0-9]+(?:\.[0-9]+)?)([mM][sS]|[hHmMsS])\z").unwrap());
 static DECIMAL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A\p{Nd}\z").unwrap());
 
@@ -26,14 +26,14 @@ struct Cue {
     text: String,
 }
 
-fn attribute_pattern(name: &str) -> Regex {
+pub fn attribute_pattern(name: &str) -> Regex {
     Regex::new(&format!(
         r#"(?-u:\b){name}[ \t\n\x0B\x0C\r]*=[ \t\n\x0B\x0C\r]*["']([^"']+)["']"#
     ))
     .unwrap()
 }
 
-fn attribute<'a>(pattern: &Regex, attrs: &'a str) -> Option<&'a str> {
+pub fn attribute<'a>(pattern: &Regex, attrs: &'a str) -> Option<&'a str> {
     let value = pattern.captures(attrs)?.get(1)?.as_str();
     (!trim(value).is_empty()).then_some(value)
 }
@@ -54,7 +54,7 @@ fn decimal_in_bmp(ch: char) -> Option<char> {
     char::from_digit((start % 10) as u32, 10)
 }
 
-fn parse_jvm_long(value: &str) -> Option<i64> {
+pub fn parse_jvm_long(value: &str) -> Option<i64> {
     if value.is_ascii() {
         return value.parse().ok();
     }
