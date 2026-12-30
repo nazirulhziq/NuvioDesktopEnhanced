@@ -1,0 +1,409 @@
+{"fn":"groupedReplyForParity","args":["trailing.","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["moj","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a","\ud83d\ude00ab"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["İstanbul",":  padded  "],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ns:key.path","abc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["日本語のテキスト","abc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a","{name} has {count} items"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.a","key_name-1é"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["tab\tseparated","HELLO"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["src/a/b.ts","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["﻿bom","﻿bom"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","é"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[" ","  padded  "],"ok":[]}
+{"fn":"groupedReplyForParity","args":["{name} has {count} items","a.b.c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["src/a/b.ts","日本語のテキスト"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a..b","ab"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["line1\nline2","ab"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a..bkey_name-1","1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["  padded  ","HELLO"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["İstanbulstraße","日本語のテキスト"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a\ud83d\ude00b\ud83d\ude00c","ab"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["key_name-1","﻿bom"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["abcns:key.path","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hello","abc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a:b:c",".leading"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ab","﻿bom"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["D","tab\tseparated"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["abc","{name} has {count} items"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ab","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["{name} has {count} items","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["abcemoji \ud83d\udc4d\ud83c\udffd mix","abc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[".leading","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["line1\nline2","hello"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[".leading","﻿bom"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a.b.c  padded  ","a.b.c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["L","HELLO"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a:b:c","key_name-1emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["} ","{name} has {count} items"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["é{name} has {count} items","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a.b.c","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["src/a/b.ts","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[".leading","a\ud83d\ude00b\ud83d\ude00c./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","{name} has {count} items"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ünïcödé","key_name-1ünïcödé"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[".leading","a..b"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["_nam","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["{name} has {count} items",":"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a..b\ud83d\ude00","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a.b.ca.b.c","hello"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["Hello World","hellons:key.path"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["tab\tseparated","a"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","tab\tseparated"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["DED ","  padded  "],"ok":[]}
+{"fn":"groupedReplyForParity","args":["日本語のテキスト","é"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a\ud83d\ude00b\ud83d\ude00c",":"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["Hello World","a.b.c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["{name} has {count} items","s"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ΣΊΣΥΦΟΣ","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["日本語のテキスト","ns:key.path"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["Hello World","a:b:c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ünïcödé","a.b.c\ud83d\ude00"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["src/a/b.ts","/a/b."],"ok":[]}
+{"fn":"groupedReplyForParity","args":["tab\tseparated","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["u","{name} has {count} items"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["abc","::"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["src/a/b.ts","abc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["﻿bom","m"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hello","{name} has {count} itemsa\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a..b","a"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["﻿bom","ünïcödé"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[":","a:b:c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["tab\tseparated","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["İstanbul","ns:key.pathstraße"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["src/a/b.ts﻿bom","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hello","a"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["tab\tseparated","\ud83d\ude00"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","tab\tseparatedé"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["HELLO","hello"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["","  padded  "],"ok":[]}
+{"fn":"groupedReplyForParity","args":["src/a/b","src/a/b.ts"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["","İstanbul"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["line1\nline2","trailing."],"ok":[]}
+{"fn":"groupedReplyForParity","args":["{name} has {count} itemssrc/a/b.ts","NAME} HAS {COUNT} ITEMSSRC/A/B.T"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ab","a\ud83d\ude00"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ed","  padded  "],"ok":[]}
+{"fn":"groupedReplyForParity","args":["pa","ns:key.path"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["é","trailing.straße"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["  padded  ","ünïcödé"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hellotrailing.",""],"ok":[]}
+{"fn":"groupedReplyForParity","args":["","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["Hello World","ns:key.path"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a..b","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["helloİstanbul","é"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mix","HELLO"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["line1\nline2","a.b.csrc/a/b.ts"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hello worldemoji \ud83d\udc4d\ud83c\udffd mix","a.b.c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ünïcödé","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.straße","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["abc","b"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a","a.b.c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ab","a..b"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["key_name-1","日本語のテキスト"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["日本語のテキスト","日本語のテキスト"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["O","HELLO"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["éns:key.path","﻿bom"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["HELLO","hello worldhello"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ünïcödé","a.b.c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a:b:c","Hello World  padded  "],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hello world",""],"ok":[]}
+{"fn":"groupedReplyForParity","args":["tab\tseparatedsrc/a/b.ts","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a:","straße"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ünïcödéemoji \ud83d\udc4d\ud83c\udffd mix","line1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["straße","Hello World"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["İstanbul","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["é","Hello World"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["abc","﻿bom"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["c","a.b.c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ΣΊΣΥΦΟΣ","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[".leading",""],"ok":[]}
+{"fn":"groupedReplyForParity","args":["  padded  ","dd"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["emoji \ud83d\udc4d\ud83c\udffd mixtab\tseparated","tab\tseparated"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["abc","\ud83d\ude00a:b:c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["line1\nline2","abc\ud83d\ude00"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["line1\nline2","ne1\nline"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["\ud83d\ude00","\ud83d\ude00"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["tab\tseparated","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["Hello World","﻿bom"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["straße","abc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["line1\nline2","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a.b.c","ns:key.path"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["{name} has {count} items","trailing.{name} has {count} items"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hello","trailing."],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a..bHello World","tab\tseparated"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ünïcödé","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["A.B","a.b.c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["HELLO","HELLO"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hello world","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hello","﻿bomline1\nline2"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a","abc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["abc","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["{name} has {count} itemsHello World","a:b:c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["\ud83d\ude00","é"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["  padded  ","padded  "],"ok":[]}
+{"fn":"groupedReplyForParity","args":[":a\ud83d\ude00b\ud83d\ude00c","c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["\ud83d\ude00","Hello World"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["raß","straße"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["abc","bc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["日本語のテキスト","キスト"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ns:key.path","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a..b","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a..b","{name} has {count} items"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["STRA","straße"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","a..b"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["\ud83d\ude00","﻿bom"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["HELLO","é"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["H","hello"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["  padded  ","d "],"ok":[]}
+{"fn":"groupedReplyForParity","args":["é.leading","a:b:c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ns:key.pathab","  padded  "],"ok":[]}
+{"fn":"groupedReplyForParity","args":["./x/**/*.json","ab"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["src/a/b.ts","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a\ud83d\ude00b\ud83d\ude00ca..b","trailing."],"ok":[]}
+{"fn":"groupedReplyForParity","args":["key_name-1","a.b.c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["./x/**/*.json","a.b.c./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[":","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a","a"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a.b.c","  padded  "],"ok":[]}
+{"fn":"groupedReplyForParity","args":["tab\tseparated","ep"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","ing"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","a"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["\ud83d\ude00line1\nline2","ünïcödé"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["İstanbul","a\ud83d\ude00b\ud83d\ude00c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["c","a:b:c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["HELLO","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["./x/**/*.jsonHello World","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["HELLOtab\tseparated","ab"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["İstanbul","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["emoji \ud83d\udc4d","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["jso","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["İstanbul","ns:key.path./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["","straße"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["HELLO","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[":",":"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["STANBU","İstanbul"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ΣΊΣΥΦΟΣ","trailing."],"ok":[]}
+{"fn":"groupedReplyForParity","args":["straße","trailing."],"ok":[]}
+{"fn":"groupedReplyForParity","args":["  padded  ","abc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[".leading","g"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["{name} has {count} items","key_name-1"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["tab\tseparated","a:b:c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["./x/**/*.json","ünïcödéa..b"],"ok":[]}
+{"fn":"groupedReplyForParity","args":[".",":a..b"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["hello","hell"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["é","日本語のテキスト"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["é","e"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["straße","a:b:c"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["key_name-1",".leading"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["héllo wörld","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["\ud83d\udc4d\ud83c\udffd thumbs","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["日本語","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["é","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["straße","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["ılık ırmak","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a b","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a\ud83d\ude00b","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["﻿bom","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a²b x½ y①","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["aⅠb Ⅻ","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["a\ud801\udc00b \ud835\udc00bc","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["कि ٣٤","./x/**/*.json"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","héllo wörld"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","日本語"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.",""],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","İstanbul"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","straße"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","ılık ırmak"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","a b"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","ΣΊΣΥΦΟΣ"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","a\ud83d\ude00b"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","﻿bom"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","a²b x½ y①"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","aⅠb Ⅻ"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","a\ud801\udc00b \ud835\udc00bc"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["trailing.","कि ٣٤"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,4000,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4000","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,3985,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4100,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,3970,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4150,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,3955,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4200,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,3940,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4200]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4250,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,3925,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4250]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4300,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,3910,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4300]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4350,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,3895,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4350]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4400,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,3880,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4400]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4450,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,3865,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4450]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4500,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,3850,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4550,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,3835,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4600,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,3820,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4650,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,3805,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4700,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,3790,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4750,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,3775,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4750]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4800,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,3760,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4800]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4850,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,3745,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4850","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4900,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,3730,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4900]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4950,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,3715,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4950]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,3700,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,3685,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,2570,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,2555,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4100,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,4100,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4150,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,4085,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4200,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,4070,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4250,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,4055,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4300,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,4040,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4300]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4350,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,4025,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4350]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4400,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,4010,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4400]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4450,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,3995,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4450]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4500,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,3980,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4500]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4550,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,3965,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4550]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4600,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,3950,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4600","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4650,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,3935,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4700,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,3920,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4750,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,3905,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4800,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,3890,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4850,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,3875,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4850]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4900,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,3860,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4900]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4950,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,3845,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4950]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,3830,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,5000]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,3815,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,5050]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,2700,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,2685,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4100,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,2670,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4150,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,2655,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4200,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,4200,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4250,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,4185,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4300,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,4170,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4350,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,4155,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4350","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4400,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,4140,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4400]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4450,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,4125,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4450]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4500,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,4110,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4500]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4550,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,4095,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4550]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4600,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,4080,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4600]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4650,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,4065,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4650]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4700,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,4050,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4750,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,4035,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4800,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,4020,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4850,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,4005,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4900,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,3990,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4950,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,3975,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4950]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,3960,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,5000]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,3945,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,5050]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,2830,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,2815,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4100,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,2800,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4100","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4150,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,2785,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4200,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,2770,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4250,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,2755,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4300,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,4300,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4350,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,4285,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4400,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,4270,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4450,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,4255,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4500,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,4240,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4500]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4550,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,4225,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4550]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4600,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,4210,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4600]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4650,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,4195,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4650]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4700,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,4180,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4700]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4750,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,4165,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4750]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4800,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,4150,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4850,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,4135,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4900,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,4120,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4950,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,4105,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4950","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,4090,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,4075,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,5050]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,2960,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,2945,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4100,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,2930,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4150,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,2915,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4200,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,2900,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4250,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,2885,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4300,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,2870,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4350,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,2855,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4400,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,4400,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4450,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,4385,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4500,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,4370,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4550,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,4355,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4600,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,4340,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4600]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4650,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,4325,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4650]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4700,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,4310,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4700","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4750,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,4295,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4750]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4800,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,4280,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4800]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4850,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,4265,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4850]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4900,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,4250,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4950,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,4235,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,4220,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,4205,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,3090,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,3075,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4100,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,3060,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4150,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,3045,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4200,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,3030,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4250,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,3015,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4300,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,3000,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4350,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,2985,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4400,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,2970,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4450,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,2955,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4450","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4500,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,4500,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4550,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,4485,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4600,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,4470,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4650,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,4455,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4700,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,4440,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4700]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4750,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,4425,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4750]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4800,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,4410,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4800]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4850,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,4395,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4850]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4900,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,4380,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4900]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4950,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,4365,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4950]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,4350,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,4335,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,3220,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,3205,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4100,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,3190,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4150,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,3175,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4200,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,3160,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4200","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4250,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,3145,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4300,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,3130,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4350,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,3115,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4400,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,3100,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4450,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,3085,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4500,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,3070,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4550,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,3055,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4600,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,4600,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4650,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,4585,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4700,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,4570,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4750,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,4555,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4800,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,4540,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4800]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4850,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,4525,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4850]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4900,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,4510,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4900]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4950,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,4495,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4950]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,4480,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,5000]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,4465,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;5050","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,3350,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,3335,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4100,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,3320,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4150,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,3305,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4200,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,3290,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4250,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,3275,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4300,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,3260,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4350,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,3245,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4400,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,3230,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4450,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,3215,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4500,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,3200,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4550,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,3185,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4600,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,3170,6660,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4650,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3260,3500,6400,3155,6725,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4700,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3315,3500,6400,4700,6010,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4750,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3370,3500,6400,4685,6075,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4800,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3425,3500,6400,4670,6140,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;4800","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4850,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3480,3500,6400,4655,6205,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4900,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3535,3500,6400,4640,6270,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4900]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4950,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3590,3500,6400,4625,6335,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4950]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3645,3500,6400,4610,6400,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,5000]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,5050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3700,3500,6400,4595,6465,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,5050]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4000,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3150,3500,6400,3480,6530,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4000]}
+{"fn":"groupedReplyForParity","args":["0,700,1800,3150,4050,6400,8000,9400;0,700,1800,3000,3500,6400,8000,9400;0,700,0,700,1800,3000,1800,3205,3500,6400,3465,6595,8000,9400,8000,9400;0,1,0,1,1,2,1,2,3,1,3,1;","4607182418800017408,0"],"ok":[2,4050]}
