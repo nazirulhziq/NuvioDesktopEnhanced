@@ -6,12 +6,7 @@ use jni::{
     sys::jbyteArray,
 };
 use srt_cues::port::{append_native_cue, normalize_text, parse_time, trim};
-
-struct Cue {
-    start: i64,
-    end: i64,
-    text: String,
-}
+use std::borrow::Cow;
 
 fn is_metadata(line: &str) -> bool {
     matches!(line, "STYLE" | "REGION" | "NOTE")
@@ -29,7 +24,7 @@ fn timing(line: &str) -> Option<(i64, i64)> {
     (end.wrapping_sub(start) > 0).then_some((start, end))
 }
 
-fn parse(text: &str) -> Vec<Cue> {
+fn parse(text: &str, mut emit: impl FnMut(i64, i64, &str) -> Option<()>) -> Option<()> {
     let normalized;
     let text = if text.contains('\r') {
         normalized = text.replace("\r\n", "\n").replace('\r', "\n");
@@ -39,7 +34,6 @@ fn parse(text: &str) -> Vec<Cue> {
     };
 
     let mut lines = text.split('\n').map(trim).peekable();
-    let mut cues = Vec::new();
 
     while let Some(line) = lines.next() {
         if line.is_empty() || line.starts_with("WEBVTT") {
@@ -64,29 +58,35 @@ fn parse(text: &str) -> Vec<Cue> {
             lines.next();
         }
 
-        let mut body = String::new();
+        let mut body = Cow::Borrowed("");
         for body_line in lines.by_ref() {
             if body_line.is_empty() {
                 break;
             }
-            if !body.is_empty() {
-                body.push('\n');
+            if body.is_empty() {
+                body = Cow::Borrowed(body_line);
+            } else {
+                body.to_mut().push('\n');
+                body.to_mut().push_str(body_line);
             }
-            body.push_str(body_line);
         }
-        let text = normalize_text(&body);
-        if !text.is_empty() {
-            cues.push(Cue { start, end, text });
+        if body.contains(['<', '&', '\t']) || body.contains("  ") {
+            body = Cow::Owned(normalize_text(&body));
+        }
+        if !body.is_empty() {
+            emit(start, end, &body)?;
         }
     }
-    cues
+    Some(())
 }
 
 pub fn vtt_rows_for_parity(text: String) -> Result<Vec<String>, String> {
-    Ok(parse(&text)
-        .into_iter()
-        .flat_map(|cue| [cue.start.to_string(), cue.end.to_string(), cue.text])
-        .collect())
+    let mut rows = Vec::new();
+    parse(&text, |start, end, body| {
+        rows.extend([start.to_string(), end.to_string(), body.to_owned()]);
+        Some(())
+    });
+    Ok(rows)
 }
 
 #[expect(
@@ -104,9 +104,9 @@ pub extern "system" fn Java_com_nuvio_app_features_player_DesktopVttParser_parse
         let bytes = env.convert_byte_array(bytes).ok()?;
         let input = std::str::from_utf8(&bytes).ok()?;
         let mut result = Vec::new();
-        for cue in parse(input) {
-            append_native_cue(&mut result, cue.start, cue.end, &cue.text)?;
-        }
+        parse(input, |start, end, body| {
+            append_native_cue(&mut result, start, end, body)
+        })?;
         env.byte_array_from_slice(&result)
             .ok()
             .map(JByteArray::into_raw)

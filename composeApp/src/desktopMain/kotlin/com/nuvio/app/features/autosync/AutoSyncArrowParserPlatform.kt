@@ -14,7 +14,6 @@ internal actual fun parseArrowSubtitleForPlatform(
     cancellationCheck: (() -> Unit)?,
 ): List<SubtitleSyncCue>? {
     if (text.length < MIN_NATIVE_CHARS || System.getProperty("nuvio.autosync.arrowparser.rust") != "on") return null
-    // WebVTT can be enabled for testing while the Kotlin path has lower measured latency.
     if (webVtt && System.getProperty("nuvio.autosync.webvttparser.rust") != "on") return null
     return parseArrowSubtitleBatches(text, webVtt, cancellationCheck)
 }
@@ -61,11 +60,7 @@ internal fun verifyAutoSyncArrowParserPilot() {
     val expected = List(80) { SubtitleSyncCue(1_025, 2_050, "Subtitle & 文") }
     val before = System.nanoTime()
     val rustSrt = parseArrowSubtitleForPlatform(srt, webVtt = false, cancellationCheck = null)
-    val rustVtt = if (WindowsPilot.engine == "Rust") {
-        parseArrowSubtitleBatches(vtt, webVtt = true, cancellationCheck = null)
-    } else {
-        null
-    }
+    val rustVtt = parseArrowSubtitleForPlatform(vtt, webVtt = true, cancellationCheck = null)
     check((rustSrt ?: AutoSyncSubtitleCueParser.parse(srt, "sample.srt")) == expected)
     check((rustVtt ?: AutoSyncSubtitleCueParser.parse(vtt, "sample.vtt")) == expected)
     WindowsPilot.record("AutoSyncArrowParser", when {
